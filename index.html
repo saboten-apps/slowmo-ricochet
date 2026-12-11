@@ -256,6 +256,35 @@
     box-shadow: inset 0 -1px 0 var(--toy-purple-lip), 0 0.5px 0 var(--toy-ink);
   }
 
+  .hud-badge.stage.team-mode {
+    color: var(--toy-paper-white);
+    background: var(--toy-blue);
+    border-color: var(--toy-ink);
+    box-shadow: inset 0 -2px 0 var(--toy-blue-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  .hud-badge.stage.team-mode.is-pressed {
+    box-shadow: inset 0 -1px 0 var(--toy-blue-lip), 0 0.5px 0 var(--toy-ink);
+  }
+
+  .hud-badge.enemies.team-score {
+    color: var(--toy-ink);
+    background: var(--toy-paper-white);
+    border: 2px solid var(--toy-ink);
+    font-variant-numeric: tabular-nums;
+    gap: 3px;
+  }
+
+  .hud-badge.enemies.team-score .team-cnt-ally {
+    color: var(--toy-blue);
+    font-weight: 900;
+  }
+
+  .hud-badge.enemies.team-score .team-cnt-enemy {
+    color: var(--toy-red);
+    font-weight: 900;
+  }
+
   .hud-badge.cpu-hp {
     gap: 2px;
     padding: 3px 6px;
@@ -2024,7 +2053,7 @@
   }
 
   .umimachi-badge::after {
-    content: 'NO.052';
+    content: 'NO.053';
     margin-left: 2px;
     padding: 2px 4px;
     background: var(--toy-ink);
@@ -2231,17 +2260,21 @@
     border-top-color: var(--toy-purple);
   }
 
+  #overlay.title-mode .card[data-active-tab="team"] {
+    border-top-color: var(--toy-blue);
+  }
+
   #overlay.title-mode #ov-tag,
   #overlay.title-mode #ov-title,
   #overlay.title-mode #ov-desc {
     display: none;
   }
 
-  /* 最上位3モードタブ：厚紙凹み溝＋選択中が浮く原色プラキーキャップ */
+  /* 最上位4モードタブ：厚紙凹み溝＋選択中が浮く原色プラキーキャップ */
   #title-mode-tabs {
     display: none;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
     padding: 4px 4px 6px;
     border-radius: var(--um-radius-card);
     background: var(--toy-paper-deep);
@@ -2264,14 +2297,14 @@
     gap: 1px;
     border: 2px solid transparent;
     border-radius: var(--um-radius-sm);
-    padding: 5px 4px;
+    padding: 5px 2px;
     min-height: 36px;
     background: var(--toy-paper-white);
     border-color: rgba(26, 25, 24, 0.25);
     color: var(--toy-ink-sub);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     cursor: pointer;
     transition: transform 0.14s var(--um-ease-spring);
   }
@@ -2383,6 +2416,19 @@
   .mode-tab-btn.selected[data-mode-tab="versus"].is-pressed {
     transform: translateY(calc(var(--um-press-md) - 1px));
     box-shadow: inset 0 -1px 0 var(--toy-purple-lip), 0 0.5px 0 var(--toy-ink);
+  }
+
+  .mode-tab-btn.selected[data-mode-tab="team"] {
+    background: var(--toy-blue);
+    border: 2px solid var(--toy-ink);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -3px 0 var(--toy-blue-lip), 0 var(--um-lip-md) 0 var(--toy-ink);
+    transform: translateY(-1px);
+  }
+
+  .mode-tab-btn.selected[data-mode-tab="team"].is-pressed {
+    transform: translateY(calc(var(--um-press-md) - 1px));
+    box-shadow: inset 0 -1px 0 var(--toy-blue-lip), 0 0.5px 0 var(--toy-ink);
   }
 
   /* タブ別コンテンツコンテナ */
@@ -3747,6 +3793,21 @@
       0 1px 0 var(--toy-ink);
   }
 
+  .btn-primary.launch-team {
+    background: var(--toy-blue);
+    color: var(--toy-paper-white);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -4px 0 var(--toy-blue-lip),
+      0 var(--um-lip-lg) 0 var(--toy-ink);
+  }
+
+  .btn-primary.launch-team.is-pressed {
+    box-shadow:
+      inset 0 -2px 0 var(--toy-blue-lip),
+      0 1px 0 var(--toy-ink);
+  }
+
   .btn-secondary {
     background: var(--toy-paper-white);
     color: var(--toy-ink);
@@ -4177,6 +4238,151 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* v5.3 チーム戦モード タイトルパネル＆リザルト */
+  #ov-team-box {
+    display: none;
+    margin-bottom: 8px;
+    padding: 9px 10px;
+    border-radius: var(--um-radius-card);
+    background: var(--toy-paper-white);
+    border: 2.5px solid var(--toy-ink);
+    border-left: 7px solid var(--toy-blue);
+    text-align: left;
+  }
+
+  .team-box-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--toy-blue);
+    letter-spacing: 0.03em;
+  }
+
+  .team-box-tag {
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: var(--um-radius-tag);
+    background: var(--toy-red);
+    border: 1.5px solid var(--toy-ink);
+    color: var(--toy-paper-white);
+    white-space: nowrap;
+  }
+
+  .team-format-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .team-format-btn {
+    appearance: none;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    padding: 6px 6px;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    background: var(--toy-paper);
+    box-shadow: inset 0 -2px 0 var(--um-key-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+    cursor: pointer;
+    transition: transform 0.14s var(--um-ease-spring);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .team-format-btn .tf-sub {
+    font-size: 9px;
+    font-weight: 800;
+    opacity: 0.86;
+  }
+
+  .team-format-btn.is-pressed {
+    transform: translateY(var(--um-press-sm));
+    box-shadow: 0 0.5px 0 var(--toy-ink);
+    transition: transform 0.05s var(--um-ease-press);
+  }
+
+  .team-format-btn.selected {
+    background: var(--toy-blue);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -2px 0 var(--toy-blue-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  .team-diff-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .team-diff-btn {
+    appearance: none;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    padding: 5px 4px;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    background: var(--toy-paper);
+    box-shadow: inset 0 -2px 0 var(--um-key-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+    cursor: pointer;
+    transition: transform 0.14s var(--um-ease-spring);
+  }
+
+  .team-diff-btn.is-pressed {
+    transform: translateY(var(--um-press-sm));
+    box-shadow: 0 0.5px 0 var(--toy-ink);
+    transition: transform 0.05s var(--um-ease-press);
+  }
+
+  .team-diff-btn.selected[data-team-diff="easy"] {
+    background: var(--toy-green);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -2px 0 var(--toy-green-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  .team-diff-btn.selected[data-team-diff="normal"] {
+    background: var(--toy-yellow);
+    color: var(--toy-ink);
+    box-shadow: inset 0 -2px 0 var(--toy-yellow-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  .team-diff-btn.selected[data-team-diff="hard"] {
+    background: var(--toy-red);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -2px 0 var(--toy-red-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  #ov-team-result {
+    display: none;
+    margin-bottom: 12px;
+    padding: 11px 10px;
+    border-radius: var(--um-radius-card);
+    background: var(--toy-paper-white);
+    border: 2.5px solid var(--toy-ink);
+  }
+
+  .vs-score-side.ally {
+    border-color: var(--toy-blue);
+    background: #EFF6FF;
+  }
+
+  .vs-score-side.ally .vs-score-num {
+    color: var(--toy-blue);
+  }
+
+  .vs-score-side.enemy {
+    border-color: var(--toy-red);
+    background: #FEF2F2;
+  }
+
+  .vs-score-side.enemy .vs-score-num {
+    color: var(--toy-red);
+  }
+
   /* prefers-reduced-motion: 沈み量最小・待機/点滅アニメ停止 */
   @media (prefers-reduced-motion: reduce) {
     :root {
@@ -4385,16 +4591,16 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.2</span>
+          <span class="title-ver-pill">v5.3</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.2</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.3</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
-      <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘モード＆1vs1スロー対戦（CPU）</p>
+      <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦・2v2/3v3チーム戦</p>
       <div id="ov-unlock-banner" role="status" aria-live="polite">
         <div class="ov-unlock-text">
           <div id="ov-unlock-title" class="ov-unlock-title"></div>
@@ -4445,8 +4651,23 @@
         <div id="vs-res-meta" class="vs-res-meta"></div>
         <div id="vs-res-record" class="vs-res-record"></div>
       </div>
+      <div id="ov-team-result">
+        <div class="vs-score-banner">
+          <div class="vs-score-side ally">
+            <span class="vs-score-name">青チーム生存</span>
+            <span id="team-res-ally" class="vs-score-num">0</span>
+          </div>
+          <span class="vs-score-sep">-</span>
+          <div class="vs-score-side enemy">
+            <span class="vs-score-name">赤チーム生存</span>
+            <span id="team-res-enemy" class="vs-score-num">0</span>
+          </div>
+        </div>
+        <div id="team-res-meta" class="vs-res-meta"></div>
+        <div id="team-res-record" class="vs-res-record"></div>
+      </div>
 
-      <!-- v4.0/v4.4/v4.7 最上位3モードタブ（段階解放・SVG・キーキャップ化） -->
+      <!-- v4.0/v4.4/v4.7/v5.3 最上位4モードタブ（段階解放・SVG・キーキャップ化） -->
       <div id="title-mode-tabs" role="tablist" aria-label="モード選択">
         <button class="mode-tab-btn selected" data-mode-tab="stage" type="button" role="tab" aria-selected="true">
           <span class="mode-tab-name">
@@ -4467,6 +4688,14 @@
             <svg class="um-ico um-ico-sm ico-mode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <svg class="um-ico um-ico-sm ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span class="mode-tab-label">対戦</span>
+          </span>
+          <span class="mode-tab-cond"></span>
+        </button>
+        <button class="mode-tab-btn" data-mode-tab="team" type="button" role="tab" aria-selected="false">
+          <span class="mode-tab-name">
+            <svg class="um-ico um-ico-sm ico-mode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg class="um-ico um-ico-sm ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="mode-tab-label">チーム戦</span>
           </span>
           <span class="mode-tab-cond"></span>
         </button>
@@ -4524,6 +4753,31 @@
           <button class="vs-diff-btn" data-diff="hard" type="button">つよい</button>
         </div>
         <div id="vs-title-records" class="vs-record-row">戦績：よわい 0勝0敗 ／ ふつう 0勝0敗 ／ つよい 0勝0敗</div>
+      </div>
+
+      <!-- v5.3 チーム戦タブ -->
+      <div id="ov-team-box">
+        <div class="vs-box-head">
+          <span class="team-box-title">🛡 チーム戦モード（味方CPU共闘）</span>
+          <span class="team-box-tag">全員HP3 / 1本勝負</span>
+        </div>
+        <div class="vs-box-desc">青チーム（自分＋味方CPU）vs 赤チーム（敵CPU）の団体戦！フレンドリーファイアなし・プレイヤー照準時のみスロー・アイテム出現あり。</div>
+        <div class="team-format-row" role="group" aria-label="チーム戦形式">
+          <button class="team-format-btn selected" data-team-format="2v2" type="button">
+            <span>2v2</span>
+            <span class="tf-sub">自分＋味方1 vs 敵2</span>
+          </button>
+          <button class="team-format-btn" data-team-format="3v3" type="button">
+            <span>3v3</span>
+            <span class="tf-sub">自分＋味方2 vs 敵3</span>
+          </button>
+        </div>
+        <div class="team-diff-row" role="group" aria-label="チーム戦CPU難易度">
+          <button class="team-diff-btn" data-team-diff="easy" type="button">よわい</button>
+          <button class="team-diff-btn selected" data-team-diff="normal" type="button">ふつう</button>
+          <button class="team-diff-btn" data-team-diff="hard" type="button">つよい</button>
+        </div>
+        <div id="team-title-records" class="vs-record-row">2v2戦績：よわい 0勝0敗 ／ ふつう 0勝0敗 ／ つよい 0勝0敗</div>
       </div>
 
       <!-- v4.0/v4.4/v4.7/v4.8 1行カスタムサマリー（凹みトレー＋ラベル表示、「カスタム」だけ浮く小ボタン） -->
@@ -4650,8 +4904,12 @@
           <div class="help-item-body">剣アイテム取得（または装備「剣初期所持」）で近接射程の敵に自動剣撃。高い壁は反射（バウンドで強化）、低い壁は弾が通過。※自爆注意！</div>
         </div>
         <div class="help-item help-item-snipe">
-          <div class="help-item-title">アイテム図鑑：⊕ スナイプ（NEW）＆ 各種パワーアップ</div>
+          <div class="help-item-title">アイテム図鑑：⊕ スナイプ ＆ 各種パワーアップ</div>
           <div class="help-item-body"><strong>⊕ スナイプ（3発）</strong>：弾速2.5倍の超高威力狙撃弾。通常敵は一撃、ボス／決闘ボスに3ダメージ！反射1回まで伸びるレーザー照準線付き（同時1発・リロード約0.9秒）。ほか⚡貫通／🎯シーカー／☄アーク／🔥連射／✴散弾／🛸偵察／🛡シールド／⚔剣／💚回復が出現。</div>
+        </div>
+        <div class="help-item">
+          <div class="help-item-title">チーム戦モード（2v2 / 3v3・NEW）</div>
+          <div class="help-item-body">青リングの味方CPUと協力し、赤リングの敵チームを全滅させれば勝利（全員HP3・1本勝負）。味方への誤射なし（自分の反射弾の自爆は従来通り）。プレイヤー照準中のみスロー発動、自分が倒れると敗北。</div>
         </div>
         <div class="help-item pc-only">
           <div class="help-item-title">PC操作</div>
@@ -4816,6 +5074,7 @@
   const BEST_TIMES_STORAGE_KEY = 'tank3d_best_times_v3';
   const DEATHMATCH_BEST_STORAGE_KEY = 'tank3d_deathmatch_best_v33';
   const VERSUS_RECORD_STORAGE_KEY = 'tank3d_versus_records_v34';
+  const TEAM_RECORD_STORAGE_KEY = 'tank3d_team_records_v53';
   const UNLOCKS_STORAGE_KEY = 'tank3d_unlocks_v44';
 
   // v3.3/v4.8 死闘モード（エンドレス・ウェーブ制）定数
@@ -4847,6 +5106,37 @@
   const VS_ITEM_SPAWN_INTERVAL = 8.0; // 約8秒間隔で空きマスへ出現
   const VS_MAX_GROUND_ITEMS = 2;      // 場に最大2個
   const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
+  // v5.3 チーム戦モード（2v2 / 3v3・CPU味方・フレンドリーファイアなし・全員HP3・1本勝負）定数
+  const TEAM_MAX_HP = 3;
+  const TEAM_COUNTDOWN_DURATION = 1.8;
+  const TEAM_END_DELAY = 1.15;
+  const TEAM_HIT_INVULN = 0.95;
+  const TEAM_CPU_HIT_INVULN = 0.65;
+  const TEAM_ITEM_SPAWN_INTERVAL = 7.5;
+  const TEAM_MAX_GROUND_ITEMS = 3;
+  const TEAM_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
+  const TEAM_FORMATS = {
+    '2v2': {
+      id: '2v2',
+      label: '2v2',
+      teamSize: 2,
+      allyCpuCount: 1,
+      enemyCpuCount: 2,
+      playerSpawn: { x: -2.0, z: 6.5 },
+      allySpawns: [{ x: 2.0, z: 6.5 }],
+      enemySpawns: [{ x: -2.0, z: -6.5 }, { x: 2.0, z: -6.5 }]
+    },
+    '3v3': {
+      id: '3v3',
+      label: '3v3',
+      teamSize: 3,
+      allyCpuCount: 2,
+      enemyCpuCount: 3,
+      playerSpawn: { x: 0.0, z: 6.5 },
+      allySpawns: [{ x: -3.2, z: 6.5 }, { x: 3.2, z: 6.5 }],
+      enemySpawns: [{ x: 0.0, z: -6.5 }, { x: -3.2, z: -6.5 }, { x: 3.2, z: -6.5 }]
+    }
+  };
   const VERSUS_DIFFICULTIES = {
     easy: {
       id: 'easy',
@@ -6415,6 +6705,15 @@
   const vsResCpu = document.getElementById('vs-res-cpu');
   const vsResMeta = document.getElementById('vs-res-meta');
   const vsResRecord = document.getElementById('vs-res-record');
+  const ovTeamBox = document.getElementById('ov-team-box');
+  const teamTitleRecords = document.getElementById('team-title-records');
+  const teamFormatBtns = Array.from(document.querySelectorAll('.team-format-btn'));
+  const teamDiffBtns = Array.from(document.querySelectorAll('.team-diff-btn'));
+  const ovTeamResult = document.getElementById('ov-team-result');
+  const teamResAlly = document.getElementById('team-res-ally');
+  const teamResEnemy = document.getElementById('team-res-enemy');
+  const teamResMeta = document.getElementById('team-res-meta');
+  const teamResRecord = document.getElementById('team-res-record');
   const stagePillBtns = Array.from(document.querySelectorAll('.stage-pill-btn'));
   const colorSwatchBtns = Array.from(document.querySelectorAll('.color-swatch-btn'));
   const accSwatchBtns = Array.from(document.querySelectorAll('.acc-swatch-btn'));
@@ -7492,6 +7791,25 @@
       color: 0xfda4af,
       emissive: 0xe11d48,
       emissiveIntensity: 0.6
+    }),
+    allyBullet: new THREE.MeshPhongMaterial({
+      color: 0xe0f2fe,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 0.75
+    }),
+    teamRingAlly: new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.92,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    }),
+    teamRingEnemy: new THREE.MeshBasicMaterial({
+      color: 0xf43f5e,
+      transparent: true,
+      opacity: 0.92,
+      side: THREE.DoubleSide,
+      depthWrite: false
     }),
     laserBullet: new THREE.MeshPhongMaterial({
       color: 0xfff1f2,
@@ -9441,6 +9759,22 @@
     footRing.renderOrder = 2;
     root.add(footRing);
 
+    // v5.3 チーム戦専用：味方青チームリング＆頭上マーカー＋HPバー（チーム戦中のみ表示）
+    const teamRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.50, 0.65, 32),
+      MATS.teamRingAlly
+    );
+    teamRing.rotation.x = -Math.PI / 2;
+    teamRing.position.y = 0.046;
+    teamRing.renderOrder = 3;
+    teamRing.visible = false;
+    root.add(teamRing);
+
+    const teamOverhead = createTeamOverheadSprite();
+    teamOverhead.sprite.position.set(0, 1.38, 0);
+    teamOverhead.sprite.visible = false;
+    root.add(teamOverhead.sprite);
+
     // シールド所持時の発光リング
     const shieldRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.48, 0.038, 8, 28),
@@ -9468,6 +9802,10 @@
     root.userData.propellerBlades = propellerBlades;
     root.userData.droneFollower = droneFollower;
     root.userData.footRing = footRing;
+    root.userData.teamRing = teamRing;
+    root.userData.teamHpCanvas = teamOverhead.canvas;
+    root.userData.teamHpTex = teamOverhead.tex;
+    root.userData.teamHpSprite = teamOverhead.sprite;
     root.userData.shieldRing = shieldRing;
     root.userData.reloadCanvas = reloadGauge.canvas;
     root.userData.reloadTex = reloadGauge.tex;
@@ -10455,6 +10793,243 @@
     return root;
   }
 
+  // v5.3 チーム戦用：頭上マーカー（▼）＋チーム名＋HPバーのキャンバススプライト生成・更新
+  function createTeamOverheadSprite() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 160;
+    canvas.height = 64;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.minFilter = THREE.LinearFilter;
+    const mat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      depthTest: false
+    });
+    const sprite = new THREE.Sprite(mat);
+    sprite.scale.set(1.36, 0.54, 1);
+    sprite.renderOrder = 21;
+    return { canvas: canvas, tex: tex, sprite: sprite };
+  }
+
+  function updateTeamHpBar(unit) {
+    if (!unit || !unit.mesh || !unit.mesh.userData) return;
+    const ud = unit.mesh.userData;
+    const canvas = ud.teamHpCanvas || ud.hpCanvas;
+    const tex = ud.teamHpTex || ud.hpTex;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    const maxHp = Math.max(1, unit.maxHp || TEAM_MAX_HP);
+    const hp = Math.max(0, Math.min(maxHp, unit.hp || 0));
+    const isAlly = unit.team === 'ally' || unit === state.player;
+    const isPlayer = unit === state.player;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // プレート部（上部 4..44）
+    const plateY = 4;
+    const plateH = 40;
+    ctx.fillStyle = isAlly ? 'rgba(12, 34, 78, 0.92)' : 'rgba(69, 10, 18, 0.92)';
+    ctx.fillRect(6, plateY, w - 12, plateH);
+    ctx.strokeStyle = isAlly ? (isPlayer ? '#7dd3fc' : '#38bdf8') : '#fb7185';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(6, plateY, w - 12, plateH);
+
+    // ラベル＆HP数値
+    const label = unit.teamLabel || (isPlayer ? '★ YOU' : (isAlly ? '味方' : '敵'));
+    ctx.fillStyle = isAlly ? '#e0f2fe' : '#ffe4e6';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, 13, plateY + 16);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText('HP ' + hp + '/' + maxHp, w - 13, plateY + 16);
+
+    // 3セグメントHPバー
+    const barX = 13;
+    const barY = plateY + 23;
+    const barW = w - 26;
+    const barH = 10;
+    const gap = 4;
+    const segW = (barW - gap * (maxHp - 1)) / maxHp;
+    const fillCol = isAlly
+      ? (hp <= 1 ? '#fbbf24' : '#38bdf8')
+      : (hp <= 1 ? '#fbbf24' : '#ef4444');
+    for (let i = 0; i < maxHp; i++) {
+      const sx = barX + i * (segW + gap);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.fillRect(sx, barY, segW, barH);
+      if (i < hp) {
+        ctx.fillStyle = fillCol;
+        ctx.fillRect(sx, barY, segW, barH);
+      }
+    }
+
+    // 頭上マーカー三角形（下向きシェブロン ▼）
+    const cx = w * 0.5;
+    const triTop = plateY + plateH + 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, triTop);
+    ctx.lineTo(cx + 10, triTop);
+    ctx.lineTo(cx, triTop + 13);
+    ctx.closePath();
+    ctx.fillStyle = isAlly ? '#38bdf8' : '#ef4444';
+    ctx.fill();
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    if (tex) tex.needsUpdate = true;
+  }
+
+  // v5.3 チーム戦CPU戦車メッシュ生成（味方=青系、敵=赤系＋チームカラーリング＋頭上マーカー＋HPバー）
+  function createTeamCpuMesh(team, maxHp, label) {
+    const root = new THREE.Group();
+    const isAlly = team === 'ally';
+
+    const hullCol = isAlly ? 0x1e3a8a : 0x7f1d1d;
+    const turretCol = isAlly ? 0x2563eb : 0xdc2626;
+    const accentCol = isAlly ? 0x38bdf8 : 0xfb7185;
+    const beamCol = isAlly ? 0x7dd3fc : 0xfda4af;
+
+    const hullMat = new THREE.MeshPhongMaterial({ color: hullCol, shininess: 68, specular: 0x555566 });
+    const turretMat = new THREE.MeshPhongMaterial({
+      color: turretCol,
+      emissive: 0x000000,
+      emissiveIntensity: 0.0,
+      shininess: 76,
+      specular: 0x666677
+    });
+    const accentMat = new THREE.MeshPhongMaterial({
+      color: accentCol,
+      emissive: accentCol,
+      emissiveIntensity: 0.38,
+      shininess: 80,
+      specular: 0x777777
+    });
+    const flashMats = [
+      { mat: hullMat, color: hullCol, emissive: 0x000000 },
+      { mat: turretMat, color: turretCol, emissive: 0x000000 },
+      { mat: accentMat, color: accentCol, emissive: accentCol }
+    ];
+
+    const bodyGroup = new THREE.Group();
+    root.add(bodyGroup);
+
+    const treadGeo = new THREE.BoxGeometry(0.76, 0.22, 0.16);
+    const treadL = new THREE.Mesh(treadGeo, MATS.tread);
+    treadL.position.set(0, 0.11, -0.26);
+    treadL.castShadow = true;
+    addInvertedOutline(treadL, MATS.enemyOutline, 0.026);
+    const treadR = new THREE.Mesh(treadGeo, MATS.tread);
+    treadR.position.set(0, 0.11, 0.26);
+    treadR.castShadow = true;
+    addInvertedOutline(treadR, MATS.enemyOutline, 0.026);
+    bodyGroup.add(treadL, treadR);
+
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.24, 0.46), hullMat);
+    hull.position.set(0, 0.24, 0);
+    hull.castShadow = true;
+    hull.receiveShadow = true;
+    addInvertedOutline(hull, MATS.enemyOutline, 0.030);
+    bodyGroup.add(hull);
+
+    const frontMark = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.11, 0.36), accentMat);
+    frontMark.position.set(0.34, 0.25, 0);
+    bodyGroup.add(frontMark);
+
+    const turretGroup = new THREE.Group();
+    turretGroup.position.set(0, 0.36, 0);
+    root.add(turretGroup);
+
+    const dome = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.23, 12), turretMat);
+    dome.position.y = 0.115;
+    dome.castShadow = true;
+    addInvertedOutline(dome, MATS.enemyOutline, 0.030);
+    turretGroup.add(dome);
+
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, 0.26), accentMat);
+    visor.position.set(0.20, 0.15, 0);
+    turretGroup.add(visor);
+
+    const barrelGroup = new THREE.Group();
+    turretGroup.add(barrelGroup);
+
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.064, 0.48, 10), MATS.barrel);
+    barrel.rotation.z = -Math.PI / 2;
+    barrel.position.set(0.33, 0.14, 0);
+    barrel.castShadow = true;
+    addInvertedOutline(barrel, MATS.enemyOutline, 0.022);
+    barrelGroup.add(barrel);
+
+    const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.076, 0.076, 0.07, 10), accentMat);
+    muzzle.rotation.z = -Math.PI / 2;
+    muzzle.position.set(0.55, 0.14, 0);
+    barrelGroup.add(muzzle);
+
+    const telegraphMat = new THREE.MeshBasicMaterial({ color: accentCol, transparent: true, opacity: 0 });
+    const telegraph = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), telegraphMat);
+    telegraph.position.set(0.62, 0.14, 0);
+    barrelGroup.add(telegraph);
+
+    const aimBeamMat = new THREE.MeshBasicMaterial({ color: beamCol, transparent: true, opacity: 0.45 });
+    const aimBeam = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.035, 0.035), aimBeamMat);
+    aimBeam.position.set(1.28, 0.14, 0);
+    aimBeam.visible = false;
+    turretGroup.add(aimBeam);
+
+    // チームカラー足元リング（味方=青系、敵=赤系）
+    const teamRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.49, 0.63, 28),
+      isAlly ? MATS.teamRingAlly : MATS.teamRingEnemy
+    );
+    teamRing.rotation.x = -Math.PI / 2;
+    teamRing.position.y = 0.044;
+    teamRing.renderOrder = 3;
+    root.add(teamRing);
+
+    // 剣アセンブリ（剣アイテム取得時のみ表示）
+    createTankSwordAssembly(root, turretGroup, !isAlly);
+
+    // シールド所持時の発光リング
+    const shieldRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.48, 0.038, 8, 24),
+      MATS.playerShieldRing
+    );
+    shieldRing.rotation.x = Math.PI / 2;
+    shieldRing.position.y = 0.34;
+    shieldRing.visible = false;
+    root.add(shieldRing);
+
+    // 頭上チームマーカー＋HPバー
+    const overhead = createTeamOverheadSprite();
+    overhead.sprite.position.set(0, 1.34, 0);
+    root.add(overhead.sprite);
+
+    attachContactShadow(root, 1.06);
+
+    root.userData.bodyGroup = bodyGroup;
+    root.userData.turretGroup = turretGroup;
+    root.userData.barrelGroup = barrelGroup;
+    root.userData.turretMat = turretMat;
+    root.userData.telegraph = telegraph;
+    root.userData.aimBeam = aimBeam;
+    root.userData.teamRing = teamRing;
+    root.userData.shieldRing = shieldRing;
+    root.userData.flashMats = flashMats;
+    root.userData.teamHpCanvas = overhead.canvas;
+    root.userData.teamHpTex = overhead.tex;
+    root.userData.teamHpSprite = overhead.sprite;
+    root.userData.hpCanvas = overhead.canvas;
+    root.userData.hpTex = overhead.tex;
+    root.userData.hpSprite = overhead.sprite;
+    root.userData.maxHp = maxHp || TEAM_MAX_HP;
+    root.userData.teamLabel = label || (isAlly ? '味方' : '敵');
+    return root;
+  }
+
   function updateBossHpBar(enemy) {
     if (!enemy || !enemy.mesh || !enemy.mesh.userData || !enemy.mesh.userData.hpCanvas) return;
     const canvas = enemy.mesh.userData.hpCanvas;
@@ -10866,9 +11441,9 @@
   let stageHintTimer = null;
   let unlockToastTimer = null;
   const state = {
-    mode: 'title', // 'title' | 'playing' | 'clear' | 'allclear' | 'gameover' | 'vs_result'
-    gameMode: 'stage', // 'stage' | 'deathmatch' | 'versus'
-    titleTab: 'stage', // 'stage' | 'deathmatch' | 'versus'
+    mode: 'title', // 'title' | 'playing' | 'clear' | 'allclear' | 'gameover' | 'vs_result' | 'team_result'
+    gameMode: 'stage', // 'stage' | 'deathmatch' | 'versus' | 'team'
+    titleTab: 'stage', // 'stage' | 'deathmatch' | 'versus' | 'team'
     titleTheme: 'garden', // 'garden' | 'snow' | 'desert' | 'beach' | 'night'
     cameraMode: 'portrait', // 'portrait' | 'tps'
     theme: 'garden',
@@ -10885,6 +11460,7 @@
     tiles: [], // 2D array [row][col] -> tile object
     lifts: [],
     player: null,
+    allies: [],
     enemies: [],
     drums: [],
     airbanks: [],
@@ -10918,6 +11494,7 @@
     unlocks: {
       custom: false,
       versus: false,
+      team: false,
       deathmatch: false,
       firstLaunchDone: false,
       tutorialDone: false,
@@ -10960,6 +11537,23 @@
       cpuSlowActive: false,
       slowOwner: 'none', // 'none' | 'player' | 'cpu' | 'both'
       itemSpawnTimer: VS_ITEM_SPAWN_INTERVAL,
+      resultRecorded: false,
+      lastResult: null
+    },
+    team: {
+      format: '2v2',
+      difficulty: 'normal',
+      phase: 'countdown', // 'countdown' | 'fight' | 'match_end'
+      countdownTimer: 0,
+      lastCountNum: 0,
+      endDelayTimer: 0,
+      winner: null, // 'ally' | 'enemy'
+      lossReason: '',
+      matchTime: 0,
+      itemSpawnTimer: TEAM_ITEM_SPAWN_INTERVAL,
+      playerKills: 0,
+      allyKills: 0,
+      enemyKills: 0,
       resultRecorded: false,
       lastResult: null
     },
@@ -11090,7 +11684,7 @@
 
   function updateTitleLaunchButton() {
     if (!ovPrimary || state.mode !== 'title') return;
-    ovPrimary.classList.remove('launch-dm', 'launch-vs');
+    ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team');
     ovPrimary.classList.add('is-launch-2line');
     let subText = '';
     if (state.titleTab === 'deathmatch') {
@@ -11100,6 +11694,11 @@
       const diff = VERSUS_DIFFICULTIES[state.vs.difficulty] || VERSUS_DIFFICULTIES.normal;
       ovPrimary.classList.add('launch-vs');
       subText = '対戦モード（CPU・' + diff.label + '）';
+    } else if (state.titleTab === 'team') {
+      const fmt = TEAM_FORMATS[state.team.format] || TEAM_FORMATS['2v2'];
+      const diff = VERSUS_DIFFICULTIES[state.team.difficulty] || VERSUS_DIFFICULTIES.normal;
+      ovPrimary.classList.add('launch-team');
+      subText = 'チーム戦（' + fmt.label + '・' + diff.label + '）';
     } else {
       const idx = Math.max(0, Math.min(STAGES.length - 1, state.stageIndex || 0));
       const btn = stagePillBtns[idx];
@@ -11112,7 +11711,7 @@
   }
 
   function setTitleTab(tabId) {
-    const valid = ['stage', 'deathmatch', 'versus'];
+    const valid = ['stage', 'deathmatch', 'versus', 'team'];
     let next = valid.indexOf(tabId) !== -1 ? tabId : 'stage';
     if (!isFeatureUnlocked(next)) {
       const lockedBtn = modeTabBtns.find(function (b) { return b.getAttribute('data-mode-tab') === next; });
@@ -11136,6 +11735,7 @@
       if (ovStagePanel) ovStagePanel.style.display = next === 'stage' ? 'block' : 'none';
       if (ovDeathmatchBox) ovDeathmatchBox.style.display = next === 'deathmatch' ? 'block' : 'none';
       if (ovVersusBox) ovVersusBox.style.display = next === 'versus' ? 'block' : 'none';
+      if (ovTeamBox) ovTeamBox.style.display = next === 'team' ? 'block' : 'none';
       if (next === 'stage') {
         setTitleTheme((STAGES[state.stageIndex] && STAGES[state.stageIndex].theme) || state.titleTheme, false);
         refreshStageSelectTimes();
@@ -11143,6 +11743,8 @@
         refreshDeathmatchTitleBest();
       } else if (next === 'versus') {
         refreshVersusTitleRecords();
+      } else if (next === 'team') {
+        refreshTeamTitleRecords();
       }
       updateTitleLaunchButton();
     }
@@ -11369,6 +11971,119 @@
     return result;
   }
 
+  // =========================================================
+  // v5.3 チーム戦モード 形式・難易度選択・勝敗記録（localStorage保存）
+  // =========================================================
+  function createEmptyTeamRecords() {
+    return {
+      '2v2': { easy: { wins: 0, losses: 0 }, normal: { wins: 0, losses: 0 }, hard: { wins: 0, losses: 0 } },
+      '3v3': { easy: { wins: 0, losses: 0 }, normal: { wins: 0, losses: 0 }, hard: { wins: 0, losses: 0 } }
+    };
+  }
+
+  function loadTeamRecords() {
+    const out = createEmptyTeamRecords();
+    try {
+      const raw = window.localStorage.getItem(TEAM_RECORD_STORAGE_KEY);
+      if (!raw) return out;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        ['2v2', '3v3'].forEach(function (fmt) {
+          const fObj = parsed[fmt];
+          if (fObj && typeof fObj === 'object') {
+            ['easy', 'normal', 'hard'].forEach(function (d) {
+              const r = fObj[d];
+              if (r && typeof r === 'object') {
+                const w = parseInt(r.wins, 10);
+                const l = parseInt(r.losses, 10);
+                if (Number.isFinite(w) && w > 0) out[fmt][d].wins = w;
+                if (Number.isFinite(l) && l > 0) out[fmt][d].losses = l;
+              }
+            });
+          }
+        });
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  function saveTeamRecords(records) {
+    try {
+      const clean = createEmptyTeamRecords();
+      ['2v2', '3v3'].forEach(function (fmt) {
+        const fObj = (records && records[fmt]) || {};
+        ['easy', 'normal', 'hard'].forEach(function (d) {
+          const r = fObj[d] || {};
+          clean[fmt][d] = {
+            wins: Math.max(0, Math.floor(Number(r.wins) || 0)),
+            losses: Math.max(0, Math.floor(Number(r.losses) || 0))
+          };
+        });
+      });
+      window.localStorage.setItem(TEAM_RECORD_STORAGE_KEY, JSON.stringify(clean));
+    } catch (_) {}
+  }
+
+  function refreshTeamTitleRecords() {
+    if (!teamTitleRecords) return;
+    const fmt = TEAM_FORMATS[state.team.format] ? state.team.format : '2v2';
+    const rec = loadTeamRecords()[fmt];
+    teamTitleRecords.textContent =
+      fmt + '戦績：よわい ' + rec.easy.wins + '勝' + rec.easy.losses + '敗' +
+      ' ／ ふつう ' + rec.normal.wins + '勝' + rec.normal.losses + '敗' +
+      ' ／ つよい ' + rec.hard.wins + '勝' + rec.hard.losses + '敗';
+  }
+
+  function setTeamFormat(formatId) {
+    const next = TEAM_FORMATS[formatId] ? formatId : '2v2';
+    state.team.format = next;
+    teamFormatBtns.forEach(function (btn) {
+      btn.classList.toggle('selected', btn.getAttribute('data-team-format') === next);
+    });
+    refreshTeamTitleRecords();
+    updateTitleLaunchButton();
+    return next;
+  }
+
+  function setTeamDifficulty(diffId) {
+    const next = VERSUS_DIFFICULTIES[diffId] ? diffId : 'normal';
+    state.team.difficulty = next;
+    teamDiffBtns.forEach(function (btn) {
+      btn.classList.toggle('selected', btn.getAttribute('data-team-diff') === next);
+    });
+    updateTitleLaunchButton();
+    return next;
+  }
+
+  function recordTeamMatch(winner) {
+    const fmtId = TEAM_FORMATS[state.team.format] ? state.team.format : '2v2';
+    const diffId = VERSUS_DIFFICULTIES[state.team.difficulty] ? state.team.difficulty : 'normal';
+    const records = loadTeamRecords();
+    if (winner === 'ally') records[fmtId][diffId].wins += 1;
+    else records[fmtId][diffId].losses += 1;
+    saveTeamRecords(records);
+
+    const alive = getTeamAliveCounts();
+    const result = {
+      format: fmtId,
+      difficulty: diffId,
+      difficultyLabel: VERSUS_DIFFICULTIES[diffId].label,
+      winner: winner,
+      lossReason: state.team.lossReason || '',
+      allyAlive: alive.ally,
+      enemyAlive: alive.enemy,
+      teamSize: TEAM_FORMATS[fmtId].teamSize,
+      playerKills: state.team.playerKills || 0,
+      allyKills: state.team.allyKills || 0,
+      matchTime: Math.round((Number(state.team.matchTime) || 0) * 100) / 100,
+      record: { wins: records[fmtId][diffId].wins, losses: records[fmtId][diffId].losses }
+    };
+    state.team.resultRecorded = true;
+    state.team.lastResult = result;
+    refreshTeamTitleRecords();
+    return result;
+  }
+
   function showWaveBanner(title, sub, kind, durationMs) {
     if (!waveBanner) return;
     if (waveBannerTitle) waveBannerTitle.textContent = title || '';
@@ -11439,10 +12154,19 @@
     versus: {
       key: 'versus',
       stageIndex: 3, // ステージ4クリアで解放
-      title: '対戦モード解放！',
-      sub: 'CPUとの1vs1スロー対戦がタイトルから遊べます',
+      title: '対戦＆チーム戦解放！',
+      sub: '1vs1対戦と2v2/3v3チーム戦がタイトルから遊べます',
       cond: 'ステージ4クリアで解放',
       tab: 'versus',
+      openDrawer: false
+    },
+    team: {
+      key: 'team',
+      stageIndex: 3, // 対戦と同じステージ4クリアで解放
+      title: 'チーム戦モード解放！',
+      sub: 'CPU味方と協力する2v2/3v3チーム戦がタイトルから遊べます',
+      cond: 'ステージ4クリアで解放',
+      tab: 'team',
       openDrawer: false
     },
     deathmatch: {
@@ -11460,6 +12184,7 @@
     BEST_TIMES_STORAGE_KEY,
     DEATHMATCH_BEST_STORAGE_KEY,
     VERSUS_RECORD_STORAGE_KEY,
+    TEAM_RECORD_STORAGE_KEY,
     COLOR_STORAGE_KEY,
     ACCESSORY_STORAGE_KEY,
     WEAPON_STORAGE_KEY,
@@ -11500,6 +12225,7 @@
         return {
           custom: !!parsed.custom,
           versus: !!parsed.versus,
+          team: parsed.team !== undefined ? !!parsed.team : !!parsed.versus,
           deathmatch: !!parsed.deathmatch,
           firstLaunchDone: !!parsed.firstLaunchDone,
           tutorialDone: !!parsed.tutorialDone,
@@ -11515,6 +12241,7 @@
       window.localStorage.setItem(UNLOCKS_STORAGE_KEY, JSON.stringify({
         custom: !!state.unlocks.custom,
         versus: !!state.unlocks.versus,
+        team: !!state.unlocks.team,
         deathmatch: !!state.unlocks.deathmatch,
         firstLaunchDone: !!state.unlocks.firstLaunchDone,
         tutorialDone: !!state.unlocks.tutorialDone,
@@ -11537,6 +12264,8 @@
       if (highestCleared >= 0 && !state.unlocks.firstLaunchDone) { state.unlocks.firstLaunchDone = true; changed = true; }
       if (highestCleared >= UNLOCK_DEFS.custom.stageIndex && !state.unlocks.custom) { state.unlocks.custom = true; changed = true; }
       if (highestCleared >= UNLOCK_DEFS.versus.stageIndex && !state.unlocks.versus) { state.unlocks.versus = true; changed = true; }
+      if (highestCleared >= UNLOCK_DEFS.team.stageIndex && !state.unlocks.team) { state.unlocks.team = true; changed = true; }
+      if (state.unlocks.versus && !state.unlocks.team) { state.unlocks.team = true; changed = true; }
       if (highestCleared >= UNLOCK_DEFS.deathmatch.stageIndex && !state.unlocks.deathmatch) { state.unlocks.deathmatch = true; changed = true; }
       if (changed) saveUnlocks();
       return state.unlocks;
@@ -11547,6 +12276,7 @@
       state.unlocks = {
         custom: true,
         versus: true,
+        team: true,
         deathmatch: true,
         firstLaunchDone: true,
         tutorialDone: true,
@@ -11560,6 +12290,7 @@
     state.unlocks = {
       custom: false,
       versus: false,
+      team: false,
       deathmatch: false,
       firstLaunchDone: false,
       tutorialDone: false,
@@ -11573,6 +12304,7 @@
     if (featureKey === 'stage') return true;
     if (featureKey === 'custom') return !!(state.unlocks && state.unlocks.custom);
     if (featureKey === 'versus') return !!(state.unlocks && state.unlocks.versus);
+    if (featureKey === 'team') return !!(state.unlocks && (state.unlocks.team || state.unlocks.versus));
     if (featureKey === 'deathmatch') return !!(state.unlocks && state.unlocks.deathmatch);
     return true;
   }
@@ -11595,6 +12327,12 @@
         btn.setAttribute('aria-disabled', unlocked ? 'false' : 'true');
         if (labelEl) labelEl.textContent = '対戦';
         if (condEl) condEl.textContent = unlocked ? '' : UNLOCK_DEFS.versus.cond;
+      } else if (tab === 'team') {
+        const unlocked = isFeatureUnlocked('team');
+        btn.classList.toggle('locked', !unlocked);
+        btn.setAttribute('aria-disabled', unlocked ? 'false' : 'true');
+        if (labelEl) labelEl.textContent = 'チーム戦';
+        if (condEl) condEl.textContent = unlocked ? '' : UNLOCK_DEFS.team.cond;
       } else if (tab === 'deathmatch') {
         const unlocked = isFeatureUnlocked('deathmatch');
         btn.classList.toggle('locked', !unlocked);
@@ -11663,7 +12401,7 @@
       dirty = true;
     }
 
-    const keys = ['custom', 'versus', 'deathmatch'];
+    const keys = ['custom', 'versus', 'team', 'deathmatch'];
     for (let i = 0; i < keys.length; i++) {
       const def = UNLOCK_DEFS[keys[i]];
       if (idx >= def.stageIndex && !state.unlocks[def.key]) {
@@ -11914,6 +12652,7 @@
     state.tiles = [];
     state.lifts = [];
     state.liftClock = 0;
+    state.allies = [];
     state.enemies = [];
     state.drums = [];
     state.airbanks = [];
@@ -12668,6 +13407,7 @@
     state.tiles = [];
     state.lifts = [];
     state.liftClock = 0;
+    state.allies = [];
     state.enemies = [];
     state.drums = [];
     state.airbanks = [];
@@ -12929,6 +13669,7 @@
     }
     clearGroup(entityGroup);
     clearGroup(fxGroup);
+    state.allies = [];
     state.enemies = [];
     state.items = [];
     state.particles = [];
@@ -13140,6 +13881,7 @@
     state.tiles = [];
     state.lifts = [];
     state.liftClock = 0;
+    state.allies = [];
     state.enemies = [];
     state.drums = [];
     state.airbanks = [];
@@ -14390,6 +15132,1244 @@
     }
   }
 
+  // =========================================================
+  // v5.3 チーム戦モード（2v2 / 3v3・CPU味方・FFなし・全員HP3・1本勝負）
+  // =========================================================
+  function getTeamAliveCounts() {
+    let ally = (state.player && state.player.alive) ? 1 : 0;
+    for (let i = 0; i < state.allies.length; i++) {
+      if (state.allies[i] && state.allies[i].alive) ally++;
+    }
+    let enemy = 0;
+    for (let i = 0; i < state.enemies.length; i++) {
+      if (state.enemies[i] && state.enemies[i].alive) enemy++;
+    }
+    return { ally: ally, enemy: enemy };
+  }
+
+  function getActiveBulletCountByOwner(ownerId) {
+    let count = 0;
+    for (let i = 0; i < state.bullets.length; i++) {
+      if (state.bullets[i] && state.bullets[i].ownerId === ownerId) count++;
+    }
+    return count;
+  }
+
+  function spawnTeamCpu(team, index, spawnPos, diffId) {
+    const diff = VERSUS_DIFFICULTIES[diffId] || VERSUS_DIFFICULTIES.normal;
+    const isAlly = team === 'ally';
+    const label = isAlly ? ('味方' + (index + 1)) : ('敵' + (index + 1));
+    const mesh = createTeamCpuMesh(team, TEAM_MAX_HP, label);
+    mesh.position.set(spawnPos.x, 0, spawnPos.z);
+    entityGroup.add(mesh);
+
+    const startAngle = isAlly ? -Math.PI / 2 : Math.PI / 2;
+    const cpu = {
+      id: nextEntityId++,
+      type: isAlly ? 'team_ally' : 'team_enemy',
+      team: team,
+      isTeamCpu: true,
+      isAlly: isAlly,
+      isVersusCpu: false,
+      teamLabel: label,
+      hpLabel: label,
+      difficulty: diff.id,
+      x: spawnPos.x,
+      z: spawnPos.z,
+      y: 0,
+      homeX: spawnPos.x,
+      homeZ: spawnPos.z,
+      bodyAngle: startAngle,
+      turretAngle: startAngle,
+      radius: TANK_RADIUS,
+      hp: TEAM_MAX_HP,
+      maxHp: TEAM_MAX_HP,
+      damageInvuln: 0,
+      hitFlashTimer: 0,
+      targetId: null,
+      targetLockTimer: 0,
+      // 照準→発射ステート（チーム戦ではCPU照準でスローを発動しない）
+      aimState: 'idle',
+      aimTimer: 0,
+      aimLockTime: 0.14,
+      aimTargetAngle: startAngle,
+      aimMode: 'direct',
+      cooldown: 0,
+      reloadMax: VS_FIRE_RELOAD,
+      fireTimer: diff.fireCooldownMin * (0.65 + index * 0.18) + Math.random() * 0.45,
+      // 移動・回り込み・回避ステート
+      strafeDir: (index % 2 === 0 ? 1 : -1) * (Math.random() < 0.5 ? 1 : -1),
+      strafeSwapTimer: 1.5 + Math.random() * 1.6,
+      dodgeCheckTimer: diff.dodgeCheckInterval * (0.5 + Math.random() * 0.5),
+      dodgeTimer: 0,
+      dodgeVx: 0,
+      dodgeVz: 0,
+      avoidTimer: 0,
+      avoidDir: index % 2 === 0 ? 1 : -1,
+      stuckTimer: 0,
+      // 自動剣撃ステート（剣アイテム取得時のみ有効）
+      hasSword: false,
+      swordCooldown: 0,
+      swordReactTimer: diff.swordReactDelay,
+      swordTime: 0,
+      swordDuration: 0,
+      swordInvuln: 0,
+      swordAngle: startAngle,
+      swordHitIds: null,
+      // アイテム所持・取得行動ステート
+      hasShield: false,
+      shieldInvuln: 0,
+      rapidTimer: 0,
+      lastRapidHudDeci: -1,
+      burstRemaining: 0,
+      burstStep: 0,
+      burstTimer: 0,
+      burstAngle: startAngle,
+      burstFromItem: false,
+      spreadShots: 0,
+      powerShots: 0,
+      seekerShots: 0,
+      arcShots: 0,
+      snipeShots: 0,
+      lastPickupText: '',
+      lastPickupTimer: 0,
+      itemTargetId: null,
+      alive: true,
+      mesh: mesh
+    };
+
+    mesh.userData.bodyGroup.rotation.y = -cpu.bodyAngle;
+    mesh.userData.turretGroup.rotation.y = -cpu.turretAngle;
+    updateTankSwordVisuals(cpu, !isAlly, 0.016);
+    updateTeamHpBar(cpu);
+    if (isAlly) state.allies.push(cpu);
+    else state.enemies.push(cpu);
+    return cpu;
+  }
+
+  function startTeamBattle(formatId, diffId, startPlaying) {
+    const shouldPlay = startPlaying !== false;
+    const chosenFmt = setTeamFormat(formatId || state.team.format || '2v2');
+    const chosenDiff = setTeamDifficulty(diffId || state.team.difficulty || 'normal');
+    const fmt = TEAM_FORMATS[chosenFmt] || TEAM_FORMATS['2v2'];
+    const diff = VERSUS_DIFFICULTIES[chosenDiff] || VERSUS_DIFFICULTIES.normal;
+
+    state.gameMode = 'team';
+    state.vs.cpuAiming = false;
+    state.vs.playerSlowActive = false;
+    state.vs.cpuSlowActive = false;
+    state.vs.slowOwner = 'none';
+    if (vsCpuAimBadge) vsCpuAimBadge.classList.remove('active');
+    if (vsReloadHud) vsReloadHud.classList.remove('active');
+    hideWaveBanner();
+    hideStageHint();
+
+    for (let i = 0; i < state.enemies.length; i++) {
+      const oldE = state.enemies[i];
+      if (oldE && oldE.laserSight && oldE.laserSight.mat) {
+        oldE.laserSight.mat.dispose();
+      }
+    }
+    clearGroup(stageGroup);
+    clearGroup(entityGroup);
+    clearGroup(fxGroup);
+    hideAimPreview();
+
+    // 出撃時の装備・弾種・色・アクセサリーをプレイヤーへ適用
+    state.activeWeapon = EQUIP_WEAPONS[state.equipWeapon] ? state.equipWeapon : 'balance';
+    state.activeAmmo = EQUIP_AMMOS[state.equipAmmo] ? state.equipAmmo : 'normal';
+    state.activeSubEquip = EQUIP_SUBS[state.equipSub] ? state.equipSub : 'shield';
+
+    state.tiles = [];
+    state.lifts = [];
+    state.liftClock = 0;
+    state.allies = [];
+    state.enemies = [];
+    state.drums = [];
+    state.airbanks = [];
+    state.items = [];
+    state.bullets = [];
+    state.particles = [];
+    state.rings = [];
+    state.blasts = [];
+    state.slashes = [];
+    state.snipeTrails = [];
+    state.flyingTurrets = [];
+    state.confetti = [];
+    state.popups = [];
+    state.hitStopTimer = 0;
+    state.lastKillShot = null;
+    state.shakeTime = 0;
+    state.shakeMag = 0;
+    state.finalSlowTimer = 0;
+    state.slowGauge = getSlowGaugeMax();
+    state.slowActive = false;
+    state.zoomBlend = 0;
+    state.stageTime = 0;
+    state.stageItemSpawnTimer = STAGE_ITEM_FIRST_SPAWN_DELAY;
+    state.stageClearedRecorded = false;
+    state.lastClearTime = null;
+    state.lastBestTime = null;
+    state.lastIsNewRecord = false;
+    state.lastUnlockedItems = [];
+    state.firstLaunchStage1Run = false;
+    state.deathReason = '';
+    hideControlTutorial();
+
+    state.team = {
+      format: chosenFmt,
+      difficulty: chosenDiff,
+      phase: 'countdown',
+      countdownTimer: TEAM_COUNTDOWN_DURATION,
+      lastCountNum: 3,
+      endDelayTimer: 0,
+      winner: null,
+      lossReason: '',
+      matchTime: 0,
+      itemSpawnTimer: TEAM_ITEM_SPAWN_INTERVAL,
+      playerKills: 0,
+      allyKills: 0,
+      enemyKills: 0,
+      resultRecorded: false,
+      lastResult: null
+    };
+
+    // ギミック無し闘技場を構築（高壁H・低壁Lのみ）
+    applyTheme(DEATHMATCH_ARENA.theme);
+    for (let r = 0; r < GRID_ROWS; r++) {
+      const rowArr = [];
+      const rowStr = DEATHMATCH_ARENA.grid[r];
+      for (let c = 0; c < GRID_COLS; c++) {
+        const ch = rowStr[c] || '.';
+        const pos = gridToWorld(c, r);
+        const tile = {
+          col: c,
+          row: r,
+          x: pos.x,
+          z: pos.z,
+          type: 'floor',
+          height: 0,
+          hp: 0,
+          solidTank: false,
+          rampDir: null,
+          mesh: null
+        };
+        if (ch === 'H') {
+          tile.type = 'high';
+          tile.height = HEIGHT_HIGH;
+          tile.solidTank = true;
+          const g = createHighWallMesh();
+          g.position.set(pos.x, 0, pos.z);
+          stageGroup.add(g);
+          tile.mesh = g;
+        } else if (ch === 'L') {
+          tile.type = 'low';
+          tile.height = HEIGHT_LOW;
+          tile.solidTank = true;
+          const g = createLowWallMesh();
+          g.position.set(pos.x, 0, pos.z);
+          stageGroup.add(g);
+          tile.mesh = g;
+        }
+        rowArr.push(tile);
+      }
+      state.tiles.push(rowArr);
+    }
+
+    // 自機を青チーム初期位置へ生成（HP3・装備＆カラー＆アクセ適用＋青チームリング＆頭上マーカー＋HPバー）
+    const pPos = fmt.playerSpawn;
+    const pMesh = createPlayerTankMesh();
+    pMesh.position.set(pPos.x, 0, pPos.z);
+    if (pMesh.userData.footRing) pMesh.userData.footRing.visible = false;
+    if (pMesh.userData.teamRing) pMesh.userData.teamRing.visible = true;
+    if (pMesh.userData.teamHpSprite) pMesh.userData.teamHpSprite.visible = (state.cameraMode !== 'tps');
+    entityGroup.add(pMesh);
+
+    state.player = {
+      id: nextEntityId++,
+      team: 'ally',
+      teamLabel: '★ YOU',
+      x: pPos.x,
+      z: pPos.z,
+      y: 0,
+      vy: 0,
+      onLift: null,
+      bodyAngle: -Math.PI / 2,
+      turretAngle: -Math.PI / 2,
+      cooldown: 0,
+      reloadMax: PLAYER_FIRE_COOLDOWN,
+      powerShots: 0,
+      seekerShots: 0,
+      arcShots: 0,
+      spreadShots: 0,
+      snipeShots: 0,
+      rapidTimer: 0,
+      lastRapidHudDeci: -1,
+      droneTimer: 0,
+      lastDroneHudDeci: -1,
+      hasShield: state.activeSubEquip === 'shield',
+      shieldInvuln: 0,
+      hp: TEAM_MAX_HP,
+      maxHp: TEAM_MAX_HP,
+      damageInvuln: 0,
+      hasSword: state.activeSubEquip === 'sword',
+      swordCooldown: 0,
+      swordTime: 0,
+      swordDuration: 0,
+      swordInvuln: 0,
+      swordAngle: -Math.PI / 2,
+      swordHitIds: null,
+      burstRemaining: 0,
+      burstStep: 0,
+      burstTimer: 0,
+      burstAngle: -Math.PI / 2,
+      burstFromItem: false,
+      alive: true,
+      mesh: pMesh
+    };
+    pMesh.userData.bodyGroup.rotation.y = -state.player.bodyAngle;
+    pMesh.userData.turretGroup.rotation.y = -state.player.turretAngle;
+    state.player.reloadMax = getPlayerFireReloadDuration();
+    updateTankSwordVisuals(state.player, false, 0.016);
+    updateTeamHpBar(state.player);
+    updatePlayerHeadlight();
+
+    // 味方CPU（青チーム）を生成
+    for (let i = 0; i < fmt.allySpawns.length; i++) {
+      spawnTeamCpu('ally', i, fmt.allySpawns[i], chosenDiff);
+    }
+    // 敵CPU（赤チーム）を生成
+    for (let i = 0; i < fmt.enemySpawns.length; i++) {
+      spawnTeamCpu('enemy', i, fmt.enemySpawns[i], chosenDiff);
+    }
+
+    clearShieldBrokenLamp();
+    resetInputs();
+    tpsCam.yaw = state.player.bodyAngle;
+    computeDesiredTpsCamera(state.player.x, state.player.z, tpsCam.yaw, tpsCam.pos, tpsCam.look, state.player.y);
+    tpsCam.initialized = true;
+
+    state.mode = shouldPlay ? 'playing' : 'title';
+    updateHudTime();
+    updateSlowGaugeHUD();
+    updateSwordHUD();
+    updateVersusReloadHUD();
+    updateHUD();
+    syncOverlay();
+
+    if (shouldPlay) {
+      sfx.roundCount();
+      showWaveBanner(
+        'TEAM ' + fmt.label + '  —  3',
+        '青チーム vs 赤チーム（CPU ' + diff.label + '）',
+        'vs'
+      );
+      showStageHint(
+        fmt.label + 'チーム戦：青リングの味方CPUと共闘し赤チームを全滅させよ（味方誤射なし／自分が倒れると敗北）',
+        3600
+      );
+    }
+  }
+
+  function onTeamMatchEnd(winner, reason) {
+    if (state.gameMode !== 'team' || state.mode !== 'playing') return;
+    if (state.team.phase !== 'fight') return;
+
+    state.team.phase = 'match_end';
+    state.team.winner = winner;
+    state.team.lossReason = reason || '';
+    state.team.endDelayTimer = TEAM_END_DELAY;
+    state.slowActive = false;
+    updateSlowGaugeHUD();
+    resetInputs();
+    hideAimPreview();
+
+    for (let i = 0; i < state.allies.length; i++) {
+      const a = state.allies[i];
+      if (a) {
+        a.aimState = 'idle';
+        a.aimTimer = 0;
+        updateTeamCpuAimVisuals(a, 0.016);
+      }
+    }
+    for (let i = 0; i < state.enemies.length; i++) {
+      const e = state.enemies[i];
+      if (e) {
+        e.aimState = 'idle';
+        e.aimTimer = 0;
+        updateTeamCpuAimVisuals(e, 0.016);
+      }
+    }
+
+    if (!state.team.resultRecorded) {
+      recordTeamMatch(winner);
+    }
+
+    if (winner === 'ally') {
+      sfx.clear();
+      if (state.player && state.player.alive) {
+        spawnConfetti(state.player.x, (state.player.y || 0) + 1.0, state.player.z, 26);
+      }
+      const alive = getTeamAliveCounts();
+      showWaveBanner(
+        'TEAM VICTORY!',
+        '赤チームを全滅！ 生存：青 ' + alive.ally + ' - 0 赤',
+        'vs-win'
+      );
+    } else {
+      sfx.gameover();
+      showWaveBanner(
+        'TEAM DEFEAT...',
+        reason === 'self' ? '自爆によりプレイヤー撃破…' : 'プレイヤー撃破により敗北…',
+        'vs'
+      );
+    }
+    updateHUD();
+  }
+
+  function updateTeamState(rawDt) {
+    if (state.gameMode !== 'team' || state.mode !== 'playing') return;
+
+    if (state.team.phase === 'countdown') {
+      state.team.countdownTimer = Math.max(0, state.team.countdownTimer - rawDt);
+      const countNum = Math.ceil((state.team.countdownTimer / TEAM_COUNTDOWN_DURATION) * 3);
+      if (countNum > 0 && countNum !== state.team.lastCountNum) {
+        state.team.lastCountNum = countNum;
+        const diff = VERSUS_DIFFICULTIES[state.team.difficulty] || VERSUS_DIFFICULTIES.normal;
+        sfx.roundCount();
+        showWaveBanner(
+          'TEAM ' + state.team.format + '  —  ' + countNum,
+          '青チーム vs 赤チーム（CPU ' + diff.label + '）',
+          'vs'
+        );
+      }
+      if (state.team.countdownTimer <= 0) {
+        state.team.phase = 'fight';
+        sfx.roundGo();
+        showWaveBanner(
+          'FIGHT!',
+          state.team.format + '・赤チームを全滅させよ！',
+          'vs-win'
+        );
+        updateHUD();
+      }
+    } else if (state.team.phase === 'fight') {
+      state.team.matchTime += rawDt;
+      state.stageTime = state.team.matchTime;
+      updateHudTime();
+    } else if (state.team.phase === 'match_end') {
+      state.team.endDelayTimer = Math.max(0, state.team.endDelayTimer - rawDt);
+      if (state.team.endDelayTimer <= 0) {
+        state.mode = 'team_result';
+        hideWaveBanner();
+        resetInputs();
+        syncOverlay();
+      }
+    }
+  }
+
+  function findTeamItemSpawnTile() {
+    const units = [];
+    if (state.player && state.player.alive) units.push(state.player);
+    for (let i = 0; i < state.allies.length; i++) {
+      if (state.allies[i] && state.allies[i].alive) units.push(state.allies[i]);
+    }
+    for (let i = 0; i < state.enemies.length; i++) {
+      if (state.enemies[i] && state.enemies[i].alive) units.push(state.enemies[i]);
+    }
+    const candidates = [];
+    const fallback = [];
+    for (let r = 0; r < GRID_ROWS; r++) {
+      const row = state.tiles[r];
+      if (!row) continue;
+      for (let c = 0; c < GRID_COLS; c++) {
+        const t = row[c];
+        if (!t || t.type !== 'floor' || t.solidTank) continue;
+        let nearItem = false;
+        for (let ii = 0; ii < state.items.length; ii++) {
+          const it = state.items[ii];
+          if (Math.hypot(t.x - it.x, t.z - it.z) < 1.35) {
+            nearItem = true;
+            break;
+          }
+        }
+        if (nearItem) continue;
+        let minUnitDist = 99;
+        for (let ui = 0; ui < units.length; ui++) {
+          const d = Math.hypot(t.x - units[ui].x, t.z - units[ui].z);
+          if (d < minUnitDist) minUnitDist = d;
+        }
+        if (minUnitDist >= 1.55) candidates.push(t);
+        else if (minUnitDist >= 0.85) fallback.push(t);
+      }
+    }
+    const pool = candidates.length > 0 ? candidates : fallback;
+    if (pool.length === 0) return null;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function spawnTeamItem(typeOverride) {
+    if (state.gameMode !== 'team') return null;
+    if (state.items.length >= TEAM_MAX_GROUND_ITEMS) return null;
+    const tile = findTeamItemSpawnTile();
+    if (!tile) return null;
+    const type = (typeOverride && ITEM_META[typeOverride])
+      ? typeOverride
+      : pickWeightedItemFromPool(TEAM_ITEM_POOL);
+    const it = spawnItem(type, tile.x, tile.z, 0, true);
+    if (it) it.spawnAnim = 0.36;
+    const meta = getItemMeta(type);
+    sfx.itemSpawn();
+    spawnRing(tile.x, 0.08, tile.z, meta.hex, 1.45, 0.42);
+    spawnParticles(tile.x, 0.5, tile.z, meta.hex, 12, 3.2, false);
+    return it;
+  }
+
+  function updateTeamItemSpawning(rawDt) {
+    if (state.gameMode !== 'team' || state.mode !== 'playing') return;
+    if (state.team.phase !== 'fight') return;
+    if (state.items.length >= TEAM_MAX_GROUND_ITEMS) {
+      state.team.itemSpawnTimer = TEAM_ITEM_SPAWN_INTERVAL;
+      return;
+    }
+    state.team.itemSpawnTimer = Math.max(0, (state.team.itemSpawnTimer || 0) - rawDt);
+    if (state.team.itemSpawnTimer <= 0) {
+      spawnTeamItem();
+      state.team.itemSpawnTimer = TEAM_ITEM_SPAWN_INTERVAL;
+    }
+  }
+
+  function damageAlly(ally, amount) {
+    if (!ally || !ally.alive || state.gameMode !== 'team' || state.team.phase !== 'fight') return false;
+    if (ally.shieldInvuln > 0 || ally.swordInvuln > 0 || ally.damageInvuln > 0) return false;
+    if (ally.hasShield) {
+      ally.hasShield = false;
+      ally.shieldInvuln = 0.75;
+      if (ally.mesh && ally.mesh.userData && ally.mesh.userData.shieldRing) {
+        ally.mesh.userData.shieldRing.visible = false;
+      }
+      sfx.shieldBreak();
+      spawnParticles(ally.x, (ally.y || 0) + 0.42, ally.z, 0x38bdf8, 14, 3.8, false);
+      spawnRing(ally.x, (ally.y || 0) + 0.08, ally.z, 0x38bdf8, 1.25, 0.32);
+      return false;
+    }
+    const dmg = 1;
+    ally.hp = Math.max(0, (ally.hp || 1) - dmg);
+    if (ally.hp <= 0) {
+      killAlly(ally);
+      return true;
+    }
+    ally.hitFlashTimer = 0.16;
+    ally.damageInvuln = TEAM_CPU_HIT_INVULN;
+    applyBossFlash(ally, true);
+    updateTeamHpBar(ally);
+    sfx.bossHit();
+    spawnParticles(ally.x, (ally.y || 0) + 0.55, ally.z, 0x7dd3fc, 10, 3.4, false);
+    spawnRing(ally.x, (ally.y || 0) + 0.08, ally.z, 0x38bdf8, 1.0, 0.24);
+    return false;
+  }
+
+  function killAlly(ally) {
+    if (!ally || !ally.alive) return;
+    ally.alive = false;
+    ally.hp = 0;
+    state.team.enemyKills = (state.team.enemyKills || 0) + 1;
+    spawnFlyingTurret(ally);
+    if (ally.mesh) entityGroup.remove(ally.mesh);
+    sfx.explosion();
+    spawnParticles(ally.x, (ally.y || 0) + 0.4, ally.z, 0x38bdf8, 16, 4.2, false);
+    spawnParticles(ally.x, (ally.y || 0) + 0.4, ally.z, 0xfef08a, 8, 2.8, false);
+    spawnBlastSphere(ally.x, (ally.y || 0) + 0.38, ally.z, 0.78, 0x38bdf8);
+    spawnRing(ally.x, (ally.y || 0) + 0.05, ally.z, 0x38bdf8, 1.25, 0.34);
+    triggerShake(0.22, 0.18);
+    showPickupToast('💔 ' + (ally.teamLabel || '味方') + ' が撃破された！（続行）');
+    updateHUD();
+  }
+
+  function selectTeamCpuTarget(cpu, opponents) {
+    if (!opponents || opponents.length === 0) return null;
+    // 直前ターゲットが近くで生存していれば一定時間は優先維持してブレ防止
+    let current = null;
+    if (cpu.targetId && (cpu.targetLockTimer || 0) > 0) {
+      for (let i = 0; i < opponents.length; i++) {
+        if (opponents[i].id === cpu.targetId && opponents[i].alive) {
+          current = opponents[i];
+          break;
+        }
+      }
+    }
+    let best = null;
+    let bestScore = Infinity;
+    for (let i = 0; i < opponents.length; i++) {
+      const opp = opponents[i];
+      if (!opp || !opp.alive) continue;
+      const dist = Math.hypot(opp.x - cpu.x, opp.z - cpu.z);
+      let score = dist;
+      if (current && opp.id === current.id) score -= 1.2;
+      if ((opp.hp || 1) === 1) score -= 0.7;
+      if (score < bestScore) {
+        bestScore = score;
+        best = opp;
+      }
+    }
+    if (best) {
+      if (best.id !== cpu.targetId) {
+        cpu.targetId = best.id;
+        cpu.targetLockTimer = 1.6;
+      }
+    }
+    return best;
+  }
+
+  function selectTeamCpuTargetItem(cpu, diff, opponents) {
+    if (!cpu || !cpu.alive || !state.items || state.items.length === 0) return null;
+    const dCfg = diff || VERSUS_DIFFICULTIES[cpu.difficulty] || VERSUS_DIFFICULTIES.normal;
+    const maxHp = cpu.maxHp || TEAM_MAX_HP;
+    const missingHp = Math.max(0, maxHp - (cpu.hp || 0));
+    const baseRange = dCfg.itemSeekRange || 7.5;
+    const healRange = dCfg.itemHealSeekRange || 11.5;
+    const aggr = dCfg.itemSeekAggression || 0.75;
+
+    let best = null;
+    let bestScore = 0.08;
+    for (let i = 0; i < state.items.length; i++) {
+      const it = state.items[i];
+      if (!it) continue;
+      const dist = Math.hypot(it.x - cpu.x, it.z - cpu.z);
+      let weight = 1.0;
+      let maxRange = baseRange;
+
+      if (it.type === 'heal') {
+        if (missingHp > 0) {
+          maxRange = healRange;
+          weight = 2.6 + missingHp * 1.1;
+        } else {
+          maxRange = baseRange * 0.32;
+          weight = 0.2;
+        }
+      } else if (it.type === 'shield') {
+        weight = cpu.hasShield ? 0.2 : 1.35;
+      } else if (it.type === 'sword') {
+        weight = cpu.hasSword ? 0.2 : 1.4;
+      } else if (it.type === 'rapid') {
+        weight = (cpu.rapidTimer || 0) > 1.0 ? 0.4 : 1.28;
+      } else if (it.type === 'snipe') {
+        weight = 1.3;
+      } else {
+        weight = 1.12;
+      }
+
+      if (dist > maxRange) continue;
+      const distFactor = Math.max(0.05, 1.0 - dist / (maxRange + 0.6));
+      let score = distFactor * weight * aggr;
+
+      // 相手チームが近くにいれば取り負けしやすいので軽度に減衰
+      if (opponents && opponents.length > 0) {
+        let minOppD = Infinity;
+        for (let oi = 0; oi < opponents.length; oi++) {
+          const o = opponents[oi];
+          if (!o || !o.alive) continue;
+          const od = Math.hypot(it.x - o.x, it.z - o.z);
+          if (od < minOppD) minOppD = od;
+        }
+        if (minOppD + 1.6 < dist && dCfg.id === 'easy') score *= 0.45;
+      }
+
+      if (score > bestScore) {
+        bestScore = score;
+        best = { item: it, dist: dist, score: score };
+      }
+    }
+    return best;
+  }
+
+  function fireTeamCpuSingleShot(cpu, angleOverride, opts) {
+    if (!cpu || !cpu.alive) return false;
+    if (state.gameMode !== 'team' || state.team.phase !== 'fight') return false;
+    const o = opts || {};
+    if (!o.skipCooldownCheck && (cpu.cooldown || 0) > 0) return false;
+    const cpuMaxBullets = getVersusCpuMaxBullets(cpu);
+    if (getActiveBulletCountByOwner(cpu.id) >= cpuMaxBullets) return false;
+
+    if (o.setCooldown !== false) {
+      const reloadDur = typeof o.reloadDur === 'number' ? o.reloadDur : getVersusCpuReloadDuration(cpu);
+      cpu.cooldown = reloadDur;
+      cpu.reloadMax = reloadDur;
+    }
+
+    const fireAng = (typeof angleOverride === 'number' && Number.isFinite(angleOverride))
+      ? angleOverride
+      : cpu.turretAngle;
+    cpu.turretAngle = fireAng;
+    const useSnipe = (cpu.snipeShots || 0) > 0;
+    const useArc = !useSnipe && (cpu.arcShots || 0) > 0;
+    const useSpreadItem = !useSnipe && !useArc && (cpu.spreadShots || 0) > 0;
+    const usePower = !useSnipe && !useArc && (cpu.powerShots || 0) > 0;
+    const useSeeker = !useSnipe && !useArc && (cpu.seekerShots || 0) > 0;
+    if (useSnipe) cpu.snipeShots--;
+    if (useArc) cpu.arcShots--;
+    if (useSpreadItem) cpu.spreadShots--;
+    if (usePower) cpu.powerShots--;
+    if (useSeeker) cpu.seekerShots--;
+
+    const cY = cpu.y || 0;
+    const isAlly = cpu.team === 'ally';
+    if (useArc) {
+      const mx = cpu.x + Math.cos(fireAng) * 0.54;
+      const mz = cpu.z + Math.sin(fireAng) * 0.54;
+      const arcStartY = cY + ARC_LAUNCH_Y;
+      spawnBullet({
+        fromPlayer: false,
+        team: cpu.team,
+        isArcShot: true,
+        mode: 'parabolic',
+        ownerId: cpu.id,
+        x: mx,
+        z: mz,
+        startY: arcStartY,
+        angle: fireAng,
+        speed: ARC_HSPEED,
+        vy: ARC_VY,
+        maxBounces: 1,
+        rampGrace: 0.08
+      });
+      sfx.arcFire();
+      triggerBarrelRecoil(cpu);
+      spawnParticles(mx, arcStartY, mz, isAlly ? 0x38bdf8 : 0xfb7185, 8, 2.8, false);
+      return true;
+    }
+
+    const fireAngles = useSpreadItem
+      ? [fireAng - SPREAD_ITEM_ANGLE, fireAng, fireAng + SPREAD_ITEM_ANGLE]
+      : [fireAng];
+
+    for (let i = 0; i < fireAngles.length; i++) {
+      const a = fireAngles[i];
+      let offset = 0.54;
+      let mx = cpu.x + Math.cos(a) * offset;
+      let mz = cpu.z + Math.sin(a) * offset;
+      if (isTankPosBlocked(mx, mz, BULLET_RADIUS, 0, false)) {
+        offset = 0.24;
+        mx = cpu.x + Math.cos(a) * offset;
+        mz = cpu.z + Math.sin(a) * offset;
+      }
+      spawnBullet({
+        fromPlayer: false,
+        team: cpu.team,
+        ownerId: cpu.id,
+        x: mx,
+        z: mz,
+        startY: BULLET_Y,
+        angle: a,
+        speed: useSnipe ? (PLAYER_BULLET_SPEED * SNIPE_SPEED_MULT) : VS_CPU_BULLET_SPEED,
+        maxBounces: useSnipe ? SNIPE_MAX_BOUNCES : VS_CPU_MAX_BOUNCES,
+        powerShot: usePower,
+        seeker: useSeeker,
+        snipeShot: useSnipe,
+        ignorePlatformTile: null
+      });
+    }
+    if (useSnipe) sfx.snipeFire();
+    else sfx.enemyFire();
+    triggerBarrelRecoil(cpu);
+    const flashX = cpu.x + Math.cos(fireAng) * 0.54;
+    const flashZ = cpu.z + Math.sin(fireAng) * 0.54;
+    const flashCol = useSnipe ? 0xff2442 : (isAlly ? 0x38bdf8 : 0xfb7185);
+    spawnParticles(flashX, BULLET_Y, flashZ, flashCol, useSnipe ? 10 : 6, useSnipe ? 3.5 : 2.5, false);
+    return true;
+  }
+
+  function fireTeamCpuShot(cpu, angleOverride) {
+    if (!cpu || !cpu.alive) return false;
+    if (state.gameMode !== 'team' || state.team.phase !== 'fight') return false;
+    if ((cpu.cooldown || 0) > 0 || (cpu.burstRemaining || 0) > 0) return false;
+    const cpuMaxBullets = getVersusCpuMaxBullets(cpu);
+    if (getActiveBulletCountByOwner(cpu.id) >= cpuMaxBullets) return false;
+
+    const fireAng = (typeof angleOverride === 'number' && Number.isFinite(angleOverride))
+      ? angleOverride
+      : cpu.turretAngle;
+    const isSnipe = (cpu.snipeShots || 0) > 0;
+    const isRapid = !isSnipe && (cpu.rapidTimer || 0) > 0;
+    const reloadDur = getVersusCpuReloadDuration(cpu);
+    const fired = fireTeamCpuSingleShot(cpu, fireAng, {
+      skipCooldownCheck: true,
+      setCooldown: true,
+      reloadDur: reloadDur
+    });
+    if (!fired) return false;
+
+    if (isRapid && RAPID_ITEM_BURST_COUNT > 1) {
+      cpu.burstRemaining = RAPID_ITEM_BURST_COUNT - 1;
+      cpu.burstStep = RAPID_ITEM_BURST_STEP;
+      cpu.burstTimer = RAPID_ITEM_BURST_STEP;
+      cpu.burstAngle = fireAng;
+      cpu.burstFromItem = true;
+    }
+    return true;
+  }
+
+  function applyTeamCpuSwordHits(cpu) {
+    if (!cpu || !cpu.alive || !cpu.hasSword) return 0;
+    const hitIds = cpu.swordHitIds || (cpu.swordHitIds = new Set());
+    let hits = 0;
+    const isAlly = cpu.team === 'ally';
+    const targets = isAlly
+      ? state.enemies
+      : (state.player && state.player.alive ? [state.player].concat(state.allies) : state.allies);
+
+    for (let i = 0; i < targets.length; i++) {
+      const t = targets[i];
+      if (!t || !t.alive || hitIds.has(t.id)) continue;
+      if (isTargetInSwordArc(cpu, t, cpu.swordAngle, SWORD_RANGE, TANK_RADIUS)) {
+        hitIds.add(t.id);
+        hits++;
+        sfx.swordHit();
+        spawnParticles(t.x, (t.y || 0) + 0.45, t.z, isAlly ? 0x38bdf8 : 0xfb7185, 10, 3.6, false);
+        spawnRing(t.x, (t.y || 0) + 0.08, t.z, isAlly ? 0x7dd3fc : 0xfda4af, 0.9, 0.22);
+        if (t === state.player) {
+          damagePlayer(false);
+        } else if (isAlly) {
+          damageEnemy(t, 1, { source: 'ally_sword', bounces: 0 });
+        } else {
+          damageAlly(t, 1);
+        }
+      }
+    }
+    return hits;
+  }
+
+  function triggerTeamCpuSwordSlash(cpu, angleOverride) {
+    if (!cpu || !cpu.alive || !cpu.hasSword || state.team.phase !== 'fight') return false;
+    if (cpu.swordCooldown > 0 || cpu.swordTime > 0) return false;
+    const diff = VERSUS_DIFFICULTIES[cpu.difficulty] || VERSUS_DIFFICULTIES.normal;
+    const angle = (typeof angleOverride === 'number' && Number.isFinite(angleOverride))
+      ? angleOverride
+      : cpu.turretAngle;
+    const isAlly = cpu.team === 'ally';
+
+    cpu.aimState = 'idle';
+    cpu.aimTimer = 0;
+    cpu.burstRemaining = 0;
+    cpu.burstTimer = 0;
+    cpu.burstFromItem = false;
+    cpu.turretAngle = angle;
+    cpu.swordAngle = angle;
+    cpu.swordDuration = SWORD_DURATION;
+    cpu.swordTime = SWORD_DURATION;
+    cpu.swordInvuln = SWORD_INVULN_TIME;
+    cpu.swordCooldown = diff.swordCooldown;
+    cpu.swordReactTimer = diff.swordReactDelay;
+    cpu.swordHitIds = new Set();
+
+    sfx.swordSlash();
+    spawnSlashArc(cpu.x, cpu.y || 0, cpu.z, angle, SWORD_RANGE + 0.14, SWORD_ARC_RAD, isAlly ? 0x38bdf8 : 0xf43f5e, 0xfef08a, SWORD_DURATION);
+    spawnParticles(cpu.x + Math.cos(angle) * 0.55, (cpu.y || 0) + 0.42, cpu.z + Math.sin(angle) * 0.55, isAlly ? 0x7dd3fc : 0xfda4af, 8, 3.0, false);
+    applyTeamCpuSwordHits(cpu);
+    return true;
+  }
+
+  function updateTeamCpuAimVisuals(cpu, rawDt) {
+    if (!cpu || !cpu.mesh || !cpu.mesh.userData) return;
+    const ud = cpu.mesh.userData;
+    const isAlly = cpu.team === 'ally';
+    const aiming = cpu.alive && cpu.aimState === 'aiming' && state.team.phase === 'fight';
+    const pulse = 0.5 + 0.5 * Math.sin(state.elapsed * 20);
+
+    if (ud.turretMat && ud.turretMat.emissive && cpu.hitFlashTimer <= 0) {
+      if (aiming) {
+        ud.turretMat.emissive.setHex(isAlly ? 0x38bdf8 : 0xfb7185);
+        ud.turretMat.emissiveIntensity = 0.30 + pulse * 0.22;
+      } else {
+        ud.turretMat.emissive.setHex(0x000000);
+        ud.turretMat.emissiveIntensity = 0.0;
+      }
+    }
+    if (ud.aimBeam) {
+      ud.aimBeam.visible = aiming;
+      if (aiming && ud.aimBeam.material) {
+        ud.aimBeam.material.opacity = 0.32 + pulse * 0.35;
+      }
+    }
+    if (ud.telegraph && ud.telegraph.material) {
+      ud.telegraph.material.opacity = aiming ? (0.48 + pulse * 0.42) : 0;
+    }
+    if (ud.shieldRing) {
+      ud.shieldRing.visible = !!(cpu.alive && cpu.hasShield);
+      if (ud.shieldRing.visible) {
+        ud.shieldRing.rotation.z += (rawDt || 0.016) * 2.4;
+        ud.shieldRing.scale.setScalar(0.96 + Math.sin(state.elapsed * 5) * 0.05);
+      }
+    }
+    updateTankSwordVisuals(cpu, !isAlly, rawDt);
+  }
+
+  function updateTeamCpu(cpu, dt, rawDt) {
+    if (!cpu || !cpu.alive) return;
+    const realDt = rawDt !== undefined ? rawDt : dt;
+    const diff = VERSUS_DIFFICULTIES[cpu.difficulty] || VERSUS_DIFFICULTIES.normal;
+
+    if (cpu.damageInvuln > 0) cpu.damageInvuln = Math.max(0, cpu.damageInvuln - dt);
+    if (cpu.hitFlashTimer > 0) {
+      cpu.hitFlashTimer = Math.max(0, cpu.hitFlashTimer - realDt);
+      if (cpu.hitFlashTimer === 0) applyBossFlash(cpu, false);
+    }
+
+    if (state.team.phase !== 'fight') {
+      cpu.burstRemaining = 0;
+      cpu.burstTimer = 0;
+      cpu.burstFromItem = false;
+      cpu.mesh.visible = true;
+      updateTeamCpuAimVisuals(cpu, realDt);
+      return;
+    }
+
+    if (cpu.swordCooldown > 0) cpu.swordCooldown = Math.max(0, cpu.swordCooldown - dt);
+    if (cpu.swordInvuln > 0) cpu.swordInvuln = Math.max(0, cpu.swordInvuln - dt);
+    if (cpu.shieldInvuln > 0) cpu.shieldInvuln = Math.max(0, cpu.shieldInvuln - dt);
+    if (cpu.rapidTimer > 0) cpu.rapidTimer = Math.max(0, cpu.rapidTimer - dt);
+    if (cpu.lastPickupTimer > 0) {
+      cpu.lastPickupTimer = Math.max(0, cpu.lastPickupTimer - realDt);
+      if (cpu.lastPickupTimer === 0) cpu.lastPickupText = '';
+    }
+    if (cpu.targetLockTimer > 0) cpu.targetLockTimer = Math.max(0, cpu.targetLockTimer - dt);
+
+    const isAlly = cpu.team === 'ally';
+    const opponents = [];
+    if (isAlly) {
+      for (let i = 0; i < state.enemies.length; i++) {
+        if (state.enemies[i] && state.enemies[i].alive) opponents.push(state.enemies[i]);
+      }
+    } else {
+      if (state.player && state.player.alive) opponents.push(state.player);
+      for (let i = 0; i < state.allies.length; i++) {
+        if (state.allies[i] && state.allies[i].alive) opponents.push(state.allies[i]);
+      }
+    }
+    const target = selectTeamCpuTarget(cpu, opponents);
+    if (!target) {
+      cpu.mesh.visible = true;
+      updateTeamCpuAimVisuals(cpu, realDt);
+      return;
+    }
+
+    const dxT = target.x - cpu.x;
+    const dzT = target.z - cpu.z;
+    const distT = Math.hypot(dxT, dzT) || 0.001;
+    const ux = dxT / distT;
+    const uz = dzT / distT;
+    const toTargetAngle = Math.atan2(dzT, dxT);
+
+    // 1. 敵弾回避スキャン（味方弾はFFなしのため無視）
+    cpu.dodgeCheckTimer -= dt;
+    if (cpu.dodgeCheckTimer <= 0) {
+      cpu.dodgeCheckTimer = diff.dodgeCheckInterval;
+      let closestDist = diff.dodgeReactDist;
+      let evadeX = 0;
+      let evadeZ = 0;
+      for (let bi = 0; bi < state.bullets.length; bi++) {
+        const b = state.bullets[bi];
+        if (!b || b.team === cpu.team) continue;
+        const bSpd = Math.hypot(b.vx, b.vz) || 1;
+        const bdx = b.vx / bSpd;
+        const bdz = b.vz / bSpd;
+        const toCx = cpu.x - b.x;
+        const toCz = cpu.z - b.z;
+        const proj = toCx * bdx + toCz * bdz;
+        if (proj < -0.2 || proj > closestDist) continue;
+        const perpX = toCx - bdx * proj;
+        const perpZ = toCz - bdz * proj;
+        const perpDist = Math.hypot(perpX, perpZ);
+        if (perpDist <= TANK_RADIUS + 0.62) {
+          closestDist = proj;
+          const leftX = -bdz;
+          const leftZ = bdx;
+          const rightX = bdz;
+          const rightZ = -bdx;
+          const leftBlocked = isTankPosBlocked(cpu.x + leftX * 0.9, cpu.z + leftZ * 0.9, TANK_RADIUS, 0, false);
+          const rightBlocked = isTankPosBlocked(cpu.x + rightX * 0.9, cpu.z + rightZ * 0.9, TANK_RADIUS, 0, false);
+          if (!leftBlocked && rightBlocked) {
+            evadeX = leftX; evadeZ = leftZ;
+          } else if (leftBlocked && !rightBlocked) {
+            evadeX = rightX; evadeZ = rightZ;
+          } else {
+            const side = (perpX * leftX + perpZ * leftZ) >= 0 ? 1 : -1;
+            evadeX = leftX * side;
+            evadeZ = leftZ * side;
+          }
+        }
+      }
+      if ((evadeX !== 0 || evadeZ !== 0) && Math.random() < diff.dodgeChance) {
+        cpu.dodgeTimer = 0.44;
+        cpu.dodgeVx = evadeX;
+        cpu.dodgeVz = evadeZ;
+      }
+    }
+
+    // 2. 移動（回避・アイテム取得・距離調整＋味方同士の密集回避）
+    cpu.strafeSwapTimer -= dt;
+    if (cpu.strafeSwapTimer <= 0) {
+      cpu.strafeDir = -cpu.strafeDir;
+      cpu.strafeSwapTimer = 1.5 + Math.random() * 1.8;
+    }
+    if (cpu.dodgeTimer > 0) cpu.dodgeTimer = Math.max(0, cpu.dodgeTimer - dt);
+    if (cpu.avoidTimer > 0) cpu.avoidTimer = Math.max(0, cpu.avoidTimer - dt);
+
+    let desiredX = 0;
+    let desiredZ = 0;
+    const targetItemInfo = cpu.dodgeTimer > 0 ? null : selectTeamCpuTargetItem(cpu, diff, opponents);
+    if (cpu.dodgeTimer > 0) {
+      cpu.itemTargetId = null;
+      desiredX = cpu.dodgeVx;
+      desiredZ = cpu.dodgeVz;
+    } else if (targetItemInfo) {
+      const it = targetItemInfo.item;
+      cpu.itemTargetId = it.id;
+      const idx = it.x - cpu.x;
+      const idz = it.z - cpu.z;
+      const idLen = Math.hypot(idx, idz) || 1;
+      desiredX = idx / idLen;
+      desiredZ = idz / idLen;
+    } else {
+      cpu.itemTargetId = null;
+      const px = -uz * cpu.strafeDir;
+      const pz = ux * cpu.strafeDir;
+      const cpuHasMelee = !!(cpu.hasSword && (cpu.swordCooldown || 0) <= 0.35);
+      const prefMin = cpuHasMelee ? Math.max(0.85, SWORD_RANGE * 0.72) : diff.preferredDistMin;
+      const prefMax = cpuHasMelee ? Math.max(1.45, SWORD_RANGE * 1.25) : diff.preferredDistMax;
+      if (distT > prefMax) {
+        desiredX = ux * (cpuHasMelee ? 0.88 : 0.78) + px * (cpuHasMelee ? 0.47 : 0.62);
+        desiredZ = uz * (cpuHasMelee ? 0.88 : 0.78) + pz * (cpuHasMelee ? 0.47 : 0.62);
+      } else if (distT < prefMin) {
+        desiredX = -ux * 0.68 + px * 0.74;
+        desiredZ = -uz * 0.68 + pz * 0.74;
+      } else {
+        desiredX = px * 0.92 + ux * (cpuHasMelee ? 0.25 : 0.12);
+        desiredZ = pz * 0.92 + uz * (cpuHasMelee ? 0.25 : 0.12);
+      }
+    }
+
+    // 味方戦車同士が近すぎるときは軽く離れる（3v3の団子状態防止）
+    const teammates = isAlly
+      ? (state.player && state.player.alive ? [state.player].concat(state.allies) : state.allies)
+      : state.enemies;
+    for (let ti = 0; ti < teammates.length; ti++) {
+      const mate = teammates[ti];
+      if (!mate || !mate.alive || mate.id === cpu.id) continue;
+      const mdx = cpu.x - mate.x;
+      const mdz = cpu.z - mate.z;
+      const md = Math.hypot(mdx, mdz);
+      if (md > 0.001 && md < 1.55) {
+        const push = (1.55 - md) / 1.55;
+        desiredX += (mdx / md) * push * 1.1;
+        desiredZ += (mdz / md) * push * 1.1;
+      }
+    }
+
+    const dLen = Math.hypot(desiredX, desiredZ) || 1;
+    let steerAngle = Math.atan2(desiredZ / dLen, desiredX / dLen);
+    const directBlocked = isTankPosBlocked(cpu.x + Math.cos(steerAngle) * 0.72, cpu.z + Math.sin(steerAngle) * 0.72, TANK_RADIUS, 0, false);
+    if (directBlocked || cpu.avoidTimer > 0) {
+      const offsets = [
+        cpu.avoidDir * 0.85,
+        cpu.avoidDir * 1.45,
+        -cpu.avoidDir * 0.85,
+        -cpu.avoidDir * 1.45,
+        Math.PI
+      ];
+      for (let oi = 0; oi < offsets.length; oi++) {
+        const cand = steerAngle + offsets[oi];
+        if (!isTankPosBlocked(cpu.x + Math.cos(cand) * 0.76, cpu.z + Math.sin(cand) * 0.76, TANK_RADIUS, 0, false)) {
+          steerAngle = cand;
+          break;
+        }
+      }
+      if (directBlocked && cpu.avoidTimer <= 0) cpu.avoidTimer = 0.45;
+    }
+
+    const aimSpeedFactor = cpu.aimState === 'aiming' ? 0.55 : 1.0;
+    const moveStep = diff.moveSpeed * aimSpeedFactor * dt;
+    const prevX = cpu.x;
+    const prevZ = cpu.z;
+    cpu.x += Math.cos(steerAngle) * moveStep;
+    cpu.z += Math.sin(steerAngle) * moveStep;
+    resolveTankWalls(cpu, TANK_RADIUS);
+
+    const movedX = cpu.x - prevX;
+    const movedZ = cpu.z - prevZ;
+    const movedDist = Math.hypot(movedX, movedZ);
+    if (moveStep > 1e-4 && movedDist < moveStep * 0.3) {
+      cpu.stuckTimer += dt;
+      if (cpu.stuckTimer > 0.35) {
+        cpu.avoidDir = -cpu.avoidDir;
+        cpu.strafeDir = -cpu.strafeDir;
+        cpu.stuckTimer = 0;
+      }
+    } else {
+      cpu.stuckTimer = Math.max(0, cpu.stuckTimer - dt * 1.5);
+    }
+
+    const targetBody = movedDist > 0.002 ? Math.atan2(movedZ, movedX) : steerAngle;
+    cpu.bodyAngle += normAngle(targetBody - cpu.bodyAngle) * Math.min(1, dt * 9.0);
+
+    // 3. 自動剣撃（剣所持時、射程内の相手へ発動）
+    if (cpu.hasSword) {
+      if (cpu.swordTime > 0) {
+        cpu.swordTime = Math.max(0, cpu.swordTime - dt);
+        applyTeamCpuSwordHits(cpu);
+      } else if (cpu.swordCooldown <= 0) {
+        let inArc = false;
+        for (let oi = 0; oi < opponents.length; oi++) {
+          if (isTargetInSwordArc(cpu, opponents[oi], cpu.turretAngle, SWORD_RANGE, TANK_RADIUS)) {
+            inArc = true;
+            break;
+          }
+        }
+        if (inArc) {
+          cpu.swordReactTimer = Math.max(0, (cpu.swordReactTimer || 0) - dt);
+          if (cpu.swordReactTimer <= 0) {
+            triggerTeamCpuSwordSlash(cpu);
+          }
+        } else {
+          cpu.swordReactTimer = diff.swordReactDelay;
+        }
+      }
+    } else {
+      cpu.swordTime = 0;
+      cpu.swordInvuln = 0;
+      cpu.swordReactTimer = diff.swordReactDelay;
+    }
+
+    // 4. 照準→発射サイクル（プレイヤーがスロー中でも世界速度dtで動作＝プレイヤー有利）
+    const cpuRapidActive = (cpu.rapidTimer || 0) > 0 || (cpu.burstRemaining || 0) > 0;
+    if ((cpu.cooldown || 0) > 0) {
+      cpu.cooldown = Math.max(0, cpu.cooldown - dt);
+    }
+
+    if ((cpu.burstRemaining || 0) > 0 && cpu.swordTime <= 0) {
+      cpu.turretAngle = cpu.burstAngle;
+      cpu.burstTimer = (cpu.burstTimer || 0) - dt;
+      if (cpu.burstTimer <= 0) {
+        const firedBurst = fireTeamCpuSingleShot(cpu, cpu.burstAngle, {
+          skipCooldownCheck: true,
+          setCooldown: false
+        });
+        if (firedBurst) {
+          cpu.burstRemaining--;
+          if (cpu.burstRemaining > 0) {
+            cpu.burstTimer = cpu.burstStep || RAPID_ITEM_BURST_STEP;
+          } else {
+            cpu.burstTimer = 0;
+            cpu.burstFromItem = false;
+          }
+        } else {
+          cpu.burstRemaining = 0;
+          cpu.burstTimer = 0;
+          cpu.burstFromItem = false;
+        }
+      }
+    }
+
+    const cpuMaxBullets = getVersusCpuMaxBullets(cpu);
+    if (cpu.aimState === 'idle' && cpu.swordTime <= 0 && (cpu.burstRemaining || 0) <= 0) {
+      const idleDiff = normAngle(toTargetAngle - cpu.turretAngle);
+      const idleTurn = (cpuRapidActive ? 6.5 : 2.8) * dt;
+      cpu.turretAngle += Math.max(-idleTurn, Math.min(idleTurn, idleDiff));
+
+      cpu.fireTimer -= dt;
+      const activeOwnBullets = getActiveBulletCountByOwner(cpu.id);
+      if (cpu.fireTimer <= 0 && (cpu.cooldown || 0) <= 0 && activeOwnBullets < cpuMaxBullets) {
+        const shot = findCpuShotAngle(cpu, target, diff);
+        cpu.aimState = 'aiming';
+        cpu.aimTargetAngle = shot.angle;
+        cpu.aimMode = shot.mode;
+        const baseAimDur = diff.aimDurationMin + Math.random() * (diff.aimDurationMax - diff.aimDurationMin);
+        const aimDur = (cpu.rapidTimer || 0) > 0 ? Math.min(0.42, baseAimDur * 0.55) : baseAimDur;
+        cpu.aimTimer = aimDur;
+        cpu.aimLockTime = Math.min(0.18, aimDur * 0.26);
+      }
+    } else if (cpu.aimState === 'aiming') {
+      cpu.aimTimer -= dt;
+      if (cpu.aimTimer > cpu.aimLockTime) {
+        if (cpu.aimMode === 'direct') {
+          const liveAng = Math.atan2(target.z - cpu.z, target.x - cpu.x);
+          const liveErr = normAngle(liveAng - cpu.aimTargetAngle);
+          cpu.aimTargetAngle = normAngle(cpu.aimTargetAngle + Math.max(-2.2 * dt, Math.min(2.2 * dt, liveErr)));
+        }
+        const tDiff = normAngle(cpu.aimTargetAngle - cpu.turretAngle);
+        const maxTurn = diff.turretTurnRate * ((cpu.rapidTimer || 0) > 0 ? 1.5 : 1.0) * dt;
+        cpu.turretAngle = normAngle(cpu.turretAngle + Math.max(-maxTurn, Math.min(maxTurn, tDiff)));
+      }
+      if (cpu.aimTimer <= 0) {
+        const wasRapidItem = (cpu.rapidTimer || 0) > 0;
+        const fired = fireTeamCpuShot(cpu, cpu.turretAngle);
+        cpu.aimState = 'idle';
+        cpu.aimTimer = 0;
+        if (fired) {
+          cpu.fireTimer = wasRapidItem
+            ? RAPID_ITEM_BURST_POST_COOLDOWN
+            : (diff.fireCooldownMin + Math.random() * (diff.fireCooldownMax - diff.fireCooldownMin));
+        } else {
+          cpu.fireTimer = 0.14;
+        }
+      }
+    }
+
+    cpu.mesh.position.set(cpu.x, cpu.y, cpu.z);
+    cpu.mesh.visible = cpu.damageInvuln > 0 ? (Math.floor(state.elapsed * 20) % 2 === 0) : true;
+    cpu.mesh.userData.bodyGroup.rotation.y = -cpu.bodyAngle;
+    cpu.mesh.userData.turretGroup.rotation.y = -cpu.turretAngle;
+    updateBarrelRecoil(cpu, realDt);
+    updateTeamCpuAimVisuals(cpu, realDt);
+  }
+
+  function resolveTeamTankSeparation() {
+    const units = [];
+    if (state.player && state.player.alive) units.push(state.player);
+    for (let i = 0; i < state.allies.length; i++) {
+      if (state.allies[i] && state.allies[i].alive) units.push(state.allies[i]);
+    }
+    for (let i = 0; i < state.enemies.length; i++) {
+      if (state.enemies[i] && state.enemies[i].alive) units.push(state.enemies[i]);
+    }
+    const minDist = TANK_RADIUS * 2.08;
+    for (let i = 0; i < units.length; i++) {
+      for (let j = i + 1; j < units.length; j++) {
+        const a = units[i];
+        const b = units[j];
+        const dx = b.x - a.x;
+        const dz = b.z - a.z;
+        const dSq = dx * dx + dz * dz;
+        if (dSq < minDist * minDist && dSq > 1e-8) {
+          const d = Math.sqrt(dSq);
+          const overlap = (minDist - d) * 0.5;
+          const nx = dx / d;
+          const nz = dz / d;
+          a.x -= nx * overlap;
+          a.z -= nz * overlap;
+          b.x += nx * overlap;
+          b.z += nz * overlap;
+          resolveTankWalls(a, TANK_RADIUS);
+          resolveTankWalls(b, TANK_RADIUS);
+          if (a.mesh) a.mesh.position.set(a.x, a.y || 0, a.z);
+          if (b.mesh) b.mesh.position.set(b.x, b.y || 0, b.z);
+        }
+      }
+    }
+  }
+
+  function updateTeamCpus(dt, rawDt) {
+    for (let i = 0; i < state.allies.length; i++) {
+      updateTeamCpu(state.allies[i], dt, rawDt);
+    }
+    for (let i = 0; i < state.enemies.length; i++) {
+      updateTeamCpu(state.enemies[i], dt, rawDt);
+    }
+    if (state.team.phase === 'fight') {
+      resolveTeamTankSeparation();
+    }
+  }
+
   function showPickupToast(text) {
     if (!pickupToast) return;
     pickupToast.textContent = text;
@@ -14552,10 +16532,34 @@
     if (stageHint) {
       stageHint.classList.toggle('vs-offset', state.gameMode === 'versus');
     }
-    if (state.gameMode === 'versus') {
+    if (state.gameMode === 'team') {
+      const fmtLabel = (state.team && state.team.format) ? state.team.format : '2v2';
+      if (hudStageLabel) hudStageLabel.textContent = fmtLabel;
+      else hudStage.textContent = fmtLabel;
+      hudStage.classList.remove('dm-mode', 'duel-mode', 'vs-mode');
+      hudStage.classList.add('team-mode');
+      if (hudHp) {
+        const p = state.player;
+        const maxHp = (p && p.maxHp) || TEAM_MAX_HP;
+        const hp = p && p.alive ? Math.max(0, Math.min(maxHp, p.hp)) : 0;
+        let heartsHtml = '';
+        for (let i = 0; i < maxHp; i++) {
+          heartsHtml += '<span class="' + (i < hp ? 'heart-on' : 'heart-off') + '">♥</span>';
+        }
+        hudHp.innerHTML = heartsHtml;
+        hudHp.style.display = 'inline-flex';
+      }
+      const counts = getTeamAliveCounts();
+      hudEnemies.style.display = '';
+      hudEnemies.classList.remove('vs-score');
+      hudEnemies.classList.add('team-score');
+      hudEnemies.innerHTML = '<span class="team-cnt-ally">青' + counts.ally + '</span><span>-</span><span class="team-cnt-enemy">赤' + counts.enemy + '</span>';
+      if (hudCpuHp) hudCpuHp.style.display = 'none';
+      if (hudKills) hudKills.style.display = 'none';
+    } else if (state.gameMode === 'versus') {
       if (hudStageLabel) hudStageLabel.textContent = 'VS R' + state.vs.round;
       else hudStage.textContent = 'VS R' + state.vs.round;
-      hudStage.classList.remove('dm-mode', 'duel-mode');
+      hudStage.classList.remove('dm-mode', 'duel-mode', 'team-mode');
       hudStage.classList.add('vs-mode');
       if (hudHp) {
         const p = state.player;
@@ -14570,6 +16574,7 @@
       }
       hudEnemies.style.display = '';
       hudEnemies.textContent = state.vs.playerWins + ' - ' + state.vs.cpuWins;
+      hudEnemies.classList.remove('team-score');
       hudEnemies.classList.add('vs-score');
       if (hudCpuHp) {
         const cpu = getVersusCpu();
@@ -14586,7 +16591,7 @@
     } else if (state.gameMode === 'deathmatch') {
       if (hudStageLabel) hudStageLabel.textContent = 'WAVE ' + state.dm.wave;
       else hudStage.textContent = 'WAVE ' + state.dm.wave;
-      hudStage.classList.remove('vs-mode', 'duel-mode');
+      hudStage.classList.remove('vs-mode', 'duel-mode', 'team-mode');
       hudStage.classList.add('dm-mode');
       if (hudHp) {
         const p = state.player;
@@ -14601,7 +16606,7 @@
       }
       hudEnemies.style.display = '';
       hudEnemies.textContent = '残敵 ' + aliveCount;
-      hudEnemies.classList.remove('vs-score');
+      hudEnemies.classList.remove('vs-score', 'team-score');
       if (hudCpuHp) hudCpuHp.style.display = 'none';
       if (hudKills) {
         hudKills.textContent = '撃破 ' + state.dm.kills;
@@ -14612,9 +16617,9 @@
       const isDuel = isCurrentStageDuel();
       if (hudStageLabel) hudStageLabel.textContent = stageTxt;
       else hudStage.textContent = stageTxt;
-      hudStage.classList.remove('dm-mode', 'vs-mode');
+      hudStage.classList.remove('dm-mode', 'vs-mode', 'team-mode');
       hudStage.classList.toggle('duel-mode', isDuel);
-      hudEnemies.classList.remove('vs-score');
+      hudEnemies.classList.remove('vs-score', 'team-score');
       if (isDuel) {
         if (hudHp) {
           const p = state.player;
@@ -14755,7 +16760,7 @@
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.2';
+    const themeTagText = theme.label + ' / v5.3';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -15217,21 +17222,23 @@
       closeHelpModal();
     }
     ovTag.className = 'card-tag';
-    if (ovPrimary) ovPrimary.classList.remove('launch-dm', 'launch-vs', 'is-launch-2line');
+    if (ovPrimary) ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team', 'is-launch-2line');
     if (ovUnlockBanner) ovUnlockBanner.style.display = 'none';
     if (ovResultBox) ovResultBox.style.display = 'none';
     if (ovDmResult) ovDmResult.style.display = 'none';
     if (ovVsResult) ovVsResult.style.display = 'none';
+    if (ovTeamResult) ovTeamResult.style.display = 'none';
     if (ovStagePanel) ovStagePanel.style.display = 'none';
     if (ovDeathmatchBox) ovDeathmatchBox.style.display = 'none';
     if (ovVersusBox) ovVersusBox.style.display = 'none';
+    if (ovTeamBox) ovTeamBox.style.display = 'none';
     if (ovTotalTime) ovTotalTime.style.display = 'none';
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.2';
+      ovTag.textContent = '3D DIORAMA v5.3';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
-      ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘＆1vs1スロー対戦';
+      ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
       state.titleTab = curTab;
       if (overlayCard) overlayCard.setAttribute('data-active-tab', curTab);
@@ -15243,14 +17250,45 @@
       if (ovStagePanel) ovStagePanel.style.display = curTab === 'stage' ? 'block' : 'none';
       if (ovDeathmatchBox) ovDeathmatchBox.style.display = curTab === 'deathmatch' ? 'block' : 'none';
       if (ovVersusBox) ovVersusBox.style.display = curTab === 'versus' ? 'block' : 'none';
+      if (ovTeamBox) ovTeamBox.style.display = curTab === 'team' ? 'block' : 'none';
       const curStageTheme = (STAGES[state.stageIndex] && STAGES[state.stageIndex].theme) || 'garden';
       setTitleTheme(curStageTheme, false);
       refreshStageSelectTimes();
       refreshDeathmatchTitleBest();
       refreshVersusTitleRecords();
+      refreshTeamTitleRecords();
       updateEquipSummary();
       updateTitleLaunchButton();
       ovSecondary.style.display = 'none';
+    } else if (state.mode === 'team_result') {
+      const res = state.team.lastResult || recordTeamMatch(state.team.winner || 'enemy');
+      const isWin = res.winner === 'ally';
+      ovTag.textContent = isWin ? ('TEAM ' + res.format + ' VICTORY!') : ('TEAM ' + res.format + ' DEFEAT');
+      ovTag.classList.add(isWin ? 'clear' : 'fail');
+      ovTitle.textContent = isWin ? 'チーム戦勝利！' : '敗北…';
+      ovDesc.textContent = isWin
+        ? ('味方CPUとの連携で赤チーム（' + res.difficultyLabel + '）を全滅させました！')
+        : (res.lossReason === 'self'
+          ? ('自爆により敗北！反射軌道に注意して再戦しよう。')
+          : ('プレイヤーが撃破され敗北…味方と連携して再戦しよう！'));
+      if (ovTeamResult) {
+        if (teamResAlly) teamResAlly.textContent = String(res.allyAlive);
+        if (teamResEnemy) teamResEnemy.textContent = String(res.enemyAlive);
+        if (teamResMeta) {
+          teamResMeta.innerHTML =
+            '<span class="result-stat-chip">形式: ' + res.format + '</span>' +
+            '<span class="result-stat-chip">難易度: ' + res.difficultyLabel + '</span>' +
+            '<span class="result-stat-chip">試合時間: ' + formatTime(res.matchTime) + '</span>' +
+            '<span class="result-stat-chip">自機撃破: ' + res.playerKills + '体</span>';
+        }
+        if (teamResRecord) {
+          teamResRecord.textContent = '🏆 ' + res.format + '・' + res.difficultyLabel + ' 通算戦績：' + res.record.wins + '勝 ' + res.record.losses + '敗';
+        }
+        ovTeamResult.style.display = 'block';
+      }
+      ovPrimary.textContent = 'もう一度';
+      ovSecondary.textContent = 'タイトルへ';
+      ovSecondary.style.display = 'block';
     } else if (state.mode === 'vs_result') {
       const res = state.vs.lastResult || recordVersusMatch(state.vs.winner || 'cpu');
       const isWin = res.winner === 'player';
@@ -16479,6 +18517,7 @@
       } else {
         showPickupToast('💚 HP満タン！ (上限' + cap + ')');
       }
+      if (state.gameMode === 'team') updateTeamHpBar(p);
       sfx.heal();
       const healCol = getItemMeta('heal').hex;
       spawnParticles(item.x, (item.y || 0) + 0.45, item.z, healCol, 14, 3.4, false);
@@ -16541,17 +18580,18 @@
       const beforeHp = typeof cpu.hp === 'number' ? cpu.hp : cap;
       if (beforeHp < cap) {
         cpu.hp = Math.min(cap, beforeHp + 1);
-        notice = 'CPU取得: 💚 回復 (' + cpu.hp + '/' + cap + ')';
+        notice = (cpu.teamLabel || 'CPU') + '取得: 💚 回復 (' + cpu.hp + '/' + cap + ')';
       } else {
-        notice = 'CPU取得: 💚 回復(満タン)';
+        notice = (cpu.teamLabel || 'CPU') + '取得: 💚 回復(満タン)';
       }
-      updateBossHpBar(cpu);
+      if (cpu.isTeamCpu) updateTeamHpBar(cpu);
+      else updateBossHpBar(cpu);
       updateHUD();
     } else if (item.type === 'sword') {
       cpu.hasSword = true;
       cpu.swordCooldown = 0;
-      notice = 'CPU取得: ⚔ 剣（自動剣撃）';
-      updateTankSwordVisuals(cpu, true, 0.016);
+      notice = (cpu.teamLabel || 'CPU') + '取得: ⚔ 剣（自動剣撃）';
+      updateTankSwordVisuals(cpu, !cpu.isAlly, 0.016);
     } else if (item.type === 'snipe') {
       cpu.snipeShots = Math.min(6, (cpu.snipeShots || 0) + SNIPE_SHOT_COUNT);
       cpu.burstRemaining = 0;
@@ -16571,6 +18611,9 @@
     const col = getItemMeta(item.type).hex;
     spawnParticles(item.x, (item.y || 0) + 0.45, item.z, col, 12, 3.2, false);
     spawnRing(item.x, (item.y || 0) + 0.06, item.z, col, 1.0, 0.3);
+    if (cpu.mesh && cpu.mesh.userData && cpu.mesh.userData.shieldRing) {
+      cpu.mesh.userData.shieldRing.visible = !!cpu.hasShield;
+    }
     updateCpuItemHUD();
     updateVersusReloadHUD();
   }
@@ -16578,8 +18621,11 @@
   function updateItems(dt) {
     const p = state.player;
     const isVersus = state.gameMode === 'versus';
+    const isTeam = state.gameMode === 'team';
     const cpu = isVersus ? getVersusCpu() : null;
-    const canPickup = state.mode === 'playing' && (!isVersus || state.vs.phase === 'fight');
+    const canPickup = state.mode === 'playing' &&
+      (!isVersus || state.vs.phase === 'fight') &&
+      (!isTeam || state.team.phase === 'fight');
 
     for (let i = state.items.length - 1; i >= 0; i--) {
       const it = state.items[i];
@@ -16616,23 +18662,52 @@
         }
       }
       if (canPickup) {
-        let pDist = Infinity;
+        let bestDist = Infinity;
+        let bestKind = null; // 'player' | 'cpu'
+        let bestCpu = null;
         if (p && p.alive && Math.abs((p.y || 0) - (it.y || 0)) <= 0.65) {
           const d = Math.hypot(p.x - it.x, p.z - it.z);
-          if (d <= ITEM_PICKUP_RADIUS) pDist = d;
+          if (d <= ITEM_PICKUP_RADIUS && d < bestDist) {
+            bestDist = d;
+            bestKind = 'player';
+          }
         }
-        let cDist = Infinity;
-        if (cpu && cpu.alive && Math.abs((cpu.y || 0) - (it.y || 0)) <= 0.65) {
+        if (isVersus && cpu && cpu.alive && Math.abs((cpu.y || 0) - (it.y || 0)) <= 0.65) {
           const d = Math.hypot(cpu.x - it.x, cpu.z - it.z);
-          if (d <= ITEM_PICKUP_RADIUS) cDist = d;
+          if (d <= ITEM_PICKUP_RADIUS && d < bestDist) {
+            bestDist = d;
+            bestKind = 'cpu';
+            bestCpu = cpu;
+          }
+        } else if (isTeam) {
+          for (let ai = 0; ai < state.allies.length; ai++) {
+            const a = state.allies[ai];
+            if (!a || !a.alive) continue;
+            const d = Math.hypot(a.x - it.x, a.z - it.z);
+            if (d <= ITEM_PICKUP_RADIUS && d < bestDist) {
+              bestDist = d;
+              bestKind = 'cpu';
+              bestCpu = a;
+            }
+          }
+          for (let ei = 0; ei < state.enemies.length; ei++) {
+            const e = state.enemies[ei];
+            if (!e || !e.alive) continue;
+            const d = Math.hypot(e.x - it.x, e.z - it.z);
+            if (d <= ITEM_PICKUP_RADIUS && d < bestDist) {
+              bestDist = d;
+              bestKind = 'cpu';
+              bestCpu = e;
+            }
+          }
         }
-        if (pDist < Infinity || cDist < Infinity) {
+        if (bestKind !== null) {
           entityGroup.remove(it.mesh);
           state.items.splice(i, 1);
-          if (pDist <= cDist) {
+          if (bestKind === 'player') {
             pickupItem(it);
-          } else {
-            pickupItemForCpu(cpu, it);
+          } else if (bestCpu) {
+            pickupItemForCpu(bestCpu, it);
           }
         }
       }
@@ -16653,7 +18728,7 @@
       usedSnipe: bullet ? !!bullet.snipeShot : false,
       source: sourceOverride || (bullet && bullet.snipeShot ? 'snipe' : (bullet && bullet.mode === 'parabolic' ? 'parabolic' : 'bullet')),
       stageIndex: state.stageIndex,
-      stageName: state.gameMode === 'versus' ? ('対戦 R' + state.vs.round) : (state.gameMode === 'deathmatch' ? ('死闘 WAVE ' + state.dm.wave) : STAGES[state.stageIndex].name),
+      stageName: state.gameMode === 'team' ? ('チーム戦 ' + state.team.format) : (state.gameMode === 'versus' ? ('対戦 R' + state.vs.round) : (state.gameMode === 'deathmatch' ? ('死闘 WAVE ' + state.dm.wave) : STAGES[state.stageIndex].name)),
       theme: state.theme,
       points: pts,
       killPos: { x: killX || 0, z: killZ || 0 }
@@ -16785,22 +18860,28 @@
 
   function damageEnemy(enemy, amount, shotMeta) {
     if (!enemy || !enemy.alive) return false;
-    if (enemy.isVersusCpu) {
-      if (state.vs.phase !== 'fight') return false;
+    if (enemy.isVersusCpu || enemy.isTeamCpu) {
+      if (enemy.isVersusCpu && state.vs.phase !== 'fight') return false;
+      if (enemy.isTeamCpu && state.team.phase !== 'fight') return false;
       if (enemy.shieldInvuln > 0 || enemy.swordInvuln > 0 || enemy.damageInvuln > 0) return false;
       if (enemy.hasShield) {
         enemy.hasShield = false;
         enemy.shieldInvuln = 0.75;
+        if (enemy.mesh && enemy.mesh.userData && enemy.mesh.userData.shieldRing) {
+          enemy.mesh.userData.shieldRing.visible = false;
+        }
         sfx.shieldBreak();
         spawnParticles(enemy.x, (enemy.y || 0) + 0.42, enemy.z, 0x38bdf8, 16, 4.0, false);
         spawnRing(enemy.x, (enemy.y || 0) + 0.08, enemy.z, 0x38bdf8, 1.35, 0.36);
         triggerShake(0.18, 0.14);
-        showPickupToast('🛡 CPUのシールドを破壊！');
-        updateCpuItemHUD();
+        if (enemy.isVersusCpu) {
+          showPickupToast('🛡 CPUのシールドを破壊！');
+          updateCpuItemHUD();
+        }
         return false;
       }
     }
-    const dmg = enemy.isVersusCpu ? 1 : Math.max(1, amount || 1);
+    const dmg = (enemy.isVersusCpu || enemy.isTeamCpu) ? 1 : Math.max(1, amount || 1);
     enemy.hp = Math.max(0, (enemy.hp || 1) - dmg);
     if (enemy.hp <= 0) {
       killEnemy(enemy, shotMeta);
@@ -16810,10 +18891,15 @@
     enemy.hitFlashTimer = 0.16;
     if (enemy.isVersusCpu) {
       enemy.damageInvuln = VS_CPU_HIT_INVULN;
+    } else if (enemy.isTeamCpu) {
+      enemy.damageInvuln = TEAM_CPU_HIT_INVULN;
     }
     applyBossFlash(enemy, true);
     if (enemy.isDuelBoss) {
       syncDuelBossPhase(enemy, true);
+      updateHUD();
+    } else if (enemy.isTeamCpu) {
+      updateTeamHpBar(enemy);
       updateHUD();
     } else {
       updateBossHpBar(enemy);
@@ -16873,15 +18959,21 @@
 
     if (state.gameMode === 'deathmatch') {
       state.dm.kills++;
+    } else if (state.gameMode === 'team') {
+      if (shotMeta && shotMeta.source !== 'ally_bullet' && shotMeta.source !== 'ally_sword') {
+        state.team.playerKills = (state.team.playerKills || 0) + 1;
+      } else {
+        state.team.allyKills = (state.team.allyKills || 0) + 1;
+      }
     }
 
-    // 敵撃破時 約25%でアイテムドロップ（地上敵のみ回収可能／死闘モードでは最終敵からもドロップ可／対戦モードではなし）
+    // 敵撃破時 約25%でアイテムドロップ（地上敵のみ回収可能／死闘モードでは最終敵からもドロップ可／対戦・チーム戦では時間出現）
     const remaining = state.enemies.filter(function (e) { return e.alive; }).length;
     const isMultiBounceKill = !!(shotMeta && (shotMeta.bounces || 0) >= 2);
     const isSnipeKill = !!(shotMeta && shotMeta.usedSnipe);
     const isLastKill = remaining === 0;
     triggerHitStop(isSnipeKill ? HITSTOP_SNIPE_MS : ((isMultiBounceKill || isLastKill) ? HITSTOP_BIG_KILL_MS : HITSTOP_KILL_MS));
-    const canDrop = state.gameMode === 'versus'
+    const canDrop = (state.gameMode === 'versus' || state.gameMode === 'team')
       ? false
       : (state.gameMode === 'deathmatch'
         ? (enemy.y < 0.25 && state.items.length < DM_MAX_GROUND_ITEMS)
@@ -16894,7 +18986,9 @@
     updateHUD();
 
     if (remaining === 0 && state.mode === 'playing') {
-      if (state.gameMode === 'versus') {
+      if (state.gameMode === 'team') {
+        onTeamMatchEnd('ally');
+      } else if (state.gameMode === 'versus') {
         onVersusRoundEnd('player');
       } else if (state.gameMode === 'deathmatch') {
         onDeathmatchWaveCleared();
@@ -16918,6 +19012,7 @@
     const p = state.player;
     if (!p || !p.alive || state.mode !== 'playing') return false;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
+    if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     if (p.shieldInvuln > 0 || p.swordInvuln > 0 || p.damageInvuln > 0) return false;
     if (p.hasShield) {
       p.hasShield = false;
@@ -16931,9 +19026,9 @@
       updateItemHUD();
       return false;
     }
-    if ((state.gameMode === 'deathmatch' || state.gameMode === 'versus' || (p.maxHp || 1) > 1) && (p.hp || 1) > 1) {
+    if ((state.gameMode === 'deathmatch' || state.gameMode === 'versus' || state.gameMode === 'team' || (p.maxHp || 1) > 1) && (p.hp || 1) > 1) {
       p.hp = Math.max(0, p.hp - 1);
-      p.damageInvuln = state.gameMode === 'versus' ? VS_HIT_INVULN : DM_HIT_INVULN;
+      p.damageInvuln = state.gameMode === 'versus' ? VS_HIT_INVULN : (state.gameMode === 'team' ? TEAM_HIT_INVULN : DM_HIT_INVULN);
       sfx.playerHit();
       spawnParticles(p.x, (p.y || 0) + 0.42, p.z, 0xfb7185, 14, 3.8, false);
       spawnParticles(p.x, (p.y || 0) + 0.45, p.z, 0xfef08a, 8, 2.8, false);
@@ -16942,8 +19037,31 @@
       showPickupToast(isSelf
         ? ('💥 自爆ダメージ！ 残りHP ' + p.hp + '/' + p.maxHp)
         : ('💔 被弾！ 残りHP ' + p.hp + '/' + p.maxHp));
+      if (state.gameMode === 'team') updateTeamHpBar(p);
       updateHUD();
       return false;
+    }
+    if (state.gameMode === 'team') {
+      p.alive = false;
+      p.hp = 0;
+      p.damageInvuln = 0;
+      p.burstRemaining = 0;
+      p.burstTimer = 0;
+      p.burstFromItem = false;
+      p.swordTime = 0;
+      p.swordInvuln = 0;
+      if (p.mesh) entityGroup.remove(p.mesh);
+      hideAimPreview();
+      sfx.explosion();
+      const py = p.y || 0;
+      spawnParticles(p.x, py + 0.4, p.z, 0x38bdf8, 18, 4.4, false);
+      spawnParticles(p.x, py + 0.4, p.z, 0xfb7185, 10, 3.0, false);
+      spawnBlastSphere(p.x, py + 0.38, p.z, 0.85, 0xfb7185);
+      spawnRing(p.x, py + 0.05, p.z, 0xfb7185, 1.35, 0.38);
+      triggerShake(0.32, 0.28);
+      updateHUD();
+      onTeamMatchEnd('enemy', isSelf ? 'self' : 'player_down');
+      return true;
     }
     if (state.gameMode === 'versus') {
       p.alive = false;
@@ -17023,10 +19141,12 @@
 
     const shotMeta = captureShotMeta(bullet, 'parabolic', x, z);
 
-    const fromPlayerOrUnknown = !bullet || bullet.fromPlayer;
+    const bTeam = bullet ? (bullet.team || (bullet.fromPlayer ? 'ally' : 'enemy')) : 'ally';
+    const isAllyBlast = bTeam === 'ally';
+    const isOwnPlayerBlast = !bullet || bullet.fromPlayer;
 
-    // 範囲内の敵にダメージ（上空からの爆風なので正面シールドを貫通！敵弾由来は敵に当たらない）
-    if (fromPlayerOrUnknown) {
+    // 範囲内の敵にダメージ（青チーム弾のみ敵に当たる・敵同士FFなし）
+    if (isAllyBlast) {
       for (let i = 0; i < state.enemies.length; i++) {
         const e = state.enemies[i];
         if (!e.alive) continue;
@@ -17035,7 +19155,23 @@
         const hitDist = BLAST_RADIUS + (e.type === 'boss' ? 0.25 : 0);
         if (dist <= hitDist && dy <= 1.2) {
           const dmg = (bullet && (bullet.ampLevel >= 2 || bullet.powerShot)) ? 2 : 1;
-          damageEnemy(e, dmg, Object.assign({}, shotMeta, { killPos: { x: e.x, z: e.z } }));
+          const eMeta = isOwnPlayerBlast
+            ? Object.assign({}, shotMeta, { killPos: { x: e.x, z: e.z } })
+            : { source: 'ally_bullet', bounces: bullet ? (bullet.bounces || 0) : 0 };
+          damageEnemy(e, dmg, eMeta);
+        }
+      }
+    }
+
+    // チーム戦：敵チーム弾の爆風は味方CPUへもダメージ（味方弾はFFなしのため当てない）
+    if (!isAllyBlast && state.allies && state.allies.length > 0) {
+      for (let i = 0; i < state.allies.length; i++) {
+        const a = state.allies[i];
+        if (!a || !a.alive) continue;
+        const dist = Math.hypot(a.x - x, a.z - z);
+        const dy = Math.abs(((a.y || 0) + 0.35) - y);
+        if (dist <= BLAST_RADIUS && dy <= 1.2) {
+          damageAlly(a, 1);
         }
       }
     }
@@ -17052,7 +19188,7 @@
     }
 
     // 範囲内のドラム缶も起爆！（敵弾由来は起爆しない）
-    if (fromPlayerOrUnknown) {
+    if (isOwnPlayerBlast) {
       for (let i = 0; i < state.drums.length; i++) {
         const d = state.drums[i];
         if (!d.alive) continue;
@@ -17062,19 +19198,22 @@
       }
     }
 
-    // 自機が爆風内にいれば被弾（自機弾なら自爆、CPU弾なら敵攻撃／シールドで防御可）
-    if (state.player && state.player.alive) {
+    // 自機が爆風内にいれば被弾（自機弾なら自爆、敵弾なら敵攻撃、味方CPU弾はFFなし！）
+    if (state.player && state.player.alive && (isOwnPlayerBlast || !isAllyBlast)) {
       const pDist = Math.hypot(state.player.x - x, state.player.z - z);
       const pDy = Math.abs(((state.player.y || 0) + 0.35) - y);
-      const pBlastR = fromPlayerOrUnknown ? (BLAST_RADIUS * 0.92) : BLAST_RADIUS;
+      const pBlastR = isOwnPlayerBlast ? (BLAST_RADIUS * 0.92) : BLAST_RADIUS;
       if (pDist <= pBlastR && pDy <= 1.2) {
-        damagePlayer(fromPlayerOrUnknown);
+        damagePlayer(isOwnPlayerBlast);
       }
     }
   }
 
   function spawnBullet(opts) {
-    let mat = opts.fromPlayer ? MATS.ampBullets[0] : (opts.isLaserShot ? MATS.laserBullet : MATS.enemyBullet);
+    const team = opts.team || (opts.fromPlayer ? 'ally' : 'enemy');
+    let mat = opts.fromPlayer
+      ? MATS.ampBullets[0]
+      : (team === 'ally' ? MATS.allyBullet : (opts.isLaserShot ? MATS.laserBullet : MATS.enemyBullet));
     if (opts.isArcShot) mat = MATS.arcBullet;
     else if (opts.powerShot) mat = MATS.powerBullet;
     let mesh;
@@ -17111,6 +19250,7 @@
     const bullet = {
       id: nextEntityId++,
       fromPlayer: !!opts.fromPlayer,
+      team: team,
       isLaserShot: !!opts.isLaserShot,
       isArcShot: !!opts.isArcShot,
       snipeShot: !!opts.snipeShot,
@@ -17150,6 +19290,7 @@
   function fireSinglePlayerShot(angle, opts) {
     if (state.mode !== 'playing' || !state.player || !state.player.alive) return false;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
+    if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     const p = state.player;
     const o = opts || {};
     if (!o.skipCooldownCheck && p.cooldown > 0) return false;
@@ -17277,6 +19418,7 @@
   function tryPlayerFire(angle) {
     if (state.mode !== 'playing' || !state.player || !state.player.alive) return false;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
+    if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     const p = state.player;
     if (p.cooldown > 0 || (p.burstRemaining || 0) > 0) return false;
     const maxBullets = getPlayerMaxBullets();
@@ -17401,7 +19543,7 @@
           usedArc: false,
           source: 'sword',
           stageIndex: state.stageIndex,
-          stageName: state.gameMode === 'versus' ? ('対戦 R' + state.vs.round) : (state.gameMode === 'deathmatch' ? ('死闘 WAVE ' + state.dm.wave) : STAGES[state.stageIndex].name),
+          stageName: state.gameMode === 'team' ? ('チーム戦 ' + state.team.format) : (state.gameMode === 'versus' ? ('対戦 R' + state.vs.round) : (state.gameMode === 'deathmatch' ? ('死闘 WAVE ' + state.dm.wave) : STAGES[state.stageIndex].name)),
           theme: state.theme,
           points: [
             { x: p.x, z: p.z, kind: 'start', ampLevel: 0 },
@@ -17423,6 +19565,7 @@
     const player = p || state.player;
     if (state.mode !== 'playing' || !player || !player.alive || !player.hasSword) return false;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
+    if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     if ((player.swordCooldown || 0) > 0 || (player.swordTime || 0) > 0) return false;
 
     const angle = (typeof angleOverride === 'number' && Number.isFinite(angleOverride))
@@ -17465,6 +19608,7 @@
   function isAimingNow() {
     if (state.mode !== 'playing') return false;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
+    if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     if (state.cameraMode === 'tps') {
       return isTpsFiring();
     }
@@ -17474,6 +19618,7 @@
   function getActiveAimAngle() {
     if (state.mode !== 'playing') return null;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return null;
+    if (state.gameMode === 'team' && state.team.phase !== 'fight') return null;
     if (state.cameraMode === 'tps') {
       return isTpsFiring() ? tpsCam.yaw : null;
     }
@@ -17954,7 +20099,8 @@
     } else if (ev.code === 'KeyV') {
       setCameraMode(state.cameraMode === 'tps' ? 'portrait' : 'tps', true);
     } else if (ev.code === 'KeyR' && state.mode !== 'title') {
-      if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
+      if (state.gameMode === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
+      else if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
       else if (state.gameMode === 'deathmatch') startDeathmatch(true);
       else loadStage(state.stageIndex, true);
     } else if ((ev.code === 'Enter' || ev.code === 'Space') && state.mode !== 'playing') {
@@ -18034,6 +20180,9 @@
     if (moveSub) {
       moveSub.textContent = next === 'tps' ? 'カメラ向き基準移動' : 'ドラッグで移動';
     }
+    if (state.player && state.player.mesh && state.player.mesh.userData && state.player.mesh.userData.teamHpSprite) {
+      state.player.mesh.userData.teamHpSprite.visible = (state.gameMode === 'team' && next !== 'tps');
+    }
 
     if (changed) {
       resetInputs();
@@ -18075,6 +20224,8 @@
     '.acc-swatch-btn',
     '.equip-btn',
     '.vs-diff-btn',
+    '.team-format-btn',
+    '.team-diff-btn',
     '.btn-share-card',
     '.btn-save-card',
     '.ov-unlock-btn'
@@ -18111,7 +20262,8 @@
 
   function executeRetry() {
     sfx.unlock();
-    if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
+    if (state.gameMode === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
+    else if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
     else if (state.gameMode === 'deathmatch') startDeathmatch(true);
     else loadStage(state.stageIndex, true);
   }
@@ -18247,7 +20399,7 @@
       state.unlocks.firstLaunchDone = true;
       saveUnlocks();
     }
-    const desiredTab = state.gameMode === 'versus' ? 'versus' : (state.gameMode === 'deathmatch' ? 'deathmatch' : 'stage');
+    const desiredTab = state.gameMode === 'team' ? 'team' : (state.gameMode === 'versus' ? 'versus' : (state.gameMode === 'deathmatch' ? 'deathmatch' : 'stage'));
     state.titleTab = isFeatureUnlocked(desiredTab) ? desiredTab : 'stage';
     state.mode = 'title';
     state.vs.cpuAiming = false;
@@ -18370,6 +20522,24 @@
     });
   });
 
+  teamFormatBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiTap();
+      vibrateUi('tap');
+      setTeamFormat(btn.getAttribute('data-team-format'));
+    });
+  });
+
+  teamDiffBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiTap();
+      vibrateUi('tap');
+      setTeamDifficulty(btn.getAttribute('data-team-diff'));
+    });
+  });
+
   stagePillBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       sfx.unlock();
@@ -18479,6 +20649,7 @@
         closeHelpModal();
         if (state.titleTab === 'deathmatch') startDeathmatch(true);
         else if (state.titleTab === 'versus') startVersus(state.vs.difficulty, true);
+        else if (state.titleTab === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
         else loadStage(state.stageIndex, true);
       }, 120);
       return;
@@ -18495,6 +20666,8 @@
       }
     } else if (state.mode === 'allclear') {
       loadStage(0, true);
+    } else if (state.mode === 'team_result') {
+      startTeamBattle(state.team.format, state.team.difficulty, true);
     } else if (state.mode === 'vs_result') {
       startVersus(state.vs.difficulty, true);
     } else if (state.mode === 'gameover') {
@@ -18516,7 +20689,7 @@
         state.unlocks.firstLaunchDone = true;
         saveUnlocks();
       }
-      const desiredTab = state.gameMode === 'versus' ? 'versus' : (state.gameMode === 'deathmatch' ? 'deathmatch' : 'stage');
+      const desiredTab = state.gameMode === 'team' ? 'team' : (state.gameMode === 'versus' ? 'versus' : (state.gameMode === 'deathmatch' ? 'deathmatch' : 'stage'));
       state.titleTab = isFeatureUnlocked(desiredTab) ? desiredTab : 'stage';
       state.mode = 'title';
       if (state.titleTab === 'stage') {
@@ -18607,7 +20780,7 @@
     if (!p || !p.alive) return;
     const realDt = rawDt !== undefined ? rawDt : dt;
 
-    if (state.gameMode === 'versus' && state.vs.phase !== 'fight') {
+    if ((state.gameMode === 'versus' && state.vs.phase !== 'fight') || (state.gameMode === 'team' && state.team.phase !== 'fight')) {
       p.burstRemaining = 0;
       p.burstTimer = 0;
       p.burstFromItem = false;
@@ -19557,8 +21730,9 @@
           spawnParticles(b.x, b.y, b.z, b.isArcShot ? 0xfb7185 : 0xfb923c, 1, 0.35, false);
         }
 
-        // 下降中に敵へ空中直撃したかチェック（正面シールド貫通・自機弾のみ）
-        if (b.fromPlayer && b.vy < 0) {
+        // 下降中に敵／味方へ空中直撃したかチェック（フレンドリーファイアなし）
+        const bTeamPara = b.team || (b.fromPlayer ? 'ally' : 'enemy');
+        if (bTeamPara === 'ally' && b.vy < 0) {
           for (let ei = 0; ei < state.enemies.length; ei++) {
             const e = state.enemies[ei];
             if (!e.alive) continue;
@@ -19571,14 +21745,28 @@
               break;
             }
           }
-        } else if (!b.fromPlayer && b.vy < 0 && state.player && state.player.alive) {
-          // 下降中にCPUアーク弾が自機へ空中直撃したかチェック
-          const p = state.player;
-          const dXZ = Math.hypot(p.x - b.x, p.z - b.z);
-          const pY = p.y || 0;
-          if (dXZ <= TANK_RADIUS + BULLET_RADIUS + 0.12 && b.y <= pY + 0.72 && b.y >= pY) {
-            triggerParabolicBlast(b.x, Math.max(pY + 0.1, b.y), b.z, b);
-            destroyed = true;
+        } else if (bTeamPara === 'enemy' && b.vy < 0) {
+          if (state.player && state.player.alive) {
+            const p = state.player;
+            const dXZ = Math.hypot(p.x - b.x, p.z - b.z);
+            const pY = p.y || 0;
+            if (dXZ <= TANK_RADIUS + BULLET_RADIUS + 0.12 && b.y <= pY + 0.72 && b.y >= pY) {
+              triggerParabolicBlast(b.x, Math.max(pY + 0.1, b.y), b.z, b);
+              destroyed = true;
+            }
+          }
+          if (!destroyed && state.allies && state.allies.length > 0) {
+            for (let ai = 0; ai < state.allies.length; ai++) {
+              const a = state.allies[ai];
+              if (!a || !a.alive) continue;
+              const dXZ = Math.hypot(a.x - b.x, a.z - b.z);
+              const aY = a.y || 0;
+              if (dXZ <= TANK_RADIUS + BULLET_RADIUS + 0.12 && b.y <= aY + 0.72 && b.y >= aY) {
+                triggerParabolicBlast(b.x, Math.max(aY + 0.1, b.y), b.z, b);
+                destroyed = true;
+                break;
+              }
+            }
           }
         }
 
@@ -19607,8 +21795,9 @@
           if (b.y <= BULLET_Y + 0.05) b.ignorePlatformTile = null;
         }
 
-        // リコシェ・シーカー弾：1回以上反射後に近くの敵へ緩やかにホーミング
-        if (b.fromPlayer && b.seeker && b.bounces >= 1) {
+        // リコシェ・シーカー弾：1回以上反射後に近くの相手チームへ緩やかにホーミング
+        const bTeamNorm = b.team || (b.fromPlayer ? 'ally' : 'enemy');
+        if (bTeamNorm === 'ally' && b.seeker && b.bounces >= 1) {
           let bestEnemy = null;
           let bestDist = SEEKER_LOCK_RANGE;
           const curAng = Math.atan2(b.vz, b.vx);
@@ -19632,22 +21821,37 @@
             b.vx = Math.cos(newAng) * b.speed;
             b.vz = Math.sin(newAng) * b.speed;
           }
-        } else if (!b.fromPlayer && b.seeker && b.bounces >= 1) {
-          // CPUのリコシェ・シーカー弾：1回以上反射後に自機へ緩やかにホーミング
-          const p = state.player;
-          if (p && p.alive && !b.hitPlayer && Math.abs(((p.y || 0) + 0.45) - b.y) <= 0.65) {
-            const d = Math.hypot(p.x - b.x, p.z - b.z);
-            if (d < SEEKER_LOCK_RANGE) {
-              const curAng = Math.atan2(b.vz, b.vx);
-              const targetAng = Math.atan2(p.z - b.z, p.x - b.x);
-              const diffAng = normAngle(targetAng - curAng);
-              if (Math.abs(diffAng) <= 1.45) {
-                const maxTurn = SEEKER_TURN_RATE * dt;
-                const newAng = curAng + Math.max(-maxTurn, Math.min(maxTurn, diffAng));
-                b.vx = Math.cos(newAng) * b.speed;
-                b.vz = Math.sin(newAng) * b.speed;
-              }
+        } else if (bTeamNorm === 'enemy' && b.seeker && b.bounces >= 1) {
+          // 敵CPUのリコシェ・シーカー弾：1回以上反射後に自機・味方へ緩やかにホーミング
+          const curAng = Math.atan2(b.vz, b.vx);
+          let bestT = null;
+          let bestDist = SEEKER_LOCK_RANGE;
+          const seekTargets = [];
+          if (state.player && state.player.alive && !b.hitPlayer) seekTargets.push(state.player);
+          if (state.allies && state.allies.length > 0) {
+            for (let ai = 0; ai < state.allies.length; ai++) {
+              const a = state.allies[ai];
+              if (a && a.alive && !b.hitEnemyIds.has(a.id)) seekTargets.push(a);
             }
+          }
+          for (let ti = 0; ti < seekTargets.length; ti++) {
+            const tgt = seekTargets[ti];
+            if (Math.abs(((tgt.y || 0) + 0.45) - b.y) > 0.65) continue;
+            const d = Math.hypot(tgt.x - b.x, tgt.z - b.z);
+            if (d >= bestDist) continue;
+            const targetAng = Math.atan2(tgt.z - b.z, tgt.x - b.x);
+            if (Math.abs(normAngle(targetAng - curAng)) <= 1.45) {
+              bestDist = d;
+              bestT = tgt;
+            }
+          }
+          if (bestT) {
+            const targetAng = Math.atan2(bestT.z - b.z, bestT.x - b.x);
+            const diffAng = normAngle(targetAng - curAng);
+            const maxTurn = SEEKER_TURN_RATE * dt;
+            const newAng = curAng + Math.max(-maxTurn, Math.min(maxTurn, diffAng));
+            b.vx = Math.cos(newAng) * b.speed;
+            b.vz = Math.sin(newAng) * b.speed;
           }
         }
 
@@ -19698,6 +21902,24 @@
                 triggerHitStop(HITSTOP_SNIPE_MS);
                 sfx.snipeHit();
                 spawnRing(pBefore.x, (pBefore.y || 0) + 0.1, pBefore.z, 0xff2442, 1.5, 0.32);
+              }
+              if (b.powerShot) {
+                b.x = tankHit.hx + dx * 0.06;
+                b.z = tankHit.hz + dz * 0.06;
+                remDist *= (1 - tankHit.t);
+                continue;
+              }
+              destroyed = true;
+              break;
+            } else if (tankHit.kind === 'ally') {
+              const ally = tankHit.ally;
+              b.hitEnemyIds.add(ally.id);
+              const aPrevHp = ally.hp || 1;
+              const aHadShield = !!ally.hasShield;
+              const aKilled = damageAlly(ally, 1);
+              if (b.snipeShot && (aKilled || (ally.hp || 0) < aPrevHp || (aHadShield && !ally.hasShield))) {
+                sfx.snipeHit();
+                spawnRing(ally.x, (ally.y || 0) + 0.1, ally.z, 0xff2442, 1.35, 0.28);
               }
               if (b.powerShot) {
                 b.x = tankHit.hx + dx * 0.06;
@@ -19771,7 +21993,10 @@
               }
               const ePrevHp = enemy.hp || 1;
               const eHadShield = !!enemy.hasShield;
-              const killed = damageEnemy(enemy, dmg, b.fromPlayer ? captureShotMeta(b, b.snipeShot ? 'snipe' : 'bullet', enemy.x, enemy.z) : null);
+              const hitMeta = b.fromPlayer
+                ? captureShotMeta(b, b.snipeShot ? 'snipe' : 'bullet', enemy.x, enemy.z)
+                : { source: 'ally_bullet', bounces: b.bounces || 0, usedSnipe: !!b.snipeShot };
+              const killed = damageEnemy(enemy, dmg, hitMeta);
               if (b.snipeShot && (killed || (enemy.hp || 0) < ePrevHp || (eHadShield && !enemy.hasShield))) {
                 triggerHitStop(HITSTOP_SNIPE_MS);
                 sfx.snipeHit();
@@ -19950,10 +22175,15 @@
 
   function checkSegmentTankHit(bullet, ax, az, bx, bz) {
     let best = null;
+    const bTeam = bullet.team || (bullet.fromPlayer ? 'ally' : 'enemy');
 
-    // プレイヤー判定（自爆あり！橋上の戦車へは下からの弾も低壁越し同様にヒット）
+    // プレイヤー判定（敵弾は当たる／自機自身の反射弾は自爆あり／味方CPUの弾はフレンドリーファイアなし！）
     const p = state.player;
-    if (p && p.alive && !bullet.hitPlayer && !(bullet.ownerId === p.id && bullet.ownerGrace > 0)) {
+    const canHitPlayer = p && p.alive && !bullet.hitPlayer && (
+      bTeam === 'enemy' ||
+      (bullet.fromPlayer && bullet.ownerId === p.id && bullet.ownerGrace <= 0)
+    );
+    if (canHitPlayer) {
       const pOnBridge = (p.y || 0) >= 0.7 && isOnBridgeTile(p.x, p.z);
       const pVertTol = (pOnBridge || (bullet.fromElevated && (p.y || 0) < 0.3)) ? 1.12 : 0.55;
       if (Math.abs(bullet.y - ((p.y || 0) + 0.45)) <= pVertTol) {
@@ -19964,8 +22194,22 @@
       }
     }
 
-    // 敵判定（自機弾のみ！橋／高台からの射撃は地上の敵へも、地上から橋上の敵へも通る）
-    if (bullet.fromPlayer) {
+    // 味方CPU判定（敵チームの弾のみ当たる・味方からのフレンドリーファイアなし！）
+    if (bTeam === 'enemy' && state.allies && state.allies.length > 0) {
+      for (let i = 0; i < state.allies.length; i++) {
+        const a = state.allies[i];
+        if (!a || !a.alive) continue;
+        if (bullet.hitEnemyIds && bullet.hitEnemyIds.has(a.id)) continue;
+        if (Math.abs(bullet.y - ((a.y || 0) + 0.45)) > 0.55) continue;
+        const t = segmentCircleIntersectT(ax, az, bx, bz, a.x, a.z, (a.radius || TANK_RADIUS) + BULLET_RADIUS);
+        if (t >= 0 && (!best || t < best.t)) {
+          best = { kind: 'ally', ally: a, t: t, hx: ax + (bx - ax) * t, hz: az + (bz - az) * t };
+        }
+      }
+    }
+
+    // 敵判定（青チーム弾＝自機弾・味方CPU弾のみ！敵同士のフレンドリーファイアなし）
+    if (bTeam === 'ally') {
       for (let i = 0; i < state.enemies.length; i++) {
         const e = state.enemies[i];
         if (!e.alive) continue;
@@ -20614,7 +22858,7 @@
       const mx = wxToMx(it.x);
       const my = wzToMy(it.z);
       const meta = getItemMeta(it.type);
-      if (state.gameMode === 'versus' || it.hasBeacon) {
+      if (state.gameMode === 'versus' || state.gameMode === 'team' || it.hasBeacon) {
         ctx.save();
         ctx.strokeStyle = meta.css;
         ctx.lineWidth = 1.6;
@@ -20683,7 +22927,22 @@
       ctx.translate(mx, my);
       ctx.rotate(e.turretAngle);
 
-      if (e.isVersusCpu) {
+      if (e.isTeamCpu) {
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fecdd3';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(9.5, 0);
+        ctx.stroke();
+      } else if (e.isVersusCpu) {
         if (e.aimState === 'aiming' && state.vs.phase === 'fight') {
           ctx.strokeStyle = '#f0abfc';
           ctx.lineWidth = 2.0;
@@ -20788,7 +23047,34 @@
       ctx.restore();
     }
 
-    // 弾（自機弾＝黄/橙、敵弾＝赤）
+    // チーム戦の味方CPU（青丸＋シアン枠）
+    if (state.allies && state.allies.length > 0) {
+      for (let i = 0; i < state.allies.length; i++) {
+        const a = state.allies[i];
+        if (!a || !a.alive) continue;
+        const mx = wxToMx(a.x);
+        const my = wzToMy(a.z);
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(a.turretAngle);
+        ctx.fillStyle = '#2563eb';
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#bae6fd';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.strokeStyle = '#7dd3fc';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(9.5, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 弾（自機弾＝黄/橙、味方CPU弾＝青シアン、敵弾＝赤）
     for (let i = 0; i < state.bullets.length; i++) {
       const b = state.bullets[i];
       const mx = wxToMx(b.x);
@@ -20800,6 +23086,9 @@
       } else if (b.fromPlayer) {
         ctx.fillStyle = b.mode === 'parabolic' ? '#fb923c' : '#fef08a';
         ctx.arc(mx, my, b.mode === 'parabolic' ? 4.2 : 3.4, 0, Math.PI * 2);
+      } else if (b.team === 'ally') {
+        ctx.fillStyle = '#38bdf8';
+        ctx.arc(mx, my, 3.2, 0, Math.PI * 2);
       } else {
         ctx.fillStyle = '#fb7185';
         ctx.arc(mx, my, 3.0, 0, Math.PI * 2);
@@ -21107,6 +23396,8 @@
 
     if (state.mode === 'playing' && state.gameMode === 'versus') {
       updateVersusState(rawDt);
+    } else if (state.mode === 'playing' && state.gameMode === 'team') {
+      updateTeamState(rawDt);
     }
 
     const playerAiming = isAimingNow();
@@ -21161,7 +23452,22 @@
     if (state.mode === 'playing') {
       updateControlTutorial(rawDt);
       if (!inHitStop) {
-        if (state.gameMode === 'versus') {
+        if (state.gameMode === 'team') {
+          updatePlayer(simDt, rawDt);
+          if (state.team.phase === 'fight') {
+            updateTeamItemSpawning(rawDt);
+            updateTeamCpus(simDt, rawDt);
+            updateBullets(simDt);
+          } else {
+            for (let ai = 0; ai < state.allies.length; ai++) {
+              updateTeamCpuAimVisuals(state.allies[ai], rawDt);
+            }
+            for (let ei = 0; ei < state.enemies.length; ei++) {
+              updateTeamCpuAimVisuals(state.enemies[ei], rawDt);
+            }
+          }
+          updateItems(simDt);
+        } else if (state.gameMode === 'versus') {
           updatePlayer(simDt, rawDt);
           if (state.vs.phase === 'fight') {
             updateVersusItemSpawning(rawDt);
@@ -21537,7 +23843,36 @@
     SNIPE_SPAWN_WEIGHT: SNIPE_SPAWN_WEIGHT,
     HITSTOP_SNIPE_MS: HITSTOP_SNIPE_MS,
     snipeSight: snipeSight,
-    pickWeightedItemFromPool: pickWeightedItemFromPool
+    pickWeightedItemFromPool: pickWeightedItemFromPool,
+    // v5.3 チーム戦モード（2v2 / 3v3・CPU味方・FFなし）ハンドル
+    TEAM_RECORD_STORAGE_KEY: TEAM_RECORD_STORAGE_KEY,
+    TEAM_MAX_HP: TEAM_MAX_HP,
+    TEAM_COUNTDOWN_DURATION: TEAM_COUNTDOWN_DURATION,
+    TEAM_END_DELAY: TEAM_END_DELAY,
+    TEAM_ITEM_SPAWN_INTERVAL: TEAM_ITEM_SPAWN_INTERVAL,
+    TEAM_MAX_GROUND_ITEMS: TEAM_MAX_GROUND_ITEMS,
+    TEAM_ITEM_POOL: TEAM_ITEM_POOL,
+    TEAM_FORMATS: TEAM_FORMATS,
+    startTeamBattle: startTeamBattle,
+    setTeamFormat: setTeamFormat,
+    setTeamDifficulty: setTeamDifficulty,
+    loadTeamRecords: loadTeamRecords,
+    saveTeamRecords: saveTeamRecords,
+    recordTeamMatch: recordTeamMatch,
+    refreshTeamTitleRecords: refreshTeamTitleRecords,
+    getTeamAliveCounts: getTeamAliveCounts,
+    getActiveBulletCountByOwner: getActiveBulletCountByOwner,
+    spawnTeamItem: spawnTeamItem,
+    updateTeamItemSpawning: updateTeamItemSpawning,
+    updateTeamCpu: updateTeamCpu,
+    updateTeamCpus: updateTeamCpus,
+    updateTeamState: updateTeamState,
+    fireTeamCpuShot: fireTeamCpuShot,
+    triggerTeamCpuSwordSlash: triggerTeamCpuSwordSlash,
+    damageAlly: damageAlly,
+    killAlly: killAlly,
+    onTeamMatchEnd: onTeamMatchEnd,
+    updateTeamHpBar: updateTeamHpBar
   };
 
   // 自機カラー・アクセサリー・装備復元・段階解放初期化・初期ステージロード＆ループ開始
@@ -21553,6 +23888,7 @@
   refreshStageSelectTimes();
   refreshDeathmatchTitleBest();
   refreshVersusTitleRecords();
+  refreshTeamTitleRecords();
   if (!state.unlocks.firstLaunchDone) {
     state.firstLaunchStage1Run = true;
     loadStage(0, true);
