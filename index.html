@@ -4238,6 +4238,283 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* v5.4 通信対戦モード UI（おもちゃ箱キーキャップ＆ボード風） */
+  .vs-subtab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .vs-subtab-btn {
+    appearance: none;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    padding: 5px 6px;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    background: var(--toy-paper);
+    box-shadow: inset 0 -2px 0 var(--um-key-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+    cursor: pointer;
+    transition: transform 0.14s var(--um-ease-spring);
+  }
+
+  .vs-subtab-btn:active {
+    transform: translateY(var(--um-press-sm));
+    box-shadow: 0 0.5px 0 var(--toy-ink);
+  }
+
+  .vs-subtab-btn.selected[data-vs-sub="cpu"] {
+    background: var(--toy-purple);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -2px 0 var(--toy-purple-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  .vs-subtab-btn.selected[data-vs-sub="online"] {
+    background: var(--toy-blue);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -2px 0 var(--toy-blue-lip, #1565c0), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  #vs-online-panel {
+    display: none;
+  }
+
+  .net-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .net-name-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--toy-ink-sub);
+    white-space: nowrap;
+  }
+
+  .net-input {
+    flex: 1;
+    min-width: 0;
+    appearance: none;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    background: var(--toy-paper);
+    outline: none;
+  }
+
+  .net-input:focus {
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.35);
+  }
+
+  .net-code-input {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .net-action-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .net-join-row {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+  }
+
+  .net-btn {
+    appearance: none;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--toy-paper-white);
+    background: var(--toy-blue);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 var(--um-lip-sm) 0 var(--toy-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s;
+  }
+
+  .net-btn:active {
+    transform: translateY(var(--um-press-sm));
+    box-shadow: 0 0.5px 0 var(--toy-ink);
+  }
+
+  .net-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .net-btn.create {
+    background: var(--toy-green);
+    color: var(--toy-paper-white);
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 11.5px;
+  }
+
+  .net-btn.copy {
+    background: var(--toy-yellow);
+    color: var(--toy-ink);
+  }
+
+  .net-btn.cancel {
+    background: var(--toy-paper);
+    color: var(--toy-ink);
+  }
+
+  .net-btn.danger {
+    background: var(--toy-red);
+    color: var(--toy-paper-white);
+  }
+
+  #net-lobby-status {
+    display: none;
+    margin-top: 6px;
+    padding: 7px 8px;
+    border-radius: var(--um-radius-sm);
+    border: 2px solid var(--toy-ink);
+    background: var(--toy-paper-warm);
+    text-align: left;
+  }
+
+  #net-lobby-status.is-error {
+    background: #fee2e2;
+    border-color: #b91c1c;
+  }
+
+  #net-lobby-status.is-waiting {
+    background: #eff6ff;
+    border-color: var(--toy-ink);
+  }
+
+  .net-status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .net-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--toy-ink);
+  }
+
+  .net-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--toy-blue);
+    display: inline-block;
+  }
+
+  #net-lobby-status.is-error .net-status-dot {
+    background: var(--toy-red);
+  }
+
+  #net-lobby-status.is-waiting .net-status-dot {
+    background: var(--toy-green);
+    animation: netPulse 1.1s ease-in-out infinite;
+  }
+
+  @keyframes netPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.55; }
+  }
+
+  .net-room-code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: var(--um-radius-tag);
+    border: 2px solid var(--toy-ink);
+    background: var(--toy-paper-white);
+    margin-bottom: 5px;
+  }
+
+  .net-room-code-val {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    color: var(--toy-blue);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .net-status-msg {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--toy-ink);
+    line-height: 1.38;
+  }
+
+  #net-lobby-status.is-error .net-status-msg {
+    color: #991b1b;
+  }
+
+  .net-status-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .net-status-actions .net-btn {
+    flex: 1;
+    padding: 5px 8px;
+    font-size: 10.5px;
+  }
+
+  #ov-net-disconnect {
+    display: none;
+    margin-bottom: 12px;
+    padding: 11px 10px;
+    border-radius: var(--um-radius-card);
+    background: #fef2f2;
+    border: 2.5px solid var(--toy-ink);
+    border-left: 7px solid var(--toy-red);
+    text-align: left;
+  }
+
+  .net-disc-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #991b1b;
+    margin-bottom: 4px;
+  }
+
+  .net-disc-body {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--toy-ink-sub);
+    line-height: 1.45;
+  }
+
+  #ov-primary.launch-online {
+    background: var(--toy-blue);
+    color: var(--toy-paper-white);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 var(--um-lip-md) 0 var(--toy-ink);
+  }
+
   /* v5.3 チーム戦モード タイトルパネル＆リザルト */
   #ov-team-box {
     display: none;
@@ -4472,8 +4749,8 @@
           <span id="vs-reload-you-text" class="vs-reload-text">READY</span>
         </div>
         <span class="vs-reload-divider" aria-hidden="true"></span>
-        <div id="vs-reload-cpu" class="vs-reload-side cpu ready" aria-label="CPUリロード">
-          <span class="vs-reload-tag">CPU</span>
+        <div id="vs-reload-cpu" class="vs-reload-side cpu ready" aria-label="相手リロード">
+          <span id="vs-reload-cpu-tag" class="vs-reload-tag">CPU</span>
           <span id="vs-reload-cpu-icon" class="vs-reload-icon">●</span>
           <div class="vs-reload-track"><div id="vs-reload-cpu-fill" class="vs-reload-fill"></div></div>
           <span id="vs-reload-cpu-text" class="vs-reload-text">READY</span>
@@ -4591,16 +4868,16 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.3</span>
+          <span class="title-ver-pill">v5.4</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.3</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.4</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
-      <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦・2v2/3v3チーム戦</p>
+      <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦</p>
       <div id="ov-unlock-banner" role="status" aria-live="polite">
         <div class="ov-unlock-text">
           <div id="ov-unlock-title" class="ov-unlock-title"></div>
@@ -4644,12 +4921,16 @@
           </div>
           <span class="vs-score-sep">-</span>
           <div class="vs-score-side cpu">
-            <span class="vs-score-name">CPU</span>
+            <span id="vs-res-opp-name" class="vs-score-name">CPU</span>
             <span id="vs-res-cpu" class="vs-score-num">0</span>
           </div>
         </div>
         <div id="vs-res-meta" class="vs-res-meta"></div>
         <div id="vs-res-record" class="vs-res-record"></div>
+      </div>
+      <div id="ov-net-disconnect" role="status" aria-live="polite">
+        <div id="net-disc-title" class="net-disc-title">通信が切断されました</div>
+        <div id="net-disc-body" class="net-disc-body"></div>
       </div>
       <div id="ov-team-result">
         <div class="vs-score-banner">
@@ -4740,19 +5021,55 @@
         <div id="dm-title-best" class="dm-best-row">🏆 ベスト記録：未挑戦</div>
       </div>
 
-      <!-- 対戦タブ -->
+      <!-- 対戦タブ（CPU対戦 / v5.4 通信対戦） -->
       <div id="ov-versus-box">
         <div class="vs-box-head">
-          <span class="vs-box-title">⚡ 対戦モード（CPU 1vs1）</span>
-          <span class="vs-box-tag">個別スロー / 2本先取</span>
+          <span id="vs-box-title" class="vs-box-title">⚡ 対戦モード（1vs1）</span>
+          <span id="vs-box-tag" class="vs-box-tag">共有スロー / 2本先取</span>
         </div>
-        <div class="vs-box-desc">各自独立のスローゲージと出現アイテム（剣・回復・武器）で駆け引きする1vs1戦（HP3・リロード制）。</div>
-        <div class="vs-diff-row" role="group" aria-label="対戦CPU難易度">
-          <button class="vs-diff-btn" data-diff="easy" type="button">よわい</button>
-          <button class="vs-diff-btn selected" data-diff="normal" type="button">ふつう</button>
-          <button class="vs-diff-btn" data-diff="hard" type="button">つよい</button>
+        <div class="vs-subtab-row" role="tablist" aria-label="対戦形式">
+          <button class="vs-subtab-btn selected" data-vs-sub="cpu" type="button" role="tab" aria-selected="true">🤖 CPU対戦</button>
+          <button class="vs-subtab-btn" data-vs-sub="online" type="button" role="tab" aria-selected="false">🌐 通信対戦</button>
         </div>
-        <div id="vs-title-records" class="vs-record-row">戦績：よわい 0勝0敗 ／ ふつう 0勝0敗 ／ つよい 0勝0敗</div>
+        <div id="vs-cpu-panel">
+          <div class="vs-box-desc">各自独立のスローゲージと出現アイテム（剣・回復・武器）で駆け引きする1vs1戦（HP3・リロード制）。</div>
+          <div class="vs-diff-row" role="group" aria-label="対戦CPU難易度">
+            <button class="vs-diff-btn" data-diff="easy" type="button">よわい</button>
+            <button class="vs-diff-btn selected" data-diff="normal" type="button">ふつう</button>
+            <button class="vs-diff-btn" data-diff="hard" type="button">つよい</button>
+          </div>
+          <div id="vs-title-records" class="vs-record-row">戦績：よわい 0勝0敗 ／ ふつう 0勝0敗 ／ つよい 0勝0敗</div>
+        </div>
+        <div id="vs-online-panel">
+          <div class="vs-box-desc">4桁ルームコードで友達とリアルタイム1vs1通信対戦（HP3・2本先取・共有スロー・アイテム・装備適用）。</div>
+          <div class="net-name-row">
+            <span class="net-name-label">なまえ</span>
+            <input id="net-name-input" class="net-input" type="text" maxlength="10" placeholder="未入力でP1/P2" autocomplete="off">
+          </div>
+          <div class="net-action-grid">
+            <button id="btn-net-create" class="net-btn create" type="button">＋ ルームを作成（4桁コード生成）</button>
+            <div class="net-join-row">
+              <input id="net-room-input" class="net-input net-code-input" type="text" maxlength="8" placeholder="4桁コード入力" autocomplete="off" autocapitalize="characters">
+              <button id="btn-net-join" class="net-btn" type="button">参加</button>
+            </div>
+          </div>
+          <div id="net-lobby-status" role="status" aria-live="polite">
+            <div class="net-status-head">
+              <span class="net-status-badge"><span class="net-status-dot" aria-hidden="true"></span><span id="net-status-label">接続中…</span></span>
+              <span id="net-status-players" class="net-name-label"></span>
+            </div>
+            <div id="net-room-code-box" class="net-room-code-box" style="display:none;">
+              <span class="net-name-label">ROOM</span>
+              <span id="net-room-code-val" class="net-room-code-val">----</span>
+              <button id="btn-net-copy-url" class="net-btn copy" type="button">招待URLコピー</button>
+            </div>
+            <div id="net-status-msg" class="net-status-msg"></div>
+            <div class="net-status-actions">
+              <button id="btn-net-retry" class="net-btn" type="button" style="display:none;">再接続</button>
+              <button id="btn-net-cancel" class="net-btn cancel" type="button">キャンセル</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- v5.3 チーム戦タブ -->
@@ -4908,7 +5225,11 @@
           <div class="help-item-body"><strong>⊕ スナイプ（3発）</strong>：弾速2.5倍の超高威力狙撃弾。通常敵は一撃、ボス／決闘ボスに3ダメージ！反射1回まで伸びるレーザー照準線付き（同時1発・リロード約0.9秒）。ほか⚡貫通／🎯シーカー／☄アーク／🔥連射／✴散弾／🛸偵察／🛡シールド／⚔剣／💚回復が出現。</div>
         </div>
         <div class="help-item">
-          <div class="help-item-title">チーム戦モード（2v2 / 3v3・NEW）</div>
+          <div class="help-item-title">通信対戦モード（ルームコード1vs1・v5.4）</div>
+          <div class="help-item-body">「対戦」タブ→「通信対戦」から4桁コードでルーム作成・招待URLコピー、またはコード入力（?room=CODE）で即参加！HP3・2本先取・共有スロー（各自ゲージ別）・サーバー出現アイテム・カスタム装備対応。</div>
+        </div>
+        <div class="help-item">
+          <div class="help-item-title">チーム戦モード（2v2 / 3v3）</div>
           <div class="help-item-body">青リングの味方CPUと協力し、赤リングの敵チームを全滅させれば勝利（全員HP3・1本勝負）。味方への誤射なし（自分の反射弾の自爆は従来通り）。プレイヤー照準中のみスロー発動、自分が倒れると敗北。</div>
         </div>
         <div class="help-item pc-only">
@@ -5106,6 +5427,17 @@
   const VS_ITEM_SPAWN_INTERVAL = 8.0; // 約8秒間隔で空きマスへ出現
   const VS_MAX_GROUND_ITEMS = 2;      // 場に最大2個
   const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
+  // v5.4 通信対戦モード（ルームコード1vs1・共有スロー同期）定数
+  const NET_WS_URL = 'wss://tank.umimachilab.com/ws';
+  const NET_NAME_STORAGE_KEY = 'tank3d_net_name_v54';
+  const NET_ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const NET_MOVE_MIN_INTERVAL_MS = 250; // 最短250ms間隔
+  const NET_MOVE_WORLD_INTERVAL = 2.0;  // 移動中ワールド時間2秒ごと
+  const NET_SMOOTH_DURATION = 0.15;     // 誤差吸収150ms
+  const NET_TELEPORT_DIST = 2.2;        // 大きくずれたら瞬間移動
+  const NET_CONNECT_TIMEOUT_MS = 8000;
+  const NET_PING_INTERVAL_MS = 5000;
+  const NET_GAUGE_SYNC_INTERVAL = 1.0;
   // v5.3 チーム戦モード（2v2 / 3v3・CPU味方・フレンドリーファイアなし・全員HP3・1本勝負）定数
   const TEAM_MAX_HP = 3;
   const TEAM_COUNTDOWN_DURATION = 1.8;
@@ -6609,6 +6941,7 @@
   const vsReloadYouFill = document.getElementById('vs-reload-you-fill');
   const vsReloadYouText = document.getElementById('vs-reload-you-text');
   const vsReloadCpu = document.getElementById('vs-reload-cpu');
+  const vsReloadCpuTag = document.getElementById('vs-reload-cpu-tag');
   const vsReloadCpuIcon = document.getElementById('vs-reload-cpu-icon');
   const vsReloadCpuFill = document.getElementById('vs-reload-cpu-fill');
   const vsReloadCpuText = document.getElementById('vs-reload-cpu-text');
@@ -6698,10 +7031,32 @@
   const dmResTime = document.getElementById('dm-res-time');
   const dmResBest = document.getElementById('dm-res-best');
   const ovVersusBox = document.getElementById('ov-versus-box');
+  const vsBoxTitle = document.getElementById('vs-box-title');
+  const vsBoxTag = document.getElementById('vs-box-tag');
+  const vsSubTabBtns = Array.from(document.querySelectorAll('.vs-subtab-btn'));
+  const vsCpuPanel = document.getElementById('vs-cpu-panel');
+  const vsOnlinePanel = document.getElementById('vs-online-panel');
+  const netNameInput = document.getElementById('net-name-input');
+  const netRoomInput = document.getElementById('net-room-input');
+  const btnNetCreate = document.getElementById('btn-net-create');
+  const btnNetJoin = document.getElementById('btn-net-join');
+  const netLobbyStatus = document.getElementById('net-lobby-status');
+  const netStatusLabel = document.getElementById('net-status-label');
+  const netStatusPlayers = document.getElementById('net-status-players');
+  const netRoomCodeBox = document.getElementById('net-room-code-box');
+  const netRoomCodeVal = document.getElementById('net-room-code-val');
+  const btnNetCopyUrl = document.getElementById('btn-net-copy-url');
+  const netStatusMsg = document.getElementById('net-status-msg');
+  const btnNetRetry = document.getElementById('btn-net-retry');
+  const btnNetCancel = document.getElementById('btn-net-cancel');
+  const ovNetDisconnect = document.getElementById('ov-net-disconnect');
+  const netDiscTitle = document.getElementById('net-disc-title');
+  const netDiscBody = document.getElementById('net-disc-body');
   const vsTitleRecords = document.getElementById('vs-title-records');
   const vsDiffBtns = Array.from(document.querySelectorAll('.vs-diff-btn'));
   const ovVsResult = document.getElementById('ov-vs-result');
   const vsResYou = document.getElementById('vs-res-you');
+  const vsResOppName = document.getElementById('vs-res-opp-name');
   const vsResCpu = document.getElementById('vs-res-cpu');
   const vsResMeta = document.getElementById('vs-res-meta');
   const vsResRecord = document.getElementById('vs-res-record');
@@ -8580,6 +8935,9 @@
   }
 
   function getSlowGaugeMax() {
+    if (state.gameMode === 'versus' && state.vs && state.vs.isOnline) {
+      return SLOW_GAUGE_MAX;
+    }
     return getActiveSubEquip() === 'gauge' ? SLOW_GAUGE_MAX * 1.5 : SLOW_GAUGE_MAX;
   }
 
@@ -11520,6 +11878,8 @@
       lastResult: null
     },
     vs: {
+      isOnline: false,
+      subTab: 'cpu', // 'cpu' | 'online'
       difficulty: 'normal',
       round: 1,
       playerWins: 0,
@@ -11539,6 +11899,61 @@
       itemSpawnTimer: VS_ITEM_SPAWN_INTERVAL,
       resultRecorded: false,
       lastResult: null
+    },
+    net: {
+      ws: null,
+      wsUrlBase: NET_WS_URL,
+      status: 'idle', // 'idle' | 'connecting' | 'waiting' | 'playing' | 'disconnected' | 'error'
+      roomCode: '',
+      invitedRoom: '',
+      playerName: '',
+      opponentName: 'RIVAL',
+      slot: -1,
+      players: [],
+      wins: [0, 0],
+      round: 0,
+      clockOffset: 0,
+      hasClockSync: false,
+      rtt: 0,
+      pingTimer: null,
+      connectTimer: null,
+      matchEndTimer: null,
+      errorMsg: '',
+      disconnectTitle: '',
+      disconnectReason: '',
+      // 共有スロー同期
+      mySlowUntilServer: 0,
+      mySlowUntilLocal: 0,
+      myAimAcked: false,
+      myAimSent: false,
+      myGaugeSyncTimer: 0,
+      myGaugeWasFull: true,
+      oppAiming: false,
+      oppSlowUntilServer: 0,
+      // 移動送信スロットル
+      lastMoveSentAt: 0,
+      moveWorldClock: 0,
+      lastMoveWorldClock: 0,
+      lastSentVx: 0,
+      lastSentVz: 0,
+      lastSentAngle: -Math.PI / 2,
+      pendingStopSend: false,
+      // 相手タンク先読み補間
+      oppNet: {
+        hasData: false,
+        rawX: 0,
+        rawZ: -6.5,
+        vx: 0,
+        vz: 0,
+        angle: Math.PI / 2,
+        bodyAngle: Math.PI / 2,
+        errX: 0,
+        errZ: 0,
+        errTimer: 0
+      },
+      roundStartLocalAt: 0,
+      rematchRequested: false,
+      manualClose: false
     },
     team: {
       format: '2v2',
@@ -11684,16 +12099,35 @@
 
   function updateTitleLaunchButton() {
     if (!ovPrimary || state.mode !== 'title') return;
-    ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team');
+    ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team', 'launch-online');
     ovPrimary.classList.add('is-launch-2line');
+    let mainText = '出撃！';
     let subText = '';
     if (state.titleTab === 'deathmatch') {
       ovPrimary.classList.add('launch-dm');
       subText = '死闘モード（エンドレス）';
     } else if (state.titleTab === 'versus') {
-      const diff = VERSUS_DIFFICULTIES[state.vs.difficulty] || VERSUS_DIFFICULTIES.normal;
-      ovPrimary.classList.add('launch-vs');
-      subText = '対戦モード（CPU・' + diff.label + '）';
+      if (state.vs && state.vs.subTab === 'online') {
+        ovPrimary.classList.add('launch-online');
+        const net = state.net;
+        const typedCode = normalizeRoomCode(netRoomInput ? netRoomInput.value : '');
+        if (net && (net.status === 'connecting' || net.status === 'waiting')) {
+          mainText = '接続キャンセル';
+          subText = net.status === 'waiting'
+            ? ('待機中：ROOM ' + net.roomCode)
+            : ('接続中：ROOM ' + net.roomCode);
+        } else if (typedCode) {
+          mainText = 'ルームに参加！';
+          subText = '通信対戦 ROOM: ' + typedCode;
+        } else {
+          mainText = 'ルームを作成！';
+          subText = '通信対戦（4桁コード発行）';
+        }
+      } else {
+        const diff = VERSUS_DIFFICULTIES[state.vs.difficulty] || VERSUS_DIFFICULTIES.normal;
+        ovPrimary.classList.add('launch-vs');
+        subText = '対戦モード（CPU・' + diff.label + '）';
+      }
     } else if (state.titleTab === 'team') {
       const fmt = TEAM_FORMATS[state.team.format] || TEAM_FORMATS['2v2'];
       const diff = VERSUS_DIFFICULTIES[state.team.difficulty] || VERSUS_DIFFICULTIES.normal;
@@ -11706,8 +12140,32 @@
       subText = 'STAGE ' + (idx + 1) + '『' + shortName + '』';
     }
     ovPrimary.innerHTML =
-      '<span class="launch-main">出撃！</span>' +
+      '<span class="launch-main">' + mainText + '</span>' +
       '<span class="launch-sub">' + subText + '</span>';
+  }
+
+  function setVersusSubTab(subId) {
+    const next = subId === 'online' ? 'online' : 'cpu';
+    if (!state.vs) return next;
+    state.vs.subTab = next;
+    vsSubTabBtns.forEach(function (btn) {
+      const active = btn.getAttribute('data-vs-sub') === next;
+      btn.classList.toggle('selected', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (vsCpuPanel) vsCpuPanel.style.display = next === 'cpu' ? 'block' : 'none';
+    if (vsOnlinePanel) vsOnlinePanel.style.display = next === 'online' ? 'block' : 'none';
+    if (vsBoxTitle) {
+      vsBoxTitle.textContent = next === 'online' ? '🌐 通信対戦（オンライン 1vs1）' : '⚡ 対戦モード（CPU 1vs1）';
+    }
+    if (vsBoxTag) {
+      vsBoxTag.textContent = next === 'online' ? '共有スロー / 2本先取' : '個別スロー / 2本先取';
+    }
+    if (next === 'online') {
+      updateNetLobbyUI();
+    }
+    updateTitleLaunchButton();
+    return next;
   }
 
   function setTitleTab(tabId) {
@@ -11743,6 +12201,7 @@
         refreshDeathmatchTitleBest();
       } else if (next === 'versus') {
         refreshVersusTitleRecords();
+        setVersusSubTab((state.vs && state.vs.subTab) || 'cpu');
       } else if (next === 'team') {
         refreshTeamTitleRecords();
       }
@@ -12303,7 +12762,7 @@
   function isFeatureUnlocked(featureKey) {
     if (featureKey === 'stage') return true;
     if (featureKey === 'custom') return !!(state.unlocks && state.unlocks.custom);
-    if (featureKey === 'versus') return !!(state.unlocks && state.unlocks.versus);
+    if (featureKey === 'versus') return !!((state.unlocks && state.unlocks.versus) || (state.net && state.net.invitedRoom));
     if (featureKey === 'team') return !!(state.unlocks && (state.unlocks.team || state.unlocks.versus));
     if (featureKey === 'deathmatch') return !!(state.unlocks && state.unlocks.deathmatch);
     return true;
@@ -13569,9 +14028,16 @@
     return null;
   }
 
+  function isOnlineVersus() {
+    return state.gameMode === 'versus' && !!(state.vs && state.vs.isOnline);
+  }
+
   function isCpuAimingNow() {
     if (state.gameMode !== 'versus' || state.mode !== 'playing') return false;
     if (state.vs.phase !== 'fight') return false;
+    if (isOnlineVersus()) {
+      return !!(state.net && state.net.oppAiming);
+    }
     const cpu = getVersusCpu();
     return !!(cpu && cpu.alive && cpu.aimState === 'aiming');
   }
@@ -13914,6 +14380,8 @@
     state.deathReason = '';
     hideControlTutorial();
     state.vs = {
+      isOnline: false,
+      subTab: (state.vs && state.vs.subTab) || 'cpu',
       difficulty: chosenDiff,
       round: 1,
       playerWins: 0,
@@ -14056,6 +14524,7 @@
 
   function updateVersusItemSpawning(rawDt) {
     if (state.gameMode !== 'versus' || state.mode !== 'playing') return;
+    if (isOnlineVersus()) return; // 通信対戦はサーバーから {t:"item"} で配信
     if (state.vs.phase !== 'fight') return;
     if (state.items.length >= VS_MAX_GROUND_ITEMS) {
       state.vs.itemSpawnTimer = VS_ITEM_SPAWN_INTERVAL;
@@ -15089,6 +15558,38 @@
   function updateVersusState(rawDt) {
     if (state.gameMode !== 'versus' || state.mode !== 'playing') return;
 
+    if (isOnlineVersus()) {
+      if (state.vs.phase === 'countdown') {
+        const remainMs = Math.max(0, (state.net.roundStartLocalAt || 0) - Date.now());
+        state.vs.countdownTimer = remainMs / 1000;
+        const countNum = Math.min(3, Math.max(1, Math.ceil((remainMs / 1500) * 3)));
+        if (remainMs > 0 && countNum !== state.vs.lastCountNum) {
+          state.vs.lastCountNum = countNum;
+          sfx.roundCount();
+          showWaveBanner(
+            'ROUND ' + state.vs.round + '  —  ' + countNum,
+            'vs ' + getOnlineOpponentLabel() + '  YOU ' + state.vs.playerWins + ' - ' + state.vs.cpuWins + ' ' + getOnlineOpponentShortLabel(),
+            'vs'
+          );
+        }
+        if (remainMs <= 0) {
+          state.vs.phase = 'fight';
+          sfx.roundGo();
+          showWaveBanner(
+            'FIGHT!',
+            'ROUND ' + state.vs.round + '  （通信対戦・共有スローで駆け引きせよ！）',
+            'vs-win'
+          );
+          updateHUD();
+        }
+      } else if (state.vs.phase === 'fight') {
+        state.vs.matchTime += rawDt;
+        state.stageTime = state.vs.matchTime;
+        updateHudTime();
+      }
+      return;
+    }
+
     if (state.vs.phase === 'countdown') {
       state.vs.countdownTimer = Math.max(0, state.vs.countdownTimer - rawDt);
       const countNum = Math.ceil((state.vs.countdownTimer / VS_COUNTDOWN_DURATION) * 3);
@@ -15128,6 +15629,1322 @@
         } else {
           resetVersusRound(state.vs.round + 1);
         }
+      }
+    }
+  }
+
+  // =========================================================
+  // v5.4 通信対戦モード（ルームコード1vs1・共有スロー同期・WebSocket）
+  // =========================================================
+  function normalizeRoomCode(raw) {
+    return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  }
+
+  function generateRoomCode() {
+    let code = '';
+    for (let i = 0; i < 4; i++) {
+      code += NET_ROOM_CHARS.charAt(Math.floor(Math.random() * NET_ROOM_CHARS.length));
+    }
+    return code;
+  }
+
+  function loadSavedNetName() {
+    try {
+      const s = window.localStorage.getItem(NET_NAME_STORAGE_KEY);
+      if (s && typeof s === 'string') return s.trim().slice(0, 10);
+    } catch (_) {}
+    return '';
+  }
+
+  function saveNetName(name) {
+    try {
+      window.localStorage.setItem(NET_NAME_STORAGE_KEY, String(name || '').trim().slice(0, 10));
+    } catch (_) {}
+  }
+
+  function getOnlineOpponentLabel() {
+    return (state.net && state.net.opponentName) ? state.net.opponentName : 'RIVAL';
+  }
+
+  function getOnlineOpponentShortLabel() {
+    const nm = getOnlineOpponentLabel();
+    return nm.length > 5 ? nm.slice(0, 5) : nm;
+  }
+
+  function buildInviteUrl(code) {
+    const clean = normalizeRoomCode(code);
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('room', clean);
+      return u.toString();
+    } catch (_) {
+      const base = String(window.location.href || '').split('?')[0].split('#')[0];
+      return base + '?room=' + encodeURIComponent(clean);
+    }
+  }
+
+  function copyInviteUrl(codeOverride) {
+    const code = normalizeRoomCode(codeOverride || (state.net && state.net.roomCode) || '');
+    if (!code) return false;
+    const url = buildInviteUrl(code);
+    const onDone = function () {
+      if (btnNetCopyUrl) {
+        const orig = '招待URLコピー';
+        btnNetCopyUrl.textContent = '✓ コピー完了!';
+        setTimeout(function () {
+          if (btnNetCopyUrl) btnNetCopyUrl.textContent = orig;
+        }, 1600);
+      }
+      showPickupToast('📋 招待URLをコピーしました（ROOM: ' + code + '）');
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(onDone).catch(function () {
+        fallbackCopyText(url);
+        onDone();
+      });
+    } else {
+      fallbackCopyText(url);
+      onDone();
+    }
+    return url;
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (_) {}
+  }
+
+  function isNetFlipped() {
+    return !!(state.net && state.net.slot === 1);
+  }
+
+  function roundNet3(v) {
+    return Math.round((Number(v) || 0) * 1000) / 1000;
+  }
+
+  function localToNetPos(x, z) {
+    return isNetFlipped() ? { x: -x, z: -z } : { x: x, z: z };
+  }
+
+  function netToLocalPos(x, z) {
+    return isNetFlipped() ? { x: -x, z: -z } : { x: x, z: z };
+  }
+
+  function localToNetVel(vx, vz) {
+    return isNetFlipped() ? { vx: -vx, vz: -vz } : { vx: vx, vz: vz };
+  }
+
+  function netToLocalVel(vx, vz) {
+    return isNetFlipped() ? { vx: -vx, vz: -vz } : { vx: vx, vz: vz };
+  }
+
+  function localToNetAngle(a) {
+    return isNetFlipped() ? normAngle(a + Math.PI) : normAngle(a);
+  }
+
+  function netToLocalAngle(a) {
+    return isNetFlipped() ? normAngle(a + Math.PI) : normAngle(a);
+  }
+
+  function serverToLocalMs(serverMs) {
+    return (Number(serverMs) || 0) - (state.net ? (state.net.clockOffset || 0) : 0);
+  }
+
+  function localToServerMs(localMs) {
+    return (Number(localMs) || 0) + (state.net ? (state.net.clockOffset || 0) : 0);
+  }
+
+  function sendNet(payload) {
+    const net = state.net;
+    if (!net || !net.ws || net.ws.readyState !== WebSocket.OPEN) return false;
+    try {
+      net.ws.send(JSON.stringify(payload));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function clearNetTimers() {
+    const net = state.net;
+    if (!net) return;
+    if (net.pingTimer) {
+      clearInterval(net.pingTimer);
+      net.pingTimer = null;
+    }
+    if (net.connectTimer) {
+      clearTimeout(net.connectTimer);
+      net.connectTimer = null;
+    }
+    if (net.matchEndTimer) {
+      clearTimeout(net.matchEndTimer);
+      net.matchEndTimer = null;
+    }
+  }
+
+  function disconnectOnline(silent) {
+    const net = state.net;
+    if (!net) return;
+    clearNetTimers();
+    net.manualClose = true;
+    if (net.ws) {
+      try {
+        net.ws.onopen = null;
+        net.ws.onmessage = null;
+        net.ws.onerror = null;
+        net.ws.onclose = null;
+        net.ws.close();
+      } catch (_) {}
+      net.ws = null;
+    }
+    net.status = 'idle';
+    net.slot = -1;
+    net.players = [];
+    net.wins = [0, 0];
+    net.round = 0;
+    net.errorMsg = '';
+    net.myAimSent = false;
+    net.myAimAcked = false;
+    net.oppAiming = false;
+    net.rematchRequested = false;
+    if (state.vs) {
+      state.vs.isOnline = false;
+      state.vs.cpuAiming = false;
+      state.vs.playerSlowActive = false;
+      state.vs.cpuSlowActive = false;
+      state.vs.slowOwner = 'none';
+    }
+    if (!silent) {
+      updateNetLobbyUI();
+      updateTitleLaunchButton();
+    }
+  }
+
+  function updateNetLobbyUI() {
+    const net = state.net;
+    if (!netLobbyStatus || !net) return;
+    const active = net.status === 'connecting' || net.status === 'waiting' || net.status === 'error' || net.status === 'disconnected';
+    netLobbyStatus.style.display = active ? 'block' : 'none';
+    netLobbyStatus.classList.toggle('is-error', net.status === 'error' || net.status === 'disconnected');
+    netLobbyStatus.classList.toggle('is-waiting', net.status === 'waiting');
+
+    const busy = net.status === 'connecting' || net.status === 'waiting';
+    if (btnNetCreate) btnNetCreate.disabled = busy;
+    if (btnNetJoin) btnNetJoin.disabled = busy;
+    if (netRoomInput) netRoomInput.disabled = busy;
+
+    if (!active) return;
+
+    if (netRoomCodeBox) {
+      const showCode = !!net.roomCode && (net.status === 'waiting' || net.status === 'connecting' || net.status === 'error');
+      netRoomCodeBox.style.display = showCode ? 'flex' : 'none';
+      if (netRoomCodeVal) netRoomCodeVal.textContent = net.roomCode || '----';
+    }
+    if (netStatusPlayers) {
+      const cnt = (net.players && net.players.length) ? net.players.length : 0;
+      netStatusPlayers.textContent = (net.status === 'waiting' || (net.status === 'connecting' && cnt > 0))
+        ? ('入室 ' + cnt + '/2')
+        : '';
+    }
+    if (netStatusLabel) {
+      if (net.status === 'connecting') netStatusLabel.textContent = 'サーバー接続中…';
+      else if (net.status === 'waiting') netStatusLabel.textContent = '対戦相手を待機中…';
+      else if (net.status === 'error') netStatusLabel.textContent = '接続エラー';
+      else if (net.status === 'disconnected') netStatusLabel.textContent = '切断されました';
+    }
+    if (netStatusMsg) {
+      if (net.status === 'connecting') {
+        netStatusMsg.textContent = net.players && net.players.length >= 2
+          ? '対戦相手とマッチングしました！まもなく試合開始…'
+          : ('ROOM「' + net.roomCode + '」へ接続しています…');
+      } else if (net.status === 'waiting') {
+        netStatusMsg.textContent = '4桁コードまたは招待URLを相手に送ってください。2人揃うと自動で試合が始まります！';
+      } else {
+        netStatusMsg.textContent = net.errorMsg || 'サーバーに接続できませんでした。時間をおいて再試行してください。';
+      }
+    }
+    if (btnNetRetry) {
+      btnNetRetry.style.display = (net.status === 'error' || net.status === 'disconnected') && !!net.roomCode ? 'inline-block' : 'none';
+    }
+    if (btnNetCancel) {
+      btnNetCancel.textContent = (net.status === 'error' || net.status === 'disconnected') ? '閉じる' : 'キャンセル';
+    }
+  }
+
+  function showOnlineDisconnected(title, body) {
+    const net = state.net;
+    clearNetTimers();
+    if (net.ws) {
+      net.manualClose = true;
+      try { net.ws.close(); } catch (_) {}
+      net.ws = null;
+    }
+    net.status = 'disconnected';
+    net.disconnectTitle = title || '通信が切断されました';
+    net.disconnectReason = body || 'サーバーとの接続が切れました。';
+    net.myAimSent = false;
+    net.myAimAcked = false;
+    net.oppAiming = false;
+    state.vs.cpuAiming = false;
+    state.vs.playerSlowActive = false;
+    state.vs.cpuSlowActive = false;
+    state.vs.slowOwner = 'none';
+    state.slowActive = false;
+    if (vsCpuAimBadge) vsCpuAimBadge.classList.remove('active');
+    hideWaveBanner();
+    hideAimPreview();
+    resetInputs();
+    updateSlowGaugeHUD();
+    updateVersusReloadHUD();
+    state.mode = 'net_disconnected';
+    syncOverlay();
+  }
+
+  function connectOnlineRoom(roomCodeRaw, nameOverride) {
+    const code = normalizeRoomCode(roomCodeRaw);
+    if (!code) {
+      state.net.status = 'error';
+      state.net.roomCode = '';
+      state.net.errorMsg = 'ルームコード（英数字）を入力してください。';
+      updateNetLobbyUI();
+      updateTitleLaunchButton();
+      return false;
+    }
+    const rawName = nameOverride !== undefined
+      ? String(nameOverride || '')
+      : (netNameInput ? netNameInput.value : state.net.playerName);
+    const cleanName = String(rawName || '').trim().slice(0, 10);
+    saveNetName(cleanName);
+
+    disconnectOnline(true);
+
+    const net = state.net;
+    net.manualClose = false;
+    net.roomCode = code;
+    net.playerName = cleanName;
+    net.opponentName = 'RIVAL';
+    net.status = 'connecting';
+    net.errorMsg = '';
+    net.hasClockSync = false;
+    net.clockOffset = 0;
+    net.rtt = 0;
+    if (netRoomInput) netRoomInput.value = code;
+    updateNetLobbyUI();
+    updateTitleLaunchButton();
+
+    const base = net.wsUrlBase || NET_WS_URL;
+    const qs = '?room=' + encodeURIComponent(code) + (cleanName ? ('&name=' + encodeURIComponent(cleanName)) : '');
+    const wsUrl = base + qs;
+
+    let ws;
+    try {
+      ws = new WebSocket(wsUrl);
+    } catch (err) {
+      net.status = 'error';
+      net.errorMsg = 'WebSocket接続を開始できませんでした（' + (err && err.message ? err.message : '接続不可') + '）。';
+      updateNetLobbyUI();
+      updateTitleLaunchButton();
+      return false;
+    }
+    net.ws = ws;
+
+    net.connectTimer = setTimeout(function () {
+      if (net.ws === ws && net.status === 'connecting' && net.slot < 0) {
+        net.manualClose = true;
+        try { ws.close(); } catch (_) {}
+        net.ws = null;
+        net.status = 'error';
+        net.errorMsg = 'サーバーへの接続がタイムアウトしました。通信環境を確認して再試行してください。';
+        updateNetLobbyUI();
+        updateTitleLaunchButton();
+      }
+    }, NET_CONNECT_TIMEOUT_MS);
+
+    ws.onopen = function () {
+      if (net.ws !== ws) return;
+      sendNet({ t: 'ping', at: Date.now() });
+    };
+
+    ws.onmessage = function (ev) {
+      if (net.ws !== ws) return;
+      let msg = null;
+      try {
+        msg = JSON.parse(ev.data);
+      } catch (_) {
+        return;
+      }
+      if (msg && typeof msg === 'object') {
+        handleNetMessage(msg);
+      }
+    };
+
+    ws.onerror = function () {
+      if (net.ws !== ws || net.manualClose) return;
+      if (state.mode === 'playing' || state.mode === 'vs_result') {
+        showOnlineDisconnected('通信エラーが発生しました', 'サーバーとの接続が途絶えました。タイトルへ戻って再接続してください。');
+      } else {
+        clearNetTimers();
+        net.ws = null;
+        net.status = 'error';
+        net.errorMsg = 'サーバーに接続できませんでした（オフライン・接続拒否・または満員ルームの可能性があります）。';
+        updateNetLobbyUI();
+        updateTitleLaunchButton();
+      }
+    };
+
+    ws.onclose = function (ev) {
+      if (net.ws !== ws || net.manualClose) return;
+      clearNetTimers();
+      net.ws = null;
+      if (state.mode === 'playing' || state.mode === 'vs_result') {
+        showOnlineDisconnected('通信が切断されました', 'サーバーとの接続が終了しました（コード: ' + ((ev && ev.code) || 1006) + '）。');
+      } else if (net.status !== 'error') {
+        net.status = 'error';
+        net.errorMsg = 'サーバーとの接続が切断されました（満員・または接続失敗の可能性があります）。';
+        updateNetLobbyUI();
+        updateTitleLaunchButton();
+      }
+    };
+
+    return true;
+  }
+
+  function updateOnlineRosterNames(players) {
+    const net = state.net;
+    net.players = Array.isArray(players) ? players : [];
+    for (let i = 0; i < net.players.length; i++) {
+      const pl = net.players[i];
+      if (!pl) continue;
+      if (pl.slot === net.slot) {
+        if (pl.name) net.playerName = String(pl.name).slice(0, 10);
+      } else {
+        if (pl.name) net.opponentName = String(pl.name).slice(0, 10);
+      }
+    }
+    const opp = isOnlineVersus() ? getVersusCpu() : null;
+    if (opp && opp.isOnlineOpponent) {
+      opp.hpLabel = getOnlineOpponentLabel();
+      updateBossHpBar(opp);
+    }
+  }
+
+  function startOnlineVersusArena() {
+    state.gameMode = 'versus';
+    hideWaveBanner();
+    hideStageHint();
+
+    for (let i = 0; i < state.enemies.length; i++) {
+      const oldE = state.enemies[i];
+      if (oldE && oldE.laserSight && oldE.laserSight.mat) {
+        oldE.laserSight.mat.dispose();
+      }
+    }
+    clearGroup(stageGroup);
+    clearGroup(entityGroup);
+    clearGroup(fxGroup);
+    hideAimPreview();
+
+    state.activeWeapon = EQUIP_WEAPONS[state.equipWeapon] ? state.equipWeapon : 'balance';
+    state.activeAmmo = EQUIP_AMMOS[state.equipAmmo] ? state.equipAmmo : 'normal';
+    state.activeSubEquip = EQUIP_SUBS[state.equipSub] ? state.equipSub : 'shield';
+
+    state.tiles = [];
+    state.lifts = [];
+    state.liftClock = 0;
+    state.allies = [];
+    state.enemies = [];
+    state.drums = [];
+    state.airbanks = [];
+    state.items = [];
+    state.bullets = [];
+    state.particles = [];
+    state.rings = [];
+    state.blasts = [];
+    state.slashes = [];
+    state.snipeTrails = [];
+    state.flyingTurrets = [];
+    state.confetti = [];
+    state.popups = [];
+    state.hitStopTimer = 0;
+    state.lastKillShot = null;
+    state.shakeTime = 0;
+    state.shakeMag = 0;
+    state.finalSlowTimer = 0;
+    state.slowGauge = SLOW_GAUGE_MAX;
+    state.slowActive = false;
+    state.zoomBlend = 0;
+    state.stageTime = 0;
+    state.firstLaunchStage1Run = false;
+    state.deathReason = '';
+    hideControlTutorial();
+
+    state.vs = {
+      isOnline: true,
+      subTab: 'online',
+      difficulty: (state.vs && state.vs.difficulty) || 'normal',
+      round: 1,
+      playerWins: 0,
+      cpuWins: 0,
+      phase: 'countdown',
+      countdownTimer: 1.5,
+      lastCountNum: 3,
+      roundEndTimer: 0,
+      lastRoundWinner: null,
+      winner: null,
+      matchTime: 0,
+      cpuAiming: false,
+      cpuSlowGauge: SLOW_GAUGE_MAX,
+      playerSlowActive: false,
+      cpuSlowActive: false,
+      slowOwner: 'none',
+      itemSpawnTimer: VS_ITEM_SPAWN_INTERVAL,
+      resultRecorded: false,
+      lastResult: null
+    };
+
+    applyTheme(DEATHMATCH_ARENA.theme);
+    for (let r = 0; r < GRID_ROWS; r++) {
+      const rowArr = [];
+      const rowStr = DEATHMATCH_ARENA.grid[r];
+      for (let c = 0; c < GRID_COLS; c++) {
+        const ch = rowStr[c] || '.';
+        const pos = gridToWorld(c, r);
+        const tile = {
+          col: c,
+          row: r,
+          x: pos.x,
+          z: pos.z,
+          type: 'floor',
+          height: 0,
+          hp: 0,
+          solidTank: false,
+          rampDir: null,
+          mesh: null
+        };
+        if (ch === 'H') {
+          tile.type = 'high';
+          tile.height = HEIGHT_HIGH;
+          tile.solidTank = true;
+          const g = createHighWallMesh();
+          g.position.set(pos.x, 0, pos.z);
+          stageGroup.add(g);
+          tile.mesh = g;
+        } else if (ch === 'L') {
+          tile.type = 'low';
+          tile.height = HEIGHT_LOW;
+          tile.solidTank = true;
+          const g = createLowWallMesh();
+          g.position.set(pos.x, 0, pos.z);
+          stageGroup.add(g);
+          tile.mesh = g;
+        }
+        rowArr.push(tile);
+      }
+      state.tiles.push(rowArr);
+    }
+  }
+
+  function spawnOnlineOpponent() {
+    const spawnPos = { x: 0, z: -6.5 };
+    const mesh = createVersusCpuMesh(VS_MAX_HP, 'normal');
+    mesh.position.set(spawnPos.x, 0, spawnPos.z);
+    entityGroup.add(mesh);
+
+    const opp = {
+      id: nextEntityId++,
+      type: 'vs_cpu',
+      isVersusCpu: true,
+      isOnlineOpponent: true,
+      difficulty: 'normal',
+      x: spawnPos.x,
+      z: spawnPos.z,
+      y: 0,
+      homeX: spawnPos.x,
+      homeZ: spawnPos.z,
+      bodyAngle: Math.PI / 2,
+      turretAngle: Math.PI / 2,
+      radius: TANK_RADIUS,
+      hp: VS_MAX_HP,
+      maxHp: VS_MAX_HP,
+      hpLabel: getOnlineOpponentLabel(),
+      damageInvuln: 0,
+      hitFlashTimer: 0,
+      aimState: 'idle',
+      aimTimer: 0,
+      aimLockTime: 0.16,
+      aimTargetAngle: Math.PI / 2,
+      aimMode: 'direct',
+      cooldown: 0,
+      reloadMax: VS_FIRE_RELOAD,
+      hasSword: false,
+      swordCooldown: 0,
+      swordTime: 0,
+      swordDuration: 0,
+      swordInvuln: 0,
+      swordAngle: Math.PI / 2,
+      hasShield: false,
+      shieldInvuln: 0,
+      rapidTimer: 0,
+      lastRapidHudDeci: -1,
+      burstRemaining: 0,
+      spreadShots: 0,
+      powerShots: 0,
+      seekerShots: 0,
+      arcShots: 0,
+      snipeShots: 0,
+      lastPickupText: '',
+      lastPickupTimer: 0,
+      alive: true,
+      mesh: mesh
+    };
+
+    mesh.userData.bodyGroup.rotation.y = -opp.bodyAngle;
+    mesh.userData.turretGroup.rotation.y = -opp.turretAngle;
+    updateTankSwordVisuals(opp, true, 0.016);
+    updateBossHpBar(opp);
+    state.enemies.push(opp);
+    return opp;
+  }
+
+  function resetOnlineVersusRound(roundNum, myWins, oppWins, startAtServerMs) {
+    const net = state.net;
+    if (net.matchEndTimer) {
+      clearTimeout(net.matchEndTimer);
+      net.matchEndTimer = null;
+    }
+    for (let i = state.bullets.length - 1; i >= 0; i--) {
+      removeBulletAt(i);
+    }
+    clearGroup(entityGroup);
+    clearGroup(fxGroup);
+    state.allies = [];
+    state.enemies = [];
+    state.items = [];
+    state.particles = [];
+    state.rings = [];
+    state.blasts = [];
+    state.slashes = [];
+    state.snipeTrails = [];
+    state.flyingTurrets = [];
+    state.confetti = [];
+    state.popups = [];
+    state.hitStopTimer = 0;
+    hideAimPreview();
+
+    const pPos = { x: 0, z: 6.5 };
+    const pMesh = createPlayerTankMesh();
+    pMesh.position.set(pPos.x, 0, pPos.z);
+    entityGroup.add(pMesh);
+    state.player = {
+      id: nextEntityId++,
+      x: pPos.x,
+      z: pPos.z,
+      y: 0,
+      vy: 0,
+      onLift: null,
+      bodyAngle: -Math.PI / 2,
+      turretAngle: -Math.PI / 2,
+      cooldown: 0,
+      reloadMax: VS_FIRE_RELOAD,
+      powerShots: 0,
+      seekerShots: 0,
+      arcShots: 0,
+      spreadShots: 0,
+      snipeShots: 0,
+      rapidTimer: 0,
+      lastRapidHudDeci: -1,
+      droneTimer: 0,
+      lastDroneHudDeci: -1,
+      hasShield: state.activeSubEquip === 'shield',
+      shieldInvuln: 0,
+      hp: VS_MAX_HP,
+      maxHp: VS_MAX_HP,
+      damageInvuln: 0,
+      hasSword: state.activeSubEquip === 'sword',
+      swordCooldown: 0,
+      swordTime: 0,
+      swordDuration: 0,
+      swordInvuln: 0,
+      swordAngle: -Math.PI / 2,
+      swordHitIds: null,
+      burstRemaining: 0,
+      burstStep: 0,
+      burstTimer: 0,
+      burstAngle: -Math.PI / 2,
+      burstFromItem: false,
+      alive: true,
+      mesh: pMesh
+    };
+    pMesh.userData.bodyGroup.rotation.y = -state.player.bodyAngle;
+    pMesh.userData.turretGroup.rotation.y = -state.player.turretAngle;
+    state.player.reloadMax = getPlayerFireReloadDuration();
+    updateTankSwordVisuals(state.player, false, 0.016);
+    updatePlayerHeadlight();
+
+    spawnOnlineOpponent();
+
+    // 通信対戦同期ステート初期化
+    net.status = 'playing';
+    net.round = roundNum;
+    net.myAimSent = false;
+    net.myAimAcked = false;
+    net.mySlowUntilServer = 0;
+    net.mySlowUntilLocal = 0;
+    net.myGaugeSyncTimer = 0;
+    net.myGaugeWasFull = true;
+    net.oppAiming = false;
+    net.oppSlowUntilServer = 0;
+    net.lastMoveSentAt = 0;
+    net.moveWorldClock = 0;
+    net.lastMoveWorldClock = 0;
+    net.lastSentVx = 0;
+    net.lastSentVz = 0;
+    net.lastSentAngle = -Math.PI / 2;
+    net.pendingStopSend = false;
+    net.rematchRequested = false;
+    net.oppNet = {
+      hasData: false,
+      rawX: 0,
+      rawZ: -6.5,
+      vx: 0,
+      vz: 0,
+      angle: Math.PI / 2,
+      bodyAngle: Math.PI / 2,
+      errX: 0,
+      errZ: 0,
+      errTimer: 0
+    };
+
+    const startLocalMs = startAtServerMs ? serverToLocalMs(startAtServerMs) : (Date.now() + 1500);
+    const clampedRemain = Math.max(250, Math.min(3500, startLocalMs - Date.now()));
+    net.roundStartLocalAt = Date.now() + clampedRemain;
+
+    state.slowGauge = SLOW_GAUGE_MAX;
+    state.slowActive = false;
+    state.finalSlowTimer = 0;
+    state.vs.isOnline = true;
+    state.vs.round = roundNum;
+    state.vs.playerWins = myWins;
+    state.vs.cpuWins = oppWins;
+    state.vs.phase = 'countdown';
+    state.vs.countdownTimer = clampedRemain / 1000;
+    state.vs.lastCountNum = 3;
+    state.vs.roundEndTimer = 0;
+    state.vs.lastRoundWinner = null;
+    state.vs.cpuAiming = false;
+    state.vs.cpuSlowGauge = SLOW_GAUGE_MAX;
+    state.vs.playerSlowActive = false;
+    state.vs.cpuSlowActive = false;
+    state.vs.slowOwner = 'none';
+    if (vsCpuAimBadge) vsCpuAimBadge.classList.remove('active');
+
+    state.mode = 'playing';
+    clearShieldBrokenLamp();
+    resetInputs();
+    tpsCam.yaw = state.player.bodyAngle;
+    computeDesiredTpsCamera(state.player.x, state.player.z, tpsCam.yaw, tpsCam.pos, tpsCam.look, state.player.y);
+    tpsCam.initialized = true;
+
+    syncOverlay();
+    updateSlowGaugeHUD();
+    updateSwordHUD();
+    updateVersusReloadHUD();
+    updateHUD();
+
+    sfx.roundCount();
+    showWaveBanner(
+      'ROUND ' + roundNum + '  —  3',
+      'vs ' + getOnlineOpponentLabel() + '  YOU ' + myWins + ' - ' + oppWins + ' ' + getOnlineOpponentShortLabel(),
+      'vs'
+    );
+    if (roundNum === 1) {
+      showStageHint('🌐 通信対戦（ROOM ' + net.roomCode + '）：2本先取・共有スロー＆出現アイテムで勝利せよ', 3400);
+    }
+  }
+
+  function findNearestFloorTileForNet(worldX, worldZ) {
+    let best = null;
+    let bestD2 = Infinity;
+    for (let r = 0; r < GRID_ROWS; r++) {
+      const row = state.tiles[r];
+      if (!row) continue;
+      for (let c = 0; c < GRID_COLS; c++) {
+        const t = row[c];
+        if (!t || t.type !== 'floor' || t.solidTank) continue;
+        const dx = t.x - worldX;
+        const dz = t.z - worldZ;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < bestD2 - 1e-6) {
+          bestD2 = d2;
+          best = t;
+        }
+      }
+    }
+    return best;
+  }
+
+  function onNetItemSpawn(msg) {
+    if (!isOnlineVersus() || state.mode !== 'playing') return;
+    if (!msg || !ITEM_META[msg.type]) return;
+    // 同一IDの重複生成防止
+    for (let i = 0; i < state.items.length; i++) {
+      if (state.items[i] && state.items[i].netId === msg.id) return;
+    }
+    const tile = findNearestFloorTileForNet(Number(msg.x) || 0, Number(msg.z) || 0);
+    if (!tile) return;
+    const lp = netToLocalPos(tile.x, tile.z);
+    const it = spawnItem(msg.type, lp.x, lp.z, 0, true);
+    if (it) {
+      it.netId = msg.id;
+      it.spawnAnim = 0.36;
+    }
+    const meta = getItemMeta(msg.type);
+    sfx.itemSpawn();
+    spawnRing(lp.x, 0.08, lp.z, meta.hex, 1.45, 0.42);
+    spawnParticles(lp.x, 0.5, lp.z, meta.hex, 14, 3.4, false);
+  }
+
+  function onNetItemTaken(msg) {
+    if (!isOnlineVersus() || !msg) return;
+    const opp = getVersusCpu();
+    for (let i = state.items.length - 1; i >= 0; i--) {
+      const it = state.items[i];
+      if (it && it.netId === msg.id) {
+        entityGroup.remove(it.mesh);
+        state.items.splice(i, 1);
+        const col = getItemMeta(it.type).hex;
+        spawnParticles(it.x, (it.y || 0) + 0.45, it.z, col, 10, 3.0, false);
+        spawnRing(it.x, (it.y || 0) + 0.06, it.z, col, 0.95, 0.28);
+        if (opp && opp.alive) {
+          const shortName = getOnlineOpponentShortLabel();
+          if (it.type === 'shield') {
+            opp.hasShield = true;
+            opp.lastPickupText = shortName + '取得: 🛡 シールド';
+          } else if (it.type === 'sword') {
+            opp.hasSword = true;
+            updateTankSwordVisuals(opp, true, 0.016);
+            opp.lastPickupText = shortName + '取得: ⚔ 剣';
+          } else if (it.type === 'heal') {
+            opp.lastPickupText = shortName + '取得: 💚 回復';
+          } else {
+            opp.lastPickupText = shortName + '取得: ' + getItemMeta(it.type).label;
+          }
+          opp.lastPickupTimer = 2.6;
+          updateCpuItemHUD();
+        }
+        break;
+      }
+    }
+  }
+
+  function onNetMove(msg) {
+    if (!isOnlineVersus() || !msg) return;
+    const opp = getVersusCpu();
+    if (!opp || !opp.alive) return;
+    const pos = netToLocalPos(Number(msg.x) || 0, Number(msg.z) || 0);
+    const vel = netToLocalVel(Number(msg.vx) || 0, Number(msg.vz) || 0);
+    const ang = netToLocalAngle(Number(msg.angle) || 0);
+
+    // RTTの半分だけ先読み（最大120msにクランプ）
+    const leadSec = Math.min(0.12, Math.max(0, (state.net.rtt || 0) / 2000));
+    const pred = { x: pos.x + vel.vx * leadSec, z: pos.z + vel.vz * leadSec, y: 0 };
+    resolveTankWalls(pred, TANK_RADIUS);
+
+    const on = state.net.oppNet;
+    const dx = opp.x - pred.x;
+    const dz = opp.z - pred.z;
+    const dist = Math.hypot(dx, dz);
+
+    on.rawX = pred.x;
+    on.rawZ = pred.z;
+    on.vx = vel.vx;
+    on.vz = vel.vz;
+    on.angle = ang;
+    if (Math.hypot(vel.vx, vel.vz) > 0.15) {
+      on.bodyAngle = Math.atan2(vel.vz, vel.vx);
+    }
+
+    if (!on.hasData || dist > NET_TELEPORT_DIST) {
+      // 初回または大きくずれたら瞬間移動
+      on.errX = 0;
+      on.errZ = 0;
+      on.errTimer = 0;
+      opp.x = pred.x;
+      opp.z = pred.z;
+    } else {
+      // 差は150msで吸収
+      on.errX = dx;
+      on.errZ = dz;
+      on.errTimer = NET_SMOOTH_DURATION;
+    }
+    on.hasData = true;
+  }
+
+  function updateOnlineOpponent(simDt, rawDt) {
+    const opp = getVersusCpu();
+    if (!opp || !opp.alive) return;
+    const realDt = rawDt !== undefined ? rawDt : simDt;
+    const on = state.net.oppNet;
+
+    if (opp.cooldown > 0) opp.cooldown = Math.max(0, opp.cooldown - simDt);
+    if (opp.damageInvuln > 0) opp.damageInvuln = Math.max(0, opp.damageInvuln - realDt);
+    if (opp.shieldInvuln > 0) opp.shieldInvuln = Math.max(0, opp.shieldInvuln - simDt);
+    if (opp.hitFlashTimer > 0) {
+      opp.hitFlashTimer = Math.max(0, opp.hitFlashTimer - realDt);
+      if (opp.hitFlashTimer === 0) applyBossFlash(opp, false);
+    }
+    if (opp.lastPickupTimer > 0) {
+      opp.lastPickupTimer = Math.max(0, opp.lastPickupTimer - realDt);
+      if (opp.lastPickupTimer === 0) updateCpuItemHUD();
+    }
+    if (opp.swordTime > 0) {
+      opp.swordTime = Math.max(0, opp.swordTime - simDt);
+    }
+
+    if (on.hasData) {
+      // 速度で外挿（ワールド時間 simDt に従うためスロー中も正確！）
+      if (Math.hypot(on.vx, on.vz) > 0.05) {
+        const tmp = { x: on.rawX + on.vx * simDt, z: on.rawZ + on.vz * simDt, y: 0 };
+        resolveTankWalls(tmp, TANK_RADIUS);
+        on.rawX = tmp.x;
+        on.rawZ = tmp.z;
+      }
+      // 誤差を150msで滑らかに吸収
+      if (on.errTimer > 0) {
+        const nextT = Math.max(0, on.errTimer - realDt);
+        const keep = on.errTimer > 1e-5 ? (nextT / on.errTimer) : 0;
+        on.errX *= keep;
+        on.errZ *= keep;
+        on.errTimer = nextT;
+        if (nextT === 0) {
+          on.errX = 0;
+          on.errZ = 0;
+        }
+      }
+      opp.x = on.rawX + on.errX;
+      opp.z = on.rawZ + on.errZ;
+      resolveTankWalls(opp, TANK_RADIUS);
+
+      opp.bodyAngle = normAngle(opp.bodyAngle + normAngle(on.bodyAngle - opp.bodyAngle) * Math.min(1, realDt * 12));
+      opp.turretAngle = normAngle(opp.turretAngle + normAngle(on.angle - opp.turretAngle) * Math.min(1, realDt * 18));
+    }
+
+    opp.aimState = state.net.oppAiming ? 'aiming' : 'idle';
+    opp.mesh.position.set(opp.x, opp.y, opp.z);
+    opp.mesh.visible = opp.damageInvuln > 0 ? (Math.floor(state.elapsed * 20) % 2 === 0) : true;
+    opp.mesh.userData.bodyGroup.rotation.y = -opp.bodyAngle;
+    opp.mesh.userData.turretGroup.rotation.y = -opp.turretAngle;
+    updateTankSwordVisuals(opp, true, realDt);
+    updateBarrelRecoil(opp, realDt);
+    updateCpuAimVisuals(opp, realDt);
+  }
+
+  function updateOnlinePlayerMoveSync(simDt, vx, vz) {
+    if (!isOnlineVersus() || state.mode !== 'playing' || state.vs.phase !== 'fight') return;
+    const p = state.player;
+    if (!p || !p.alive) return;
+    const net = state.net;
+    net.moveWorldClock += simDt;
+
+    const nowMs = performance.now();
+    const speed = Math.hypot(vx, vz);
+    const prevSpeed = Math.hypot(net.lastSentVx, net.lastSentVz);
+    const stoppedNow = speed <= 0.08 && prevSpeed > 0.08;
+    const startedNow = speed > 0.08 && prevSpeed <= 0.08;
+    const velChanged = Math.hypot(vx - net.lastSentVx, vz - net.lastSentVz) > 0.45;
+    const angChanged = Math.abs(normAngle(p.turretAngle - net.lastSentAngle)) > 0.22;
+    const periodicDue = speed > 0.08 && (net.moveWorldClock - net.lastMoveWorldClock >= NET_MOVE_WORLD_INTERVAL);
+
+    if (stoppedNow) net.pendingStopSend = true;
+    if (speed > 0.08) net.pendingStopSend = false;
+
+    const wantsSend = startedNow || stoppedNow || velChanged || angChanged || periodicDue || net.pendingStopSend;
+    if (!wantsSend) return;
+    if (net.lastMoveSentAt > 0 && (nowMs - net.lastMoveSentAt) < NET_MOVE_MIN_INTERVAL_MS) return;
+
+    const np = localToNetPos(p.x, p.z);
+    const nv = localToNetVel(vx, vz);
+    const na = localToNetAngle(p.turretAngle);
+    if (sendNet({
+      t: 'move',
+      x: roundNet3(np.x),
+      z: roundNet3(np.z),
+      vx: roundNet3(nv.vx),
+      vz: roundNet3(nv.vz),
+      angle: roundNet3(na)
+    })) {
+      net.lastMoveSentAt = nowMs;
+      net.lastMoveWorldClock = net.moveWorldClock;
+      net.lastSentVx = vx;
+      net.lastSentVz = vz;
+      net.lastSentAngle = p.turretAngle;
+      net.pendingStopSend = false;
+    }
+  }
+
+  function onNetFire(msg) {
+    if (!isOnlineVersus() || state.mode !== 'playing' || state.vs.phase !== 'fight') return;
+    const opp = getVersusCpu();
+    if (!opp || !opp.alive) return;
+    const pos = netToLocalPos(Number(msg.x) || opp.x, Number(msg.z) || opp.z);
+    const ang = netToLocalAngle(Number(msg.angle) || opp.turretAngle);
+    const shell = String(msg.shell || 'normal');
+    const main = String(msg.main || 'balance');
+
+    opp.turretAngle = ang;
+    if (state.net.oppNet) state.net.oppNet.angle = ang;
+
+    // 剣撃同期イベント
+    if (shell === 'sword') {
+      opp.hasSword = true;
+      opp.swordAngle = ang;
+      opp.swordDuration = SWORD_DURATION;
+      opp.swordTime = SWORD_DURATION;
+      sfx.swordSlash();
+      spawnSlashArc(pos.x, opp.y || 0, pos.z, ang, SWORD_RANGE + 0.14, SWORD_ARC_RAD, 0xe879f9, 0xfef08a, SWORD_DURATION);
+      // 自分が相手の剣撃射程内なら被弾申告
+      if (state.player && state.player.alive && isTargetInSwordArc({ x: pos.x, z: pos.z, y: 0, alive: true }, state.player, ang, SWORD_RANGE, TANK_RADIUS)) {
+        sfx.swordHit();
+        damagePlayer(false, 1);
+      }
+      return;
+    }
+
+    const useSnipe = shell === 'snipe';
+    const useArc = shell === 'arc';
+    const usePower = shell === 'power' || shell === 'pierce';
+    const useSeeker = shell === 'seeker';
+
+    const reloadDur = useSnipe ? Math.max(VS_FIRE_RELOAD, SNIPE_FIRE_COOLDOWN) : VS_FIRE_RELOAD;
+    opp.cooldown = reloadDur;
+    opp.reloadMax = reloadDur;
+
+    const fireAngles = useSnipe
+      ? [ang]
+      : (main === 'spread3'
+        ? [ang - SPREAD_ITEM_ANGLE, ang, ang + SPREAD_ITEM_ANGLE]
+        : ((main === 'spread2' || main === 'spread')
+          ? [ang - EQUIP_SPREAD_ANGLE, ang + EQUIP_SPREAD_ANGLE]
+          : [ang]));
+
+    if (useArc) {
+      for (let i = 0; i < fireAngles.length; i++) {
+        const a = fireAngles[i];
+        spawnBullet({
+          fromPlayer: false,
+          team: 'enemy',
+          isArcShot: true,
+          mode: 'parabolic',
+          ownerId: opp.id,
+          x: pos.x + Math.cos(a) * 0.52,
+          z: pos.z + Math.sin(a) * 0.52,
+          startY: ARC_LAUNCH_Y,
+          angle: a,
+          speed: ARC_HSPEED,
+          vy: ARC_VY,
+          maxBounces: 1,
+          rampGrace: 0.08
+        });
+      }
+      sfx.arcFire();
+      triggerBarrelRecoil(opp);
+      spawnParticles(pos.x + Math.cos(ang) * 0.52, ARC_LAUNCH_Y, pos.z + Math.sin(ang) * 0.52, 0xfb7185, 8, 2.8, false);
+      updateVersusReloadHUD();
+      return;
+    }
+
+    for (let i = 0; i < fireAngles.length; i++) {
+      const a = fireAngles[i];
+      let offset = 0.52;
+      let mx = pos.x + Math.cos(a) * offset;
+      let mz = pos.z + Math.sin(a) * offset;
+      if (isTankPosBlocked(mx, mz, BULLET_RADIUS, 0, false)) {
+        offset = 0.24;
+        mx = pos.x + Math.cos(a) * offset;
+        mz = pos.z + Math.sin(a) * offset;
+      }
+      spawnBullet({
+        fromPlayer: false,
+        team: 'enemy',
+        ownerId: opp.id,
+        x: mx,
+        z: mz,
+        startY: BULLET_Y,
+        angle: a,
+        speed: useSnipe ? (PLAYER_BULLET_SPEED * SNIPE_SPEED_MULT) : PLAYER_BULLET_SPEED,
+        maxBounces: useSnipe ? SNIPE_MAX_BOUNCES : PLAYER_MAX_BOUNCES,
+        powerShot: usePower,
+        seeker: useSeeker,
+        snipeShot: useSnipe
+      });
+    }
+    if (useSnipe) sfx.snipeFire();
+    else sfx.enemyFire();
+    triggerBarrelRecoil(opp);
+    const flashCol = useSnipe ? 0xff2442 : (usePower ? 0xfb923c : (useSeeker ? 0xe879f9 : 0xe879f9));
+    spawnParticles(pos.x + Math.cos(ang) * 0.52, BULLET_Y, pos.z + Math.sin(ang) * 0.52, flashCol, useSnipe ? 11 : 6, useSnipe ? 3.5 : 2.3, false);
+    updateVersusReloadHUD();
+  }
+
+  function onNetHpUpdate(msg) {
+    if (!isOnlineVersus() || !msg) return;
+    const net = state.net;
+    const newHp = Math.max(0, Math.min(VS_MAX_HP, Number(msg.hp) || 0));
+    const dmg = Number(msg.dmg) || 0;
+    if (msg.slot === net.slot) {
+      const p = state.player;
+      if (!p) return;
+      p.hp = newHp;
+      if (dmg < 0) {
+        sfx.heal();
+        spawnParticles(p.x, (p.y || 0) + 0.45, p.z, getItemMeta('heal').hex, 12, 3.0, false);
+      } else if (newHp <= 0 && p.alive) {
+        p.alive = false;
+        p.damageInvuln = 0;
+        p.burstRemaining = 0;
+        p.burstTimer = 0;
+        p.swordTime = 0;
+        if (p.mesh) entityGroup.remove(p.mesh);
+        hideAimPreview();
+        sfx.explosion();
+        const py = p.y || 0;
+        spawnParticles(p.x, py + 0.4, p.z, 0x34d399, 18, 4.4, false);
+        spawnParticles(p.x, py + 0.4, p.z, 0xfb7185, 10, 3.0, false);
+        spawnBlastSphere(p.x, py + 0.38, p.z, 0.85, 0xfb7185);
+        spawnRing(p.x, py + 0.05, p.z, 0xfb7185, 1.35, 0.38);
+        triggerShake(0.32, 0.28);
+      }
+      updateHUD();
+    } else {
+      const opp = getVersusCpu();
+      if (!opp) return;
+      const prevHp = opp.hp;
+      opp.hp = newHp;
+      updateBossHpBar(opp);
+      if (dmg < 0) {
+        sfx.heal();
+        spawnParticles(opp.x, (opp.y || 0) + 0.45, opp.z, getItemMeta('heal').hex, 12, 3.0, false);
+        spawnRing(opp.x, (opp.y || 0) + 0.08, opp.z, getItemMeta('heal').hex, 1.0, 0.3);
+      } else if (newHp <= 0 && opp.alive) {
+        opp.alive = false;
+        hideEnemyLaserSight(opp);
+        spawnFlyingTurret(opp);
+        if (opp.mesh) entityGroup.remove(opp.mesh);
+        sfx.explosion();
+        spawnParticles(opp.x, (opp.y || 0) + 0.4, opp.z, 0xa855f7, 18, 4.4, false);
+        spawnParticles(opp.x, (opp.y || 0) + 0.4, opp.z, 0xfef08a, 10, 3.0, false);
+        spawnBlastSphere(opp.x, (opp.y || 0) + 0.38, opp.z, 0.85, 0xfb923c);
+        spawnRing(opp.x, (opp.y || 0) + 0.04, opp.z, 0xfef08a, 1.35, 0.36);
+        triggerShake(0.28, 0.24);
+        triggerHitStop(HITSTOP_BIG_KILL_MS);
+      } else if (dmg > 0 && newHp < prevHp) {
+        opp.hitFlashTimer = 0.16;
+        opp.damageInvuln = VS_CPU_HIT_INVULN;
+        applyBossFlash(opp, true);
+        sfx.bossHit();
+        spawnParticles(opp.x, (opp.y || 0) + 0.65, opp.z, 0xfef08a, 10, 3.8, false);
+        spawnParticles(opp.x, (opp.y || 0) + 0.58, opp.z, 0xfb7185, 6, 3.0, false);
+        spawnRing(opp.x, (opp.y || 0) + 0.08, opp.z, 0xfb7185, 1.05, 0.24);
+        triggerShake(0.16, 0.14);
+      }
+      updateHUD();
+    }
+  }
+
+  function handleNetMessage(msg) {
+    const net = state.net;
+    switch (msg.t) {
+      case 'welcome': {
+        if (net.connectTimer) {
+          clearTimeout(net.connectTimer);
+          net.connectTimer = null;
+        }
+        net.slot = typeof msg.slot === 'number' ? msg.slot : 0;
+        net.wins = Array.isArray(msg.wins) ? msg.wins.slice(0, 2) : [0, 0];
+        updateOnlineRosterNames(msg.players || []);
+        net.status = net.players.length >= 2 ? 'connecting' : 'waiting';
+        if (net.pingTimer) clearInterval(net.pingTimer);
+        sendNet({ t: 'ping', at: Date.now() });
+        net.pingTimer = setInterval(function () {
+          sendNet({ t: 'ping', at: Date.now() });
+        }, NET_PING_INTERVAL_MS);
+        updateNetLobbyUI();
+        updateTitleLaunchButton();
+        break;
+      }
+      case 'roster': {
+        updateOnlineRosterNames(msg.players || []);
+        if (net.status === 'waiting' && net.players.length >= 2) {
+          net.status = 'connecting';
+        }
+        updateNetLobbyUI();
+        updateTitleLaunchButton();
+        break;
+      }
+      case 'left': {
+        if (state.mode === 'playing' || state.mode === 'vs_result') {
+          showOnlineDisconnected('相手が退出しました', getOnlineOpponentLabel() + ' がルームから退出しました。タイトルへ戻れます。');
+        } else if (net.status === 'connecting' || net.status === 'waiting') {
+          net.players = (net.players || []).filter(function (p) { return p && p.slot !== msg.slot; });
+          net.status = 'waiting';
+          updateNetLobbyUI();
+          updateTitleLaunchButton();
+        }
+        break;
+      }
+      case 'start': {
+        net.wins = Array.isArray(msg.wins) ? msg.wins.slice(0, 2) : [0, 0];
+        const myWins = net.wins[net.slot] || 0;
+        const oppWins = net.wins[1 - net.slot] || 0;
+        if (state.gameMode !== 'versus' || !state.vs.isOnline || state.tiles.length === 0) {
+          startOnlineVersusArena();
+        }
+        resetOnlineVersusRound(msg.round || 1, myWins, oppWins, msg.at);
+        break;
+      }
+      case 'move': {
+        onNetMove(msg);
+        break;
+      }
+      case 'fire': {
+        onNetFire(msg);
+        break;
+      }
+      case 'aim_ack': {
+        if (typeof msg.until === 'number') {
+          net.mySlowUntilServer = msg.until;
+          net.mySlowUntilLocal = serverToLocalMs(msg.until);
+          net.myAimAcked = true;
+        }
+        if (typeof msg.gauge === 'number') {
+          state.slowGauge = Math.max(0, Math.min(SLOW_GAUGE_MAX, msg.gauge));
+        }
+        break;
+      }
+      case 'aim_start': {
+        if (msg.slot !== net.slot) {
+          net.oppAiming = true;
+          net.oppSlowUntilServer = Number(msg.until) || (localToServerMs(Date.now()) + SLOW_GAUGE_MAX * 1000);
+          if (typeof msg.at === 'number' && !net.hasClockSync) {
+            net.clockOffset = msg.at - Date.now();
+          }
+          const remain = Math.max(0, Math.min(SLOW_GAUGE_MAX, (net.oppSlowUntilServer - (msg.at || localToServerMs(Date.now()))) / 1000));
+          state.vs.cpuSlowGauge = remain;
+        }
+        break;
+      }
+      case 'aim_end': {
+        if (msg.slot !== net.slot) {
+          net.oppAiming = false;
+        }
+        break;
+      }
+      case 'hp': {
+        onNetHpUpdate(msg);
+        break;
+      }
+      case 'item': {
+        onNetItemSpawn(msg);
+        break;
+      }
+      case 'item_taken': {
+        onNetItemTaken(msg);
+        break;
+      }
+      case 'round_end': {
+        if (!isOnlineVersus()) break;
+        net.wins = Array.isArray(msg.wins) ? msg.wins.slice(0, 2) : net.wins;
+        const myWins = net.wins[net.slot] || 0;
+        const oppWins = net.wins[1 - net.slot] || 0;
+        const iWon = msg.winner === net.slot;
+        state.vs.playerWins = myWins;
+        state.vs.cpuWins = oppWins;
+        state.vs.phase = 'round_end';
+        state.vs.lastRoundWinner = iWon ? 'player' : 'cpu';
+        state.vs.cpuAiming = false;
+        state.vs.playerSlowActive = false;
+        state.vs.cpuSlowActive = false;
+        state.vs.slowOwner = 'none';
+        state.slowActive = false;
+        net.myAimSent = false;
+        net.myAimAcked = false;
+        net.oppAiming = false;
+        if (vsCpuAimBadge) vsCpuAimBadge.classList.remove('active');
+        resetInputs();
+        hideAimPreview();
+        updateSlowGaugeHUD();
+        updateVersusReloadHUD();
+        updateHUD();
+        if (iWon) sfx.clear();
+        else sfx.gameover();
+        const oppShort = getOnlineOpponentShortLabel();
+        showWaveBanner(
+          iWon ? ('ROUND ' + state.vs.round + ' WIN!') : ('ROUND ' + state.vs.round + ' LOSE...'),
+          'YOU ' + myWins + ' - ' + oppWins + ' ' + oppShort,
+          iWon ? 'vs-win' : 'vs'
+        );
+        break;
+      }
+      case 'match_end': {
+        if (!isOnlineVersus()) break;
+        net.wins = Array.isArray(msg.wins) ? msg.wins.slice(0, 2) : net.wins;
+        const myWins = net.wins[net.slot] || 0;
+        const oppWins = net.wins[1 - net.slot] || 0;
+        const iWon = msg.winner === net.slot;
+        state.vs.playerWins = myWins;
+        state.vs.cpuWins = oppWins;
+        state.vs.winner = iWon ? 'player' : 'cpu';
+        state.vs.phase = 'match_end';
+        state.vs.lastResult = {
+          isOnline: true,
+          winner: state.vs.winner,
+          playerWins: myWins,
+          cpuWins: oppWins,
+          roomCode: net.roomCode,
+          opponentName: getOnlineOpponentLabel(),
+          matchTime: state.vs.matchTime
+        };
+        if (iWon && state.player) {
+          spawnConfetti(state.player.x, (state.player.y || 0) + 1.0, state.player.z, 26);
+        }
+        const oppShort = getOnlineOpponentShortLabel();
+        showWaveBanner(
+          iWon ? 'MATCH WIN!' : 'MATCH LOSE...',
+          '最終スコア  YOU ' + myWins + ' - ' + oppWins + ' ' + oppShort,
+          iWon ? 'vs-win' : 'vs'
+        );
+        if (net.matchEndTimer) clearTimeout(net.matchEndTimer);
+        net.matchEndTimer = setTimeout(function () {
+          net.matchEndTimer = null;
+          if (isOnlineVersus() && state.vs.phase === 'match_end' && state.mode === 'playing') {
+            state.mode = 'vs_result';
+            hideWaveBanner();
+            resetInputs();
+            syncOverlay();
+          }
+        }, 1150);
+        break;
+      }
+      case 'pong': {
+        const now = Date.now();
+        const echo = Number(msg.echo) || now;
+        const rtt = Math.max(0, Math.min(2000, now - echo));
+        net.rtt = net.hasClockSync ? (net.rtt * 0.7 + rtt * 0.3) : rtt;
+        if (typeof msg.at === 'number') {
+          const sample = msg.at - (now - rtt / 2);
+          net.clockOffset = net.hasClockSync ? (net.clockOffset * 0.7 + sample * 0.3) : sample;
+          net.hasClockSync = true;
+        }
+        break;
       }
     }
   }
@@ -16391,33 +18208,34 @@
       cpuItemHud.innerHTML = '';
       return;
     }
+    const oppTag = isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU';
     const pills = [];
     if (cpu.lastPickupTimer > 0 && cpu.lastPickupText) {
       pills.push('<div class="cpu-item-pill notice">' + cpu.lastPickupText + '</div>');
     }
     if (cpu.hasShield) {
-      pills.push('<div class="cpu-item-pill shield">CPU 🛡 シールド</div>');
+      pills.push('<div class="cpu-item-pill shield">' + oppTag + ' 🛡 シールド</div>');
     }
     if (cpu.hasSword) {
-      pills.push('<div class="cpu-item-pill sword">CPU ⚔ 剣</div>');
+      pills.push('<div class="cpu-item-pill sword">' + oppTag + ' ⚔ 剣</div>');
     }
     if ((cpu.rapidTimer || 0) > 0) {
-      pills.push('<div class="cpu-item-pill rapid">CPU 🔥 連射 ' + cpu.rapidTimer.toFixed(1) + 's</div>');
+      pills.push('<div class="cpu-item-pill rapid">' + oppTag + ' 🔥 連射 ' + cpu.rapidTimer.toFixed(1) + 's</div>');
     }
     if ((cpu.snipeShots || 0) > 0) {
-      pills.push('<div class="cpu-item-pill snipe">CPU ⊕ 狙撃 ×' + cpu.snipeShots + '</div>');
+      pills.push('<div class="cpu-item-pill snipe">' + oppTag + ' ⊕ 狙撃 ×' + cpu.snipeShots + '</div>');
     }
     if ((cpu.arcShots || 0) > 0) {
-      pills.push('<div class="cpu-item-pill arc">CPU ☄ アーク ×' + cpu.arcShots + '</div>');
+      pills.push('<div class="cpu-item-pill arc">' + oppTag + ' ☄ アーク ×' + cpu.arcShots + '</div>');
     }
     if ((cpu.spreadShots || 0) > 0) {
-      pills.push('<div class="cpu-item-pill spread">CPU ✴ 散弾 ×' + cpu.spreadShots + '</div>');
+      pills.push('<div class="cpu-item-pill spread">' + oppTag + ' ✴ 散弾 ×' + cpu.spreadShots + '</div>');
     }
     if ((cpu.powerShots || 0) > 0) {
-      pills.push('<div class="cpu-item-pill power">CPU ⚡ 貫通 ×' + cpu.powerShots + '</div>');
+      pills.push('<div class="cpu-item-pill power">' + oppTag + ' ⚡ 貫通 ×' + cpu.powerShots + '</div>');
     }
     if ((cpu.seekerShots || 0) > 0) {
-      pills.push('<div class="cpu-item-pill seeker">CPU 🎯 追尾 ×' + cpu.seekerShots + '</div>');
+      pills.push('<div class="cpu-item-pill seeker">' + oppTag + ' 🎯 追尾 ×' + cpu.seekerShots + '</div>');
     }
     cpuItemHud.innerHTML = pills.join('');
     cpu.lastRapidHudDeci = (cpu.rapidTimer || 0) > 0 ? Math.round(cpu.rapidTimer * 10) : -1;
@@ -16557,8 +18375,9 @@
       if (hudCpuHp) hudCpuHp.style.display = 'none';
       if (hudKills) hudKills.style.display = 'none';
     } else if (state.gameMode === 'versus') {
-      if (hudStageLabel) hudStageLabel.textContent = 'VS R' + state.vs.round;
-      else hudStage.textContent = 'VS R' + state.vs.round;
+      const vsStageTxt = (isOnlineVersus() ? 'NET R' : 'VS R') + state.vs.round;
+      if (hudStageLabel) hudStageLabel.textContent = vsStageTxt;
+      else hudStage.textContent = vsStageTxt;
       hudStage.classList.remove('dm-mode', 'duel-mode', 'team-mode');
       hudStage.classList.add('vs-mode');
       if (hudHp) {
@@ -16580,7 +18399,8 @@
         const cpu = getVersusCpu();
         const cMax = (cpu && cpu.maxHp) || VS_MAX_HP;
         const cHp = cpu && cpu.alive ? Math.max(0, Math.min(cMax, cpu.hp)) : 0;
-        let cpuHearts = '<span class="cpu-hp-lbl">CPU</span>';
+        const oppLbl = isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU';
+        let cpuHearts = '<span class="cpu-hp-lbl">' + oppLbl + '</span>';
         for (let i = 0; i < cMax; i++) {
           cpuHearts += '<span class="' + (i < cHp ? 'heart-on' : 'heart-off') + '">♥</span>';
         }
@@ -16760,7 +18580,7 @@
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.3';
+    const themeTagText = theme.label + ' / v5.4';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -17222,11 +19042,12 @@
       closeHelpModal();
     }
     ovTag.className = 'card-tag';
-    if (ovPrimary) ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team', 'is-launch-2line');
+    if (ovPrimary) ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team', 'launch-online', 'is-launch-2line');
     if (ovUnlockBanner) ovUnlockBanner.style.display = 'none';
     if (ovResultBox) ovResultBox.style.display = 'none';
     if (ovDmResult) ovDmResult.style.display = 'none';
     if (ovVsResult) ovVsResult.style.display = 'none';
+    if (ovNetDisconnect) ovNetDisconnect.style.display = 'none';
     if (ovTeamResult) ovTeamResult.style.display = 'none';
     if (ovStagePanel) ovStagePanel.style.display = 'none';
     if (ovDeathmatchBox) ovDeathmatchBox.style.display = 'none';
@@ -17236,9 +19057,9 @@
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.3';
+      ovTag.textContent = '3D DIORAMA v5.4';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
-      ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦・2v2/3v3チーム戦';
+      ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
       state.titleTab = curTab;
       if (overlayCard) overlayCard.setAttribute('data-active-tab', curTab);
@@ -17257,6 +19078,7 @@
       refreshDeathmatchTitleBest();
       refreshVersusTitleRecords();
       refreshTeamTitleRecords();
+      setVersusSubTab((state.vs && state.vs.subTab) || 'cpu');
       updateEquipSummary();
       updateTitleLaunchButton();
       ovSecondary.style.display = 'none';
@@ -17289,31 +19111,83 @@
       ovPrimary.textContent = 'もう一度';
       ovSecondary.textContent = 'タイトルへ';
       ovSecondary.style.display = 'block';
-    } else if (state.mode === 'vs_result') {
-      const res = state.vs.lastResult || recordVersusMatch(state.vs.winner || 'cpu');
-      const isWin = res.winner === 'player';
-      ovTag.textContent = isWin ? 'VERSUS VICTORY!' : 'VERSUS DEFEAT';
-      ovTag.classList.add(isWin ? 'clear' : 'fail');
-      ovTitle.textContent = isWin ? '対戦勝利！' : '敗北…';
-      ovDesc.textContent = isWin
-        ? ('スローの駆け引きを制し、CPU（' + res.difficultyLabel + '）に勝利しました！')
-        : ('CPU（' + res.difficultyLabel + '）に敗北！スローゲージ管理と反射軌道を見直して再戦しよう。');
-      if (ovVsResult) {
-        if (vsResYou) vsResYou.textContent = String(res.playerWins);
-        if (vsResCpu) vsResCpu.textContent = String(res.cpuWins);
-        if (vsResMeta) {
-          vsResMeta.innerHTML =
-            '<span class="result-stat-chip">難易度: ' + res.difficultyLabel + '</span>' +
-            '<span class="result-stat-chip">試合時間: ' + formatTime(res.matchTime) + '</span>';
-        }
-        if (vsResRecord) {
-          vsResRecord.textContent = '🏆 ' + res.difficultyLabel + ' 通算戦績：' + res.record.wins + '勝 ' + res.record.losses + '敗';
-        }
-        ovVsResult.style.display = 'block';
+    } else if (state.mode === 'net_disconnected') {
+      ovTag.textContent = 'DISCONNECTED';
+      ovTag.classList.add('fail');
+      ovTitle.textContent = (state.net && state.net.disconnectTitle) || '通信が切断されました';
+      ovDesc.textContent = 'オンライン対戦が終了しました。';
+      if (ovNetDisconnect) {
+        if (netDiscTitle) netDiscTitle.textContent = (state.net && state.net.disconnectTitle) || '通信が切断されました';
+        if (netDiscBody) netDiscBody.textContent = (state.net && state.net.disconnectReason) || 'サーバーとの接続が切れました。';
+        ovNetDisconnect.style.display = 'block';
       }
-      ovPrimary.textContent = 'もう一度';
-      ovSecondary.textContent = 'タイトルへ';
-      ovSecondary.style.display = 'block';
+      ovPrimary.textContent = 'タイトルへ戻る';
+      ovSecondary.style.display = 'none';
+    } else if (state.mode === 'vs_result') {
+      if (state.vs && state.vs.isOnline) {
+        const res = state.vs.lastResult || {
+          isOnline: true,
+          winner: state.vs.winner || 'cpu',
+          playerWins: state.vs.playerWins || 0,
+          cpuWins: state.vs.cpuWins || 0,
+          roomCode: state.net.roomCode || '',
+          opponentName: getOnlineOpponentLabel(),
+          matchTime: state.vs.matchTime || 0
+        };
+        const isWin = res.winner === 'player';
+        ovTag.textContent = isWin ? 'ONLINE VICTORY!' : 'ONLINE DEFEAT';
+        ovTag.classList.add(isWin ? 'clear' : 'fail');
+        ovTitle.textContent = isWin ? '通信対戦勝利！' : '敗北…';
+        ovDesc.textContent = isWin
+          ? (res.opponentName + ' とのスロー対戦を制しました！')
+          : (res.opponentName + ' に敗北！再戦でリベンジしよう。');
+        if (ovVsResult) {
+          if (vsResOppName) vsResOppName.textContent = getOnlineOpponentShortLabel();
+          if (vsResYou) vsResYou.textContent = String(res.playerWins);
+          if (vsResCpu) vsResCpu.textContent = String(res.cpuWins);
+          if (vsResMeta) {
+            vsResMeta.innerHTML =
+              '<span class="result-stat-chip">通信対戦</span>' +
+              '<span class="result-stat-chip">ROOM: ' + (res.roomCode || '----') + '</span>' +
+              '<span class="result-stat-chip">試合時間: ' + formatTime(res.matchTime) + '</span>';
+          }
+          if (vsResRecord) {
+            vsResRecord.textContent = state.net.rematchRequested
+              ? '⏳ 再戦リクエスト送信済み…まもなく開始します'
+              : ('🌐 対戦相手：' + res.opponentName + '（「再戦する」で即リマッチ）');
+          }
+          ovVsResult.style.display = 'block';
+        }
+        ovPrimary.textContent = state.net.rematchRequested ? '再戦待機中…' : '再戦する';
+        ovSecondary.textContent = '退出してタイトルへ';
+        ovSecondary.style.display = 'block';
+      } else {
+        const res = state.vs.lastResult || recordVersusMatch(state.vs.winner || 'cpu');
+        const isWin = res.winner === 'player';
+        ovTag.textContent = isWin ? 'VERSUS VICTORY!' : 'VERSUS DEFEAT';
+        ovTag.classList.add(isWin ? 'clear' : 'fail');
+        ovTitle.textContent = isWin ? '対戦勝利！' : '敗北…';
+        ovDesc.textContent = isWin
+          ? ('スローの駆け引きを制し、CPU（' + res.difficultyLabel + '）に勝利しました！')
+          : ('CPU（' + res.difficultyLabel + '）に敗北！スローゲージ管理と反射軌道を見直して再戦しよう。');
+        if (ovVsResult) {
+          if (vsResOppName) vsResOppName.textContent = 'CPU';
+          if (vsResYou) vsResYou.textContent = String(res.playerWins);
+          if (vsResCpu) vsResCpu.textContent = String(res.cpuWins);
+          if (vsResMeta) {
+            vsResMeta.innerHTML =
+              '<span class="result-stat-chip">難易度: ' + res.difficultyLabel + '</span>' +
+              '<span class="result-stat-chip">試合時間: ' + formatTime(res.matchTime) + '</span>';
+          }
+          if (vsResRecord) {
+            vsResRecord.textContent = '🏆 ' + res.difficultyLabel + ' 通算戦績：' + res.record.wins + '勝 ' + res.record.losses + '敗';
+          }
+          ovVsResult.style.display = 'block';
+        }
+        ovPrimary.textContent = 'もう一度';
+        ovSecondary.textContent = 'タイトルへ';
+        ovSecondary.style.display = 'block';
+      }
     } else if (state.mode === 'clear' || state.mode === 'allclear') {
       const isAll = state.mode === 'allclear';
       ovTag.textContent = isAll ? ('ALL ' + STAGES.length + ' STAGES CLEAR!') : 'STAGE CLEAR';
@@ -18479,6 +20353,9 @@
   function pickupItem(item) {
     const p = state.player;
     if (!p || !p.alive) return;
+    if (isOnlineVersus() && item && item.netId !== undefined) {
+      sendNet({ t: 'item_taken', id: item.netId });
+    }
     if (item.type === 'power') {
       p.powerShots = Math.min(6, p.powerShots + 3);
       showPickupToast('⚡ パワーショット獲得！(貫通×3発)');
@@ -18509,6 +20386,9 @@
       p.spreadShots = Math.min(6, p.spreadShots + 3);
       showPickupToast('✴ 散弾獲得！(3方向同時発射×3発)');
     } else if (item.type === 'heal') {
+      if (isOnlineVersus()) {
+        sendNet({ t: 'heal' });
+      }
       const cap = Math.min(3, p.maxHp || VS_MAX_HP);
       const beforeHp = typeof p.hp === 'number' ? p.hp : cap;
       if (beforeHp < cap) {
@@ -18672,7 +20552,7 @@
             bestKind = 'player';
           }
         }
-        if (isVersus && cpu && cpu.alive && Math.abs((cpu.y || 0) - (it.y || 0)) <= 0.65) {
+        if (isVersus && !isOnlineVersus() && cpu && cpu.alive && Math.abs((cpu.y || 0) - (it.y || 0)) <= 0.65) {
           const d = Math.hypot(cpu.x - it.x, cpu.z - it.z);
           if (d <= ITEM_PICKUP_RADIUS && d < bestDist) {
             bestDist = d;
@@ -18860,6 +20740,17 @@
 
   function damageEnemy(enemy, amount, shotMeta) {
     if (!enemy || !enemy.alive) return false;
+    if (enemy.isOnlineOpponent) {
+      // 通信対戦：相手HPの確定権は被弾側申告→サーバー配信 {t:"hp"} にある。
+      // ローカルでは着弾の視覚・音フィードバックのみ再生する。
+      if (state.vs.phase !== 'fight') return false;
+      enemy.hitFlashTimer = 0.12;
+      applyBossFlash(enemy, true);
+      sfx.bossHit();
+      spawnParticles(enemy.x, (enemy.y || 0) + 0.58, enemy.z, 0xfef08a, 8, 3.2, false);
+      spawnRing(enemy.x, (enemy.y || 0) + 0.08, enemy.z, 0xfb7185, 0.9, 0.2);
+      return false;
+    }
     if (enemy.isVersusCpu || enemy.isTeamCpu) {
       if (enemy.isVersusCpu && state.vs.phase !== 'fight') return false;
       if (enemy.isTeamCpu && state.team.phase !== 'fight') return false;
@@ -19008,7 +20899,7 @@
     }
   }
 
-  function damagePlayer(isSelf) {
+  function damagePlayer(isSelf, dmgAmount) {
     const p = state.player;
     if (!p || !p.alive || state.mode !== 'playing') return false;
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
@@ -19025,6 +20916,23 @@
       showPickupToast('🛡 シールドが被弾を防御！');
       updateItemHUD();
       return false;
+    }
+    if (isOnlineVersus()) {
+      // 通信対戦：被弾側クライアントが {t:"hit", dmg} をサーバーへ申告（HP・勝敗はサーバー {t:"hp"}/{t:"round_end"} で確定）
+      const dmg = Math.max(1, Math.min(3, Math.round(dmgAmount || 1)));
+      p.damageInvuln = VS_HIT_INVULN;
+      p.hp = Math.max(0, (p.hp || VS_MAX_HP) - dmg);
+      sendNet({ t: 'hit', dmg: dmg });
+      sfx.playerHit();
+      spawnParticles(p.x, (p.y || 0) + 0.42, p.z, 0xfb7185, 14, 3.8, false);
+      spawnParticles(p.x, (p.y || 0) + 0.45, p.z, 0xfef08a, 8, 2.8, false);
+      spawnRing(p.x, (p.y || 0) + 0.08, p.z, 0xfb7185, 1.25, 0.34);
+      triggerShake(0.26, 0.22);
+      showPickupToast(isSelf
+        ? ('💥 自爆ダメージ！ (-' + dmg + ')')
+        : ('💔 被弾！ (-' + dmg + ' → 残りHP ' + p.hp + '/' + p.maxHp + ')'));
+      updateHUD();
+      return p.hp <= 0;
     }
     if ((state.gameMode === 'deathmatch' || state.gameMode === 'versus' || state.gameMode === 'team' || (p.maxHp || 1) > 1) && (p.hp || 1) > 1) {
       p.hp = Math.max(0, p.hp - 1);
@@ -19204,7 +21112,8 @@
       const pDy = Math.abs(((state.player.y || 0) + 0.35) - y);
       const pBlastR = isOwnPlayerBlast ? (BLAST_RADIUS * 0.92) : BLAST_RADIUS;
       if (pDist <= pBlastR && pDy <= 1.2) {
-        damagePlayer(isOwnPlayerBlast);
+        const blastDmg = (bullet && (bullet.ampLevel >= 2 || bullet.powerShot)) ? 2 : 1;
+        damagePlayer(isOwnPlayerBlast, blastDmg);
       }
     }
   }
@@ -19362,6 +21271,17 @@
       const flashX = p.x + Math.cos(angle) * 0.52;
       const flashZ = p.z + Math.sin(angle) * 0.52;
       spawnParticles(flashX, arcStartY, flashZ, 0xfb7185, useSpreadItem ? 10 : 8, 2.8, false);
+      if (isOnlineVersus()) {
+        const np = localToNetPos(p.x, p.z);
+        sendNet({
+          t: 'fire',
+          x: roundNet3(np.x),
+          z: roundNet3(np.z),
+          angle: roundNet3(localToNetAngle(angle)),
+          shell: 'arc',
+          main: useSpreadItem ? 'spread3' : (weapon === 'spread' ? 'spread2' : weapon)
+        });
+      }
       if (state.gameMode === 'versus') updateVersusReloadHUD();
       onTutorialPlayerFired();
       return true;
@@ -19409,6 +21329,19 @@
       spawnParticles(flashX, startY, flashZ, 0xfff1f2, 6, 3.0, false);
       spawnRing(flashX, pY + 0.12, flashZ, 0xff2442, 0.78, 0.22);
       triggerShake(0.15, 0.12);
+    }
+    if (isOnlineVersus()) {
+      const np = localToNetPos(p.x, p.z);
+      const netShell = useSnipe ? 'snipe' : (usePower ? 'power' : (useSeeker ? 'seeker' : 'normal'));
+      const netMain = useSnipe ? 'snipe' : (useSpreadItem ? 'spread3' : (weapon === 'spread' ? 'spread2' : weapon));
+      sendNet({
+        t: 'fire',
+        x: roundNet3(np.x),
+        z: roundNet3(np.z),
+        angle: roundNet3(localToNetAngle(angle)),
+        shell: netShell,
+        main: netMain
+      });
     }
     if (state.gameMode === 'versus') updateVersusReloadHUD();
     onTutorialPlayerFired();
@@ -19584,6 +21517,17 @@
     spawnParticles(player.x + Math.cos(angle) * 0.55, py + 0.42, player.z + Math.sin(angle) * 0.55, 0x7dd3fc, 8, 3.0, false);
     triggerShake(0.11, 0.09);
 
+    if (isOnlineVersus()) {
+      const np = localToNetPos(player.x, player.z);
+      sendNet({
+        t: 'fire',
+        x: roundNet3(np.x),
+        z: roundNet3(np.z),
+        angle: roundNet3(localToNetAngle(angle)),
+        shell: 'sword',
+        main: 'sword'
+      });
+    }
     applyPlayerSwordHits(player);
     updateSwordHUD();
     return true;
@@ -20262,6 +22206,10 @@
 
   function executeRetry() {
     sfx.unlock();
+    if (isOnlineVersus()) {
+      showPickupToast('🌐 通信対戦中はやり直しできません（左上メニューから退出）');
+      return;
+    }
     if (state.gameMode === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
     else if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
     else if (state.gameMode === 'deathmatch') startDeathmatch(true);
@@ -20399,6 +22347,10 @@
       state.unlocks.firstLaunchDone = true;
       saveUnlocks();
     }
+    const wasOnline = isOnlineVersus() || (state.net && state.net.ws);
+    if (wasOnline) {
+      disconnectOnline(true);
+    }
     const desiredTab = state.gameMode === 'team' ? 'team' : (state.gameMode === 'versus' ? 'versus' : (state.gameMode === 'deathmatch' ? 'deathmatch' : 'stage'));
     state.titleTab = isFeatureUnlocked(desiredTab) ? desiredTab : 'stage';
     state.mode = 'title';
@@ -20521,6 +22473,84 @@
       setVersusDifficulty(btn.getAttribute('data-diff'));
     });
   });
+
+  // v5.4 通信対戦ロビーUIイベント
+  vsSubTabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiTab();
+      vibrateUi('tap');
+      setVersusSubTab(btn.getAttribute('data-vs-sub'));
+    });
+  });
+
+  if (netNameInput) {
+    netNameInput.addEventListener('input', function () {
+      saveNetName(netNameInput.value);
+    });
+  }
+
+  if (netRoomInput) {
+    netRoomInput.addEventListener('input', function () {
+      const cleaned = normalizeRoomCode(netRoomInput.value);
+      if (netRoomInput.value !== cleaned) netRoomInput.value = cleaned;
+      updateTitleLaunchButton();
+    });
+    netRoomInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        sfx.unlock();
+        sfx.uiConfirm();
+        connectOnlineRoom(netRoomInput.value);
+      }
+    });
+  }
+
+  if (btnNetCreate) {
+    btnNetCreate.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiConfirm();
+      vibrateUi('confirm');
+      const code = generateRoomCode();
+      connectOnlineRoom(code);
+    });
+  }
+
+  if (btnNetJoin) {
+    btnNetJoin.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiConfirm();
+      vibrateUi('confirm');
+      connectOnlineRoom(netRoomInput ? netRoomInput.value : '');
+    });
+  }
+
+  if (btnNetCopyUrl) {
+    btnNetCopyUrl.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiTap();
+      vibrateUi('tap');
+      copyInviteUrl();
+    });
+  }
+
+  if (btnNetRetry) {
+    btnNetRetry.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiConfirm();
+      vibrateUi('tap');
+      connectOnlineRoom(state.net.roomCode || (netRoomInput ? netRoomInput.value : ''));
+    });
+  }
+
+  if (btnNetCancel) {
+    btnNetCancel.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiCancel();
+      vibrateUi('tap');
+      disconnectOnline(false);
+    });
+  }
 
   teamFormatBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -20648,15 +22678,31 @@
         closeEquipDrawer();
         closeHelpModal();
         if (state.titleTab === 'deathmatch') startDeathmatch(true);
-        else if (state.titleTab === 'versus') startVersus(state.vs.difficulty, true);
-        else if (state.titleTab === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
+        else if (state.titleTab === 'versus') {
+          if (state.vs && state.vs.subTab === 'online') {
+            if (state.net && (state.net.status === 'connecting' || state.net.status === 'waiting')) {
+              disconnectOnline(false);
+            } else {
+              const typedCode = normalizeRoomCode(netRoomInput ? netRoomInput.value : '');
+              connectOnlineRoom(typedCode || generateRoomCode());
+            }
+          } else {
+            startVersus(state.vs.difficulty, true);
+          }
+        } else if (state.titleTab === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
         else loadStage(state.stageIndex, true);
       }, 120);
       return;
     }
     sfx.uiConfirm();
     vibrateUi('confirm');
-    if (state.mode === 'clear') {
+    if (state.mode === 'net_disconnected') {
+      disconnectOnline(true);
+      state.titleTab = isFeatureUnlocked('versus') ? 'versus' : 'stage';
+      if (state.vs) state.vs.subTab = 'online';
+      state.mode = 'title';
+      loadStage(state.stageIndex, false);
+    } else if (state.mode === 'clear') {
       if (state.firstLaunchStage1Run) {
         state.firstLaunchStage1Run = false;
         state.titleTab = 'stage';
@@ -20669,7 +22715,15 @@
     } else if (state.mode === 'team_result') {
       startTeamBattle(state.team.format, state.team.difficulty, true);
     } else if (state.mode === 'vs_result') {
-      startVersus(state.vs.difficulty, true);
+      if (state.vs && state.vs.isOnline) {
+        if (!state.net.rematchRequested) {
+          state.net.rematchRequested = true;
+          sendNet({ t: 'rematch' });
+          syncOverlay();
+        }
+      } else {
+        startVersus(state.vs.difficulty, true);
+      }
     } else if (state.mode === 'gameover') {
       if (state.gameMode === 'deathmatch') startDeathmatch(true);
       else loadStage(state.stageIndex, true);
@@ -20684,6 +22738,10 @@
       state.firstLaunchStage1Run = false;
       loadStage(state.stageIndex, true);
     } else {
+      const wasOnline = isOnlineVersus() || (state.net && state.net.ws);
+      if (wasOnline) {
+        disconnectOnline(true);
+      }
       state.firstLaunchStage1Run = false;
       if (!state.unlocks.firstLaunchDone) {
         state.unlocks.firstLaunchDone = true;
@@ -20692,7 +22750,7 @@
       const desiredTab = state.gameMode === 'team' ? 'team' : (state.gameMode === 'versus' ? 'versus' : (state.gameMode === 'deathmatch' ? 'deathmatch' : 'stage'));
       state.titleTab = isFeatureUnlocked(desiredTab) ? desiredTab : 'stage';
       state.mode = 'title';
-      if (state.titleTab === 'stage') {
+      if (state.titleTab === 'stage' || wasOnline) {
         loadStage(state.stageIndex, false);
       } else {
         syncOverlay();
@@ -20830,6 +22888,8 @@
 
     // 通常移動入力（左スティック＋キーボード合算／剣撃による強制移動はなし）
     let isMoving = false;
+    let moveVx = 0;
+    let moveVz = 0;
     {
       let sx = input.moveStick.active ? input.moveStick.sx : 0;
       let sy = input.moveStick.active ? input.moveStick.sy : 0;
@@ -20849,8 +22909,10 @@
         const wx = basis.rightX * nsx + basis.fwdX * (-nsy);
         const wz = basis.rightZ * nsx + basis.fwdZ * (-nsy);
         const moveSpeed = getPlayerMoveSpeed();
-        p.x += wx * moveSpeed * dt;
-        p.z += wz * moveSpeed * dt;
+        moveVx = wx * moveSpeed;
+        moveVz = wz * moveSpeed;
+        p.x += moveVx * dt;
+        p.z += moveVz * dt;
         resolveTankWalls(p, TANK_RADIUS);
 
         // 車体の向きを滑らかに移動方向へ旋回（カメラyawは自動で回さない）
@@ -20924,6 +22986,10 @@
       } else {
         hideAimPreview();
       }
+    }
+
+    if (isOnlineVersus()) {
+      updateOnlinePlayerMoveSync(dt, moveVx, moveVz);
     }
 
     // v4.9 連射バースト消化（照準スロー中は自動発射せず、離した瞬間に予約されたバーストを短間隔で連続発射）
@@ -21897,7 +23963,8 @@
               const pWasAlive = !!(pBefore && pBefore.alive);
               const pPrevHp = pBefore ? (pBefore.hp || 0) : 0;
               const pHadShield = !!(pBefore && pBefore.hasShield);
-              damagePlayer(b.fromPlayer);
+              const hitDmg = b.snipeShot ? SNIPE_BOSS_DAMAGE : ((b.powerShot || b.ampLevel >= 2) ? 2 : 1);
+              damagePlayer(b.fromPlayer, hitDmg);
               if (b.snipeShot && pWasAlive && pBefore && (!pBefore.alive || (pBefore.hp || 0) < pPrevHp || (pHadShield && !pBefore.hasShield))) {
                 triggerHitStop(HITSTOP_SNIPE_MS);
                 sfx.snipeHit();
@@ -23193,6 +25260,9 @@
     if (vsReloadHud) {
       vsReloadHud.classList.toggle('active', isVersusPlaying);
       if (isVersusPlaying) {
+        if (vsReloadCpuTag) {
+          vsReloadCpuTag.textContent = isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU';
+        }
         applyVersusReloadSideDOM(vsReloadYou, vsReloadYouIcon, vsReloadYouFill, vsReloadYouText, pStatus, 'you');
         applyVersusReloadSideDOM(vsReloadCpu, vsReloadCpuIcon, vsReloadCpuFill, vsReloadCpuText, cpuStatus, 'cpu');
       }
@@ -23286,6 +25356,7 @@
     }
     if (slowSharedCpu) {
       slowSharedCpu.classList.toggle('active', isVersus && cpuActive);
+      slowSharedCpu.textContent = (isVersus && isOnlineVersus()) ? getOnlineOpponentShortLabel() : 'CPU';
     }
     if (slowYouVal) {
       slowYouVal.textContent = playerEmpty ? 'EMPTY' : (state.slowGauge.toFixed(1) + 's');
@@ -23339,31 +25410,93 @@
     let cpuSlowActive = false;
 
     if (state.mode === 'playing' && state.finalSlowTimer <= 0 && fightReady) {
-      // 自機スローゲージ（自機照準でのみ消費、非照準中に独立回復）
-      if (playerAiming) {
-        if (state.slowGauge > 0) {
-          state.slowGauge = Math.max(0, state.slowGauge - SLOW_DRAIN_RATE * rawDt);
-          playerSlowActive = state.slowGauge > 0;
+      if (isOnlineVersus()) {
+        const net = state.net;
+        const nowMs = Date.now();
+        // 通信対戦：自分の照準開始で aim_start 送信、aim_ack の until でゲージ切れを判定
+        if (playerAiming) {
+          if (!net.myAimSent && state.slowGauge > 0.05) {
+            sendNet({ t: 'gauge', gauge: Math.round(state.slowGauge * 100) / 100 });
+            sendNet({ t: 'aim_start' });
+            net.myAimSent = true;
+            net.myAimAcked = false;
+            net.mySlowUntilLocal = nowMs + state.slowGauge * 1000;
+            net.myGaugeWasFull = false;
+          }
+          if (net.myAimSent) {
+            const untilLocal = net.myAimAcked ? serverToLocalMs(net.mySlowUntilServer) : net.mySlowUntilLocal;
+            const remainSec = Math.max(0, (untilLocal - nowMs) / 1000);
+            state.slowGauge = Math.min(playerMax, remainSec);
+            playerSlowActive = remainSec > 0;
+            if (remainSec <= 0) {
+              net.myAimSent = false;
+              net.myAimAcked = false;
+              sendNet({ t: 'aim_end' });
+            }
+          } else {
+            playerSlowActive = false;
+          }
         } else {
+          if (net.myAimSent) {
+            net.myAimSent = false;
+            net.myAimAcked = false;
+            sendNet({ t: 'aim_end' });
+          }
           playerSlowActive = false;
+          const prevGauge = state.slowGauge;
+          state.slowGauge = Math.min(playerMax, state.slowGauge + playerRecoverRate * rawDt);
+          const reachedFull = prevGauge < playerMax && state.slowGauge >= playerMax;
+          if (state.slowGauge < playerMax || (reachedFull && !net.myGaugeWasFull)) {
+            net.myGaugeSyncTimer += rawDt;
+            if (reachedFull || net.myGaugeSyncTimer >= NET_GAUGE_SYNC_INTERVAL) {
+              net.myGaugeSyncTimer = 0;
+              sendNet({ t: 'gauge', gauge: Math.round(state.slowGauge * 100) / 100 });
+              if (reachedFull) net.myGaugeWasFull = true;
+            }
+          }
         }
-      } else {
-        playerSlowActive = false;
-        state.slowGauge = Math.min(playerMax, state.slowGauge + playerRecoverRate * rawDt);
-      }
 
-      // CPUスローゲージ（CPU照準でのみ消費、非照準中に独立回復・サブ装備非適用）
-      if (cpuAim) {
-        if (state.vs.cpuSlowGauge > 0) {
-          state.vs.cpuSlowGauge = Math.max(0, state.vs.cpuSlowGauge - SLOW_DRAIN_RATE * rawDt);
-          cpuSlowActive = state.vs.cpuSlowGauge > 0;
+        // 相手ゲージは aim_start の until から推定表示、非照準時は回復推定
+        if (net.oppAiming) {
+          const oppUntilLocal = serverToLocalMs(net.oppSlowUntilServer);
+          const oppRemain = Math.max(0, Math.min(cpuMax, (oppUntilLocal - nowMs) / 1000));
+          state.vs.cpuSlowGauge = oppRemain;
+          cpuSlowActive = oppRemain > 0;
         } else {
           cpuSlowActive = false;
+          state.vs.cpuSlowGauge = Math.min(cpuMax, state.vs.cpuSlowGauge + cpuRecoverRate * rawDt);
         }
       } else {
-        cpuSlowActive = false;
-        state.vs.cpuSlowGauge = Math.min(cpuMax, state.vs.cpuSlowGauge + cpuRecoverRate * rawDt);
+        // 自機スローゲージ（自機照準でのみ消費、非照準中に独立回復）
+        if (playerAiming) {
+          if (state.slowGauge > 0) {
+            state.slowGauge = Math.max(0, state.slowGauge - SLOW_DRAIN_RATE * rawDt);
+            playerSlowActive = state.slowGauge > 0;
+          } else {
+            playerSlowActive = false;
+          }
+        } else {
+          playerSlowActive = false;
+          state.slowGauge = Math.min(playerMax, state.slowGauge + playerRecoverRate * rawDt);
+        }
+
+        // CPUスローゲージ（CPU照準でのみ消費、非照準中に独立回復・サブ装備非適用）
+        if (cpuAim) {
+          if (state.vs.cpuSlowGauge > 0) {
+            state.vs.cpuSlowGauge = Math.max(0, state.vs.cpuSlowGauge - SLOW_DRAIN_RATE * rawDt);
+            cpuSlowActive = state.vs.cpuSlowGauge > 0;
+          } else {
+            cpuSlowActive = false;
+          }
+        } else {
+          cpuSlowActive = false;
+          state.vs.cpuSlowGauge = Math.min(cpuMax, state.vs.cpuSlowGauge + cpuRecoverRate * rawDt);
+        }
       }
+    } else if (isOnlineVersus() && state.net && state.net.myAimSent) {
+      state.net.myAimSent = false;
+      state.net.myAimAcked = false;
+      sendNet({ t: 'aim_end' });
     }
 
     const prevCpuSlowActive = !!state.vs.cpuSlowActive;
@@ -23440,9 +25573,10 @@
       const showCpuBadge = isVersus && cpuAiming;
       vsCpuAimBadge.classList.toggle('active', showCpuBadge);
       if (showCpuBadge) {
+        const oppWho = isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU';
         vsCpuAimBadge.textContent = state.vs.cpuSlowActive
-          ? '🎯 相手照準中（CPUスロー発動）'
-          : '🎯 相手照準中（CPUゲージ空）';
+          ? ('🎯 ' + oppWho + '照準中（スロー発動）')
+          : ('🎯 ' + oppWho + '照準中（ゲージ空）');
       }
     }
     sfx.setSlow(slowEngaged);
@@ -23470,8 +25604,12 @@
         } else if (state.gameMode === 'versus') {
           updatePlayer(simDt, rawDt);
           if (state.vs.phase === 'fight') {
-            updateVersusItemSpawning(rawDt);
-            updateVersusCpu(simDt, rawDt);
+            if (isOnlineVersus()) {
+              updateOnlineOpponent(simDt, rawDt);
+            } else {
+              updateVersusItemSpawning(rawDt);
+              updateVersusCpu(simDt, rawDt);
+            }
             updateBullets(simDt);
           } else {
             const cpu = getVersusCpu();
@@ -23872,7 +26010,23 @@
     damageAlly: damageAlly,
     killAlly: killAlly,
     onTeamMatchEnd: onTeamMatchEnd,
-    updateTeamHpBar: updateTeamHpBar
+    updateTeamHpBar: updateTeamHpBar,
+    // v5.4 通信対戦モード（ルームコード1vs1・共有スロー同期）ハンドル
+    NET_WS_URL: NET_WS_URL,
+    isOnlineVersus: isOnlineVersus,
+    setVersusSubTab: setVersusSubTab,
+    normalizeRoomCode: normalizeRoomCode,
+    generateRoomCode: generateRoomCode,
+    buildInviteUrl: buildInviteUrl,
+    copyInviteUrl: copyInviteUrl,
+    connectOnlineRoom: connectOnlineRoom,
+    disconnectOnline: disconnectOnline,
+    handleNetMessage: handleNetMessage,
+    updateNetLobbyUI: updateNetLobbyUI,
+    findNearestFloorTileForNet: findNearestFloorTileForNet,
+    updateOnlineOpponent: updateOnlineOpponent,
+    updateOnlinePlayerMoveSync: updateOnlinePlayerMoveSync,
+    showOnlineDisconnected: showOnlineDisconnected
   };
 
   // 自機カラー・アクセサリー・装備復元・段階解放初期化・初期ステージロード＆ループ開始
@@ -23883,13 +26037,36 @@
   setEquipWeapon(loadSavedWeapon(), false);
   setEquipAmmo(loadSavedAmmo(), false);
   setEquipSub(loadSavedSubEquip(), false);
+  const savedNetName = loadSavedNetName();
+  if (savedNetName) {
+    state.net.playerName = savedNetName;
+    if (netNameInput) netNameInput.value = savedNetName;
+  }
   updateEquipSummary();
   syncUnlockUI();
   refreshStageSelectTimes();
   refreshDeathmatchTitleBest();
   refreshVersusTitleRecords();
   refreshTeamTitleRecords();
-  if (!state.unlocks.firstLaunchDone) {
+
+  // v5.4 URLパラメータ ?room=CODE で通信対戦へ直接参加
+  let urlRoomCode = '';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    urlRoomCode = normalizeRoomCode(params.get('room') || '');
+  } catch (_) {}
+
+  if (urlRoomCode) {
+    state.net.invitedRoom = urlRoomCode;
+    state.firstLaunchStage1Run = false;
+    state.titleTab = 'versus';
+    state.vs.subTab = 'online';
+    loadStage(0, false);
+    setTitleTab('versus');
+    setVersusSubTab('online');
+    if (netRoomInput) netRoomInput.value = urlRoomCode;
+    connectOnlineRoom(urlRoomCode);
+  } else if (!state.unlocks.firstLaunchDone) {
     state.firstLaunchStage1Run = true;
     loadStage(0, true);
   } else {
