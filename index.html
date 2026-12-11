@@ -955,6 +955,7 @@
   .item-pill.spread { border-left-color: var(--toy-yellow); }
   .item-pill.heal   { border-left-color: var(--toy-green); }
   .item-pill.sword  { border-left-color: var(--toy-blue); }
+  .item-pill.snipe  { border-left-color: var(--toy-red); background: var(--toy-paper-warm); }
 
   .item-pill.equip-ammo {
     border-style: dashed;
@@ -1008,6 +1009,7 @@
   .cpu-item-pill.arc    { border-right-color: var(--toy-red); }
   .cpu-item-pill.heal   { border-right-color: var(--toy-green); }
   .cpu-item-pill.sword  { border-right-color: var(--toy-blue); }
+  .cpu-item-pill.snipe  { border-right-color: var(--toy-red); background: #FFE8E6; }
 
   /* 取得トースト：少し傾いた黄色シール */
   #pickup-toast {
@@ -2022,7 +2024,7 @@
   }
 
   .umimachi-badge::after {
-    content: 'NO.051';
+    content: 'NO.052';
     margin-left: 2px;
     padding: 2px 4px;
     background: var(--toy-ink);
@@ -3003,8 +3005,13 @@
     background: var(--toy-paper-warm);
   }
 
-  .help-item:nth-child(4) {
+  .help-item.pc-only {
     border-left-color: var(--toy-ink);
+  }
+
+  .help-item.help-item-snipe {
+    border-left-color: var(--toy-red);
+    background: var(--toy-paper-warm);
   }
 
   .help-item-title {
@@ -4378,14 +4385,14 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.1</span>
+          <span class="title-ver-pill">v5.2</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.1</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.2</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
       <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘モード＆1vs1スロー対戦（CPU）</p>
       <div id="ov-unlock-banner" role="status" aria-live="polite">
@@ -4642,6 +4649,10 @@
           <div class="help-item-title">自動剣撃・リコシェ</div>
           <div class="help-item-body">剣アイテム取得（または装備「剣初期所持」）で近接射程の敵に自動剣撃。高い壁は反射（バウンドで強化）、低い壁は弾が通過。※自爆注意！</div>
         </div>
+        <div class="help-item help-item-snipe">
+          <div class="help-item-title">アイテム図鑑：⊕ スナイプ（NEW）＆ 各種パワーアップ</div>
+          <div class="help-item-body"><strong>⊕ スナイプ（3発）</strong>：弾速2.5倍の超高威力狙撃弾。通常敵は一撃、ボス／決闘ボスに3ダメージ！反射1回まで伸びるレーザー照準線付き（同時1発・リロード約0.9秒）。ほか⚡貫通／🎯シーカー／☄アーク／🔥連射／✴散弾／🛸偵察／🛡シールド／⚔剣／💚回復が出現。</div>
+        </div>
         <div class="help-item pc-only">
           <div class="help-item-title">PC操作</div>
           <div class="help-item-body">WASD／矢印で移動、戦場ドラッグで照準＆発射（右クリックキャンセル）、Vで視点切替、Rでリトライ、SpaceでTPS発射。</div>
@@ -4716,7 +4727,7 @@
   const DUEL_ITEM_FIRST_SPAWN_DELAY = 6.0;
   const DUEL_ITEM_SPAWN_INTERVAL = 8.5;
   const DUEL_MAX_GROUND_ITEMS = 2;
-  const DUEL_ITEM_POOL = ['heal', 'heal', 'shield', 'power', 'seeker', 'arc', 'rapid', 'spread', 'sword'];
+  const DUEL_ITEM_POOL = ['heal', 'heal', 'shield', 'power', 'seeker', 'arc', 'rapid', 'spread', 'sword', 'snipe'];
   const DUEL_BOSS_SWORD_RANGE = 1.65;
   const DUEL_BOSS_PHASE_DEFS = {
     1: { label: '通常射撃', pill: 'P1 通常射撃', warn: '⚠ 照準射撃', hull: 0x991b1b, trim: 0x450a0a, turret: 0xb91c1c, crown: 0xfbbf24, emissive: 0x000000, crownEmissive: 0x92400e, ringHex: 0xfef08a },
@@ -4767,12 +4778,21 @@
   const DRUM_CHAIN_DELAY = 0.09;
   const ITEM_PICKUP_RADIUS = 0.68;
   const ITEM_DROP_CHANCE = 0.25;
-  const ENEMY_DROP_ITEM_POOL = ['power', 'shield', 'seeker', 'drone', 'arc', 'rapid', 'spread', 'sword'];
+  const ENEMY_DROP_ITEM_POOL = ['power', 'shield', 'seeker', 'drone', 'arc', 'rapid', 'spread', 'sword', 'snipe'];
   // v4.8 ステージ制の時間経過アイテム出現定数（剣アイテム含む）
   const STAGE_ITEM_FIRST_SPAWN_DELAY = 5.5;
   const STAGE_ITEM_SPAWN_INTERVAL = 7.5;
   const STAGE_MAX_GROUND_ITEMS = 3;
-  const STAGE_ITEM_POOL = ['power', 'shield', 'seeker', 'drone', 'arc', 'rapid', 'spread', 'sword'];
+  const STAGE_ITEM_POOL = ['power', 'shield', 'seeker', 'drone', 'arc', 'rapid', 'spread', 'sword', 'snipe'];
+  // v5.2 スナイプアイテム定数（3発・弾速2.5倍・ボス3ダメ・反射1回・リロード約0.9秒・同時1発・出現率やや低め）
+  const SNIPE_SHOT_COUNT = 3;
+  const SNIPE_SPEED_MULT = 2.5;
+  const SNIPE_MAX_BOUNCES = 1;
+  const SNIPE_FIRE_COOLDOWN = 0.90;
+  const SNIPE_BOSS_DAMAGE = 3;
+  const SNIPE_AIM_DIST1 = 32.0;
+  const SNIPE_AIM_DIST2 = 24.0;
+  const SNIPE_SPAWN_WEIGHT = 0.55;
   const SEEKER_TURN_RATE = 2.85;
   const SEEKER_LOCK_RANGE = 11.0;
 
@@ -4805,7 +4825,7 @@
   const DM_MAX_GROUND_ITEMS = 3;
   const DM_ITEM_FIRST_SPAWN_DELAY = 6.5;
   const DM_ITEM_SPAWN_INTERVAL = 9.0;
-  const DM_ITEM_POOL = ['power', 'shield', 'seeker', 'arc', 'rapid', 'spread', 'sword'];
+  const DM_ITEM_POOL = ['power', 'shield', 'seeker', 'arc', 'rapid', 'spread', 'sword', 'snipe'];
   const ELITE_SCALE = 1.24;
   const ELITE_RADIUS = TANK_RADIUS * 1.18; // 約0.401
   const ELITE_SPEED_MULT = 1.32;
@@ -4826,7 +4846,7 @@
   const VS_CPU_MAX_BOUNCES = 2;
   const VS_ITEM_SPAWN_INTERVAL = 8.0; // 約8秒間隔で空きマスへ出現
   const VS_MAX_GROUND_ITEMS = 2;      // 場に最大2個
-  const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword'];
+  const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
   const VERSUS_DIFFICULTIES = {
     easy: {
       id: 'easy',
@@ -5235,6 +5255,7 @@
   const HITSTOP_KILL_MS = 45;
   const HITSTOP_BIG_KILL_MS = 110;
   const HITSTOP_SWORD_MS = 35;
+  const HITSTOP_SNIPE_MS = 140;
   const RECOIL_DURATION = 0.12;
   const RECOIL_DIST = 0.16;
   const SLOW_FOV_ZOOM = 3.5;
@@ -6043,6 +6064,19 @@
       fire: function () {
         tone('triangle', 320, 95, 0.11, 0.55);
         noise(0.07, 0.28, 2200);
+      },
+      snipeFire: function () {
+        // v5.2 スナイプ発射音：重低音パンチ＋鋭い高音クラック
+        tone('sawtooth', 140, 36, 0.24, 0.72, 0);
+        tone('triangle', 1280, 210, 0.14, 0.52, 0);
+        tone('square', 2200, 640, 0.075, 0.24, 0.005);
+        noise(0.16, 0.62, 4600);
+      },
+      snipeHit: function () {
+        // v5.2 スナイプ命中衝撃音
+        tone('sawtooth', 220, 48, 0.20, 0.60, 0);
+        tone('sine', 1480, 420, 0.13, 0.36, 0);
+        noise(0.14, 0.55, 3600);
       },
       enemyFire: function () {
         tone('sawtooth', 240, 110, 0.1, 0.28);
@@ -7481,6 +7515,10 @@
     itemHealCore: new THREE.MeshBasicMaterial({ color: 0xecfdf5 }),
     itemSwordBlade: new THREE.MeshPhongMaterial({ color: 0xf0f9ff, emissive: 0x3b82f6, emissiveIntensity: 0.65, shininess: 110, specular: 0xffffff }),
     itemSwordGuard: new THREE.MeshPhongMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.45, shininess: 86, specular: 0x999999 }),
+    itemSnipeBody: new THREE.MeshPhongMaterial({ color: 0x1e293b, emissive: 0x991b1b, emissiveIntensity: 0.35, shininess: 92, specular: 0x94a3b8 }),
+    itemSnipeLens: new THREE.MeshPhongMaterial({ color: 0xff2442, emissive: 0xff1e42, emissiveIntensity: 1.0, shininess: 110, specular: 0xffffff }),
+    snipeBullet: new THREE.MeshPhongMaterial({ color: 0xfff1f2, emissive: 0xff1e4d, emissiveIntensity: 1.2, shininess: 100, specular: 0xffffff }),
+    snipeBulletCore: new THREE.MeshBasicMaterial({ color: 0xffffff }),
     arcBullet: new THREE.MeshPhongMaterial({ color: 0xffe4e6, emissive: 0xf43f5e, emissiveIntensity: 1.0, shininess: 80 }),
 
     // 周期リフト＆橋用マテリアル
@@ -8149,24 +8187,43 @@
       return {
         ammo: equipped,
         source: 'equip',
+        useSnipe: false,
         useArc: equipped === 'arc',
         usePower: equipped === 'pierce',
         useSeeker: equipped === 'seeker',
+        hasSnipeItem: false,
         hasArcItem: false,
         hasPowerItem: false,
         hasSeekerItem: false
       };
     }
+    const hasSnipeItem = (target.snipeShots || 0) > 0;
     const hasArcItem = (target.arcShots || 0) > 0;
     const hasPowerItem = (target.powerShots || 0) > 0;
     const hasSeekerItem = (target.seekerShots || 0) > 0;
+    if (hasSnipeItem) {
+      return {
+        ammo: 'snipe',
+        source: 'item',
+        useSnipe: true,
+        useArc: false,
+        usePower: false,
+        useSeeker: false,
+        hasSnipeItem: true,
+        hasArcItem: hasArcItem,
+        hasPowerItem: hasPowerItem,
+        hasSeekerItem: hasSeekerItem
+      };
+    }
     if (hasArcItem) {
       return {
         ammo: 'arc',
         source: 'item',
+        useSnipe: false,
         useArc: true,
         usePower: false,
         useSeeker: false,
+        hasSnipeItem: false,
         hasArcItem: true,
         hasPowerItem: hasPowerItem,
         hasSeekerItem: hasSeekerItem
@@ -8176,9 +8233,11 @@
       return {
         ammo: hasPowerItem ? 'pierce' : 'seeker',
         source: 'item',
+        useSnipe: false,
         useArc: false,
         usePower: hasPowerItem,
         useSeeker: hasSeekerItem,
+        hasSnipeItem: false,
         hasArcItem: false,
         hasPowerItem: hasPowerItem,
         hasSeekerItem: hasSeekerItem
@@ -8187,9 +8246,11 @@
     return {
       ammo: equipped,
       source: 'equip',
+      useSnipe: false,
       useArc: equipped === 'arc',
       usePower: equipped === 'pierce',
       useSeeker: equipped === 'seeker',
+      hasSnipeItem: false,
       hasArcItem: false,
       hasPowerItem: false,
       hasSeekerItem: false
@@ -8241,6 +8302,9 @@
 
   const GEOS = {
     bullet: new THREE.SphereGeometry(BULLET_RADIUS, 12, 10),
+    snipeBody: new THREE.CylinderGeometry(0.056, 0.032, 0.56, 8),
+    snipeTip: new THREE.ConeGeometry(0.068, 0.26, 8),
+    snipeCore: new THREE.CylinderGeometry(0.026, 0.018, 0.72, 6),
     shadowDot: new THREE.CircleGeometry(0.16, 12),
     contactShadow: new THREE.PlaneGeometry(1.18, 1.18),
     particle: new THREE.BoxGeometry(0.14, 0.14, 0.14),
@@ -8261,6 +8325,9 @@
   GEOS.ring.rotateX(-Math.PI / 2);
   GEOS.wallBaseAO.rotateX(-Math.PI / 2);
   GEOS.bridgeDropShadow.rotateX(-Math.PI / 2);
+  GEOS.snipeBody.rotateZ(-Math.PI / 2);
+  GEOS.snipeTip.rotateZ(-Math.PI / 2);
+  GEOS.snipeCore.rotateZ(-Math.PI / 2);
 
   function addInvertedOutline(mesh, outlineMat, pad) {
     if (!mesh || !mesh.geometry || !outlineMat) return null;
@@ -8805,7 +8872,8 @@
     rapid:  { hex: 0xa3e635, css: '#a3e635', icon: '🔥', shortLabel: '連射' },
     spread: { hex: 0xfacc15, css: '#facc15', icon: '✴', shortLabel: '散弾' },
     heal:   { hex: 0x10b981, css: '#34d399', icon: '💚', shortLabel: '回復' },
-    sword:  { hex: 0x93c5fd, css: '#93c5fd', icon: '⚔', shortLabel: '剣' }
+    sword:  { hex: 0x93c5fd, css: '#93c5fd', icon: '⚔', shortLabel: '剣' },
+    snipe:  { hex: 0xff2442, css: '#ff2442', icon: '⊕', shortLabel: '狙撃' }
   };
 
   function getItemMeta(type) {
@@ -8948,6 +9016,23 @@
       );
       swordOrbit.rotation.x = Math.PI / 2.3;
       spinGroup.add(swordOrbit);
+    } else if (type === 'snipe') {
+      // v5.2 スナイプアイテム：照準スコープ＋赤色レーザーレンズ＋照準十字リング
+      core = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.44, 10), MATS.itemSnipeBody);
+      core.rotation.z = Math.PI / 2;
+      const lensFront = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.06, 12), MATS.itemSnipeLens);
+      lensFront.rotation.z = Math.PI / 2;
+      lensFront.position.set(0.22, 0, 0);
+      const lensBack = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.05, 10), MATS.itemSnipeLens);
+      lensBack.rotation.z = Math.PI / 2;
+      lensBack.position.set(-0.22, 0, 0);
+      const reticleRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.27, 0.024, 6, 20),
+        new THREE.MeshBasicMaterial({ color: 0xff2442 })
+      );
+      const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.022, 0.022), new THREE.MeshBasicMaterial({ color: 0xfff1f2 }));
+      const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.46, 0.022), new THREE.MeshBasicMaterial({ color: 0xfff1f2 }));
+      spinGroup.add(lensFront, lensBack, reticleRing, crossH, crossV);
     } else {
       // seeker: 二重クリスタル風
       core = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), MATS.itemSeeker);
@@ -10661,12 +10746,84 @@
   landingFill.visible = false;
   aimGroup.add(landingFill);
 
+  // v5.2 スナイプ専用：細いレーザー風長距離照準線（反射1回分＋ターゲットロック照準リング）
+  const SNIPE_BEAM_OUTER_GEO = new THREE.BoxGeometry(1, 0.044, 0.044);
+  const SNIPE_BEAM_CORE_GEO = new THREE.BoxGeometry(1, 0.016, 0.016);
+  const snipeSightGroup = new THREE.Group();
+  const snipeSeg1OuterMat = new THREE.MeshBasicMaterial({ color: 0xe60026, transparent: true, opacity: 0.92, depthWrite: false });
+  const snipeSeg1CoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.98, depthWrite: false });
+  const snipeSeg2OuterMat = new THREE.MeshBasicMaterial({ color: 0xff6a00, transparent: true, opacity: 0.86, depthWrite: false });
+  const snipeSeg2CoreMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3, transparent: true, opacity: 0.96, depthWrite: false });
+  const snipeSeg1Outer = new THREE.Mesh(SNIPE_BEAM_OUTER_GEO, snipeSeg1OuterMat);
+  const snipeSeg1Core = new THREE.Mesh(SNIPE_BEAM_CORE_GEO, snipeSeg1CoreMat);
+  const snipeSeg2Outer = new THREE.Mesh(SNIPE_BEAM_OUTER_GEO, snipeSeg2OuterMat);
+  const snipeSeg2Core = new THREE.Mesh(SNIPE_BEAM_CORE_GEO, snipeSeg2CoreMat);
+
+  function createSnipeReticleMesh(ringColor, radius, hasTicks, overDepth) {
+    const g = new THREE.Group();
+    const dTest = !overDepth;
+    const rOrder = overDepth ? 20 : 4;
+    const ringMat = new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide, transparent: true, opacity: 0.96, depthWrite: false, depthTest: dTest });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(radius * 0.72, radius, 24), ringMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.renderOrder = rOrder;
+    g.add(ring);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.22, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.98, depthWrite: false, depthTest: dTest }));
+    dot.rotation.x = -Math.PI / 2;
+    dot.position.y = 0.005;
+    dot.renderOrder = rOrder;
+    g.add(dot);
+    if (hasTicks) {
+      const tickMat = new THREE.MeshBasicMaterial({ color: ringColor, transparent: true, opacity: 0.96, depthWrite: false, depthTest: dTest });
+      const tickGeoH = new THREE.BoxGeometry(radius * 0.78, 0.020, 0.030);
+      const tickGeoV = new THREE.BoxGeometry(0.030, 0.020, radius * 0.78);
+      const off = radius * 1.15;
+      const tL = new THREE.Mesh(tickGeoH, tickMat); tL.position.set(-off, 0.004, 0); tL.renderOrder = rOrder;
+      const tR = new THREE.Mesh(tickGeoH, tickMat); tR.position.set(off, 0.004, 0); tR.renderOrder = rOrder;
+      const tU = new THREE.Mesh(tickGeoV, tickMat); tU.position.set(0, 0.004, -off); tU.renderOrder = rOrder;
+      const tD = new THREE.Mesh(tickGeoV, tickMat); tD.position.set(0, 0.004, off); tD.renderOrder = rOrder;
+      g.add(tL, tR, tU, tD);
+    }
+    g.visible = false;
+    return g;
+  }
+
+  const snipeReticle1 = createSnipeReticleMesh(0xe60026, 0.26, true, false);
+  const snipeReticle2 = createSnipeReticleMesh(0xff6a00, 0.22, true, false);
+  const snipeLockReticle = createSnipeReticleMesh(0xe60026, 0.50, true, true);
+  snipeSightGroup.add(
+    snipeSeg1Outer, snipeSeg1Core,
+    snipeSeg2Outer, snipeSeg2Core,
+    snipeReticle1, snipeReticle2, snipeLockReticle
+  );
+  snipeSightGroup.visible = false;
+  aimGroup.add(snipeSightGroup);
+
+  const snipeSight = {
+    group: snipeSightGroup,
+    seg1: snipeSeg1Outer,
+    seg1Core: snipeSeg1Core,
+    seg2: snipeSeg2Outer,
+    seg2Core: snipeSeg2Core,
+    reticle1: snipeReticle1,
+    reticle2: snipeReticle2,
+    lockReticle: snipeLockReticle
+  };
+
   function hideAimPreview() {
     for (let i = 0; i < aimDots.length; i++) aimDots[i].visible = false;
     bounceMarker.visible = false;
     bounceMarker2.visible = false;
     landingMarker.visible = false;
     landingFill.visible = false;
+    snipeSightGroup.visible = false;
+    snipeSeg1Outer.visible = false;
+    snipeSeg1Core.visible = false;
+    snipeSeg2Outer.visible = false;
+    snipeSeg2Core.visible = false;
+    snipeReticle1.visible = false;
+    snipeReticle2.visible = false;
+    snipeLockReticle.visible = false;
   }
 
   // =========================================================
@@ -10737,6 +10894,7 @@
     rings: [],
     blasts: [],
     slashes: [],
+    snipeTrails: [],
     flyingTurrets: [],
     confetti: [],
     popups: [],
@@ -11765,6 +11923,7 @@
     state.rings = [];
     state.blasts = [];
     state.slashes = [];
+    state.snipeTrails = [];
     state.flyingTurrets = [];
     state.confetti = [];
     state.popups = [];
@@ -11978,6 +12137,7 @@
       seekerShots: 0,
       arcShots: 0,
       spreadShots: 0,
+      snipeShots: 0,
       rapidTimer: 0,
       lastRapidHudDeci: -1,
       droneTimer: 0,
@@ -12517,6 +12677,7 @@
     state.rings = [];
     state.blasts = [];
     state.slashes = [];
+    state.snipeTrails = [];
     state.flyingTurrets = [];
     state.confetti = [];
     state.popups = [];
@@ -12614,6 +12775,7 @@
       seekerShots: 0,
       arcShots: 0,
       spreadShots: 0,
+      snipeShots: 0,
       rapidTimer: 0,
       lastRapidHudDeci: -1,
       droneTimer: 0,
@@ -12741,6 +12903,7 @@
       powerShots: 0,
       seekerShots: 0,
       arcShots: 0,
+      snipeShots: 0,
       lastPickupText: '',
       lastPickupTimer: 0,
       itemTargetId: null,
@@ -12772,6 +12935,7 @@
     state.rings = [];
     state.blasts = [];
     state.slashes = [];
+    state.snipeTrails = [];
     state.flyingTurrets = [];
     state.confetti = [];
     state.popups = [];
@@ -12798,6 +12962,7 @@
       seekerShots: 0,
       arcShots: 0,
       spreadShots: 0,
+      snipeShots: 0,
       rapidTimer: 0,
       lastRapidHudDeci: -1,
       droneTimer: 0,
@@ -12984,6 +13149,7 @@
     state.rings = [];
     state.blasts = [];
     state.slashes = [];
+    state.snipeTrails = [];
     state.flyingTurrets = [];
     state.confetti = [];
     state.popups = [];
@@ -13114,6 +13280,21 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  // v5.2 プールからアイテム種別を抽選（スナイプは出現率やや低め）
+  function pickWeightedItemFromPool(pool) {
+    if (!pool || pool.length === 0) return 'power';
+    let totalW = 0;
+    for (let i = 0; i < pool.length; i++) {
+      totalW += pool[i] === 'snipe' ? SNIPE_SPAWN_WEIGHT : 1.0;
+    }
+    let r = Math.random() * totalW;
+    for (let i = 0; i < pool.length; i++) {
+      r -= pool[i] === 'snipe' ? SNIPE_SPAWN_WEIGHT : 1.0;
+      if (r <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+
   function spawnVersusItem(typeOverride) {
     if (state.gameMode !== 'versus') return null;
     if (state.items.length >= VS_MAX_GROUND_ITEMS) return null;
@@ -13121,7 +13302,7 @@
     if (!tile) return null;
     const type = (typeOverride && ITEM_META[typeOverride])
       ? typeOverride
-      : VS_ITEM_POOL[Math.floor(Math.random() * VS_ITEM_POOL.length)];
+      : pickWeightedItemFromPool(VS_ITEM_POOL);
     const it = spawnItem(type, tile.x, tile.z, 0, true);
     if (it) it.spawnAnim = 0.36;
     const meta = getItemMeta(type);
@@ -13223,10 +13404,10 @@
           const pool = hasGroundHeal
             ? DUEL_ITEM_POOL.filter(function (k) { return k !== 'heal'; })
             : DUEL_ITEM_POOL;
-          type = pool[Math.floor(Math.random() * pool.length)];
+          type = pickWeightedItemFromPool(pool);
         }
       } else {
-        type = STAGE_ITEM_POOL[Math.floor(Math.random() * STAGE_ITEM_POOL.length)];
+        type = pickWeightedItemFromPool(STAGE_ITEM_POOL);
       }
     }
     const it = spawnItem(type, tile.x, tile.z, 0, true);
@@ -13262,7 +13443,7 @@
     if (!tile) return null;
     const type = (typeOverride && ITEM_META[typeOverride])
       ? typeOverride
-      : DM_ITEM_POOL[Math.floor(Math.random() * DM_ITEM_POOL.length)];
+      : pickWeightedItemFromPool(DM_ITEM_POOL);
     const it = spawnItem(type, tile.x, tile.z, 0, true);
     if (it) it.spawnAnim = 0.36;
     const meta = getItemMeta(type);
@@ -13353,8 +13534,8 @@
     const uz = dz / dist;
     const directAngle = Math.atan2(dz, dx);
 
-    // アーク弾所持時は高壁を越えて直狙い可能
-    if ((cpu.arcShots || 0) > 0) {
+    // アーク弾所持時は高壁を越えて直狙い可能（スナイプ優先時は通常狙い）
+    if ((cpu.snipeShots || 0) <= 0 && (cpu.arcShots || 0) > 0) {
       const arcJitter = (Math.random() * 2 - 1) * (diff.aimSpreadRad * 0.85);
       return {
         angle: normAngle(directAngle + arcJitter),
@@ -13433,6 +13614,8 @@
         }
       } else if (it.type === 'rapid') {
         weight = (cpu.rapidTimer || 0) > 1.0 ? 0.45 : 1.28;
+      } else if (it.type === 'snipe') {
+        weight = 1.32;
       } else if (it.type === 'spread' || it.type === 'power' || it.type === 'seeker' || it.type === 'arc') {
         weight = 1.12;
       }
@@ -13473,6 +13656,15 @@
     const target = p || state.player;
     const weapon = getActiveWeapon();
     const effAmmo = getPlayerEffectiveAmmo(target);
+    if (effAmmo.useSnipe) {
+      return {
+        isBurst: false,
+        count: 1,
+        step: 0,
+        reloadDur: state.gameMode === 'versus' ? Math.max(VS_FIRE_RELOAD, SNIPE_FIRE_COOLDOWN) : SNIPE_FIRE_COOLDOWN,
+        fromItem: true
+      };
+    }
     const reloadMult = (effAmmo.source === 'equip' && EQUIP_AMMOS[effAmmo.ammo])
       ? EQUIP_AMMOS[effAmmo.ammo].reloadMult
       : 1.0;
@@ -13512,6 +13704,7 @@
     const p = state.player;
     const weapon = getActiveWeapon();
     const effAmmo = getPlayerEffectiveAmmo(p);
+    if (effAmmo.useSnipe) return 1;
     const ammoDef = (effAmmo.source === 'equip' && EQUIP_AMMOS[effAmmo.ammo])
       ? EQUIP_AMMOS[effAmmo.ammo]
       : EQUIP_AMMOS.normal;
@@ -13528,12 +13721,16 @@
   }
 
   function getVersusCpuMaxBullets(cpu) {
+    if (cpu && (cpu.snipeShots || 0) > 0) return 1;
     const rapidActive = !!(cpu && ((cpu.rapidTimer || 0) > 0 || (cpu.burstRemaining || 0) > 0));
     const spreadActive = !!(cpu && (cpu.spreadShots || 0) > 0);
     return (rapidActive || spreadActive) ? VS_CPU_MULTI_MAX_BULLETS : VS_CPU_MAX_BULLETS;
   }
 
   function getVersusCpuReloadDuration(cpu) {
+    if (cpu && (cpu.snipeShots || 0) > 0) {
+      return Math.max(VS_FIRE_RELOAD, SNIPE_FIRE_COOLDOWN);
+    }
     if (cpu && (cpu.rapidTimer || 0) > 0) {
       return RAPID_ITEM_BURST_STEP * (RAPID_ITEM_BURST_COUNT - 1) + RAPID_ITEM_BURST_POST_COOLDOWN;
     }
@@ -13632,15 +13829,17 @@
       ? angleOverride
       : cpu.turretAngle;
     cpu.turretAngle = fireAng;
-    const useArc = (cpu.arcShots || 0) > 0;
-    const useSpreadItem = !useArc && (cpu.spreadShots || 0) > 0;
-    const usePower = !useArc && (cpu.powerShots || 0) > 0;
-    const useSeeker = !useArc && (cpu.seekerShots || 0) > 0;
+    const useSnipe = (cpu.snipeShots || 0) > 0;
+    const useArc = !useSnipe && (cpu.arcShots || 0) > 0;
+    const useSpreadItem = !useSnipe && !useArc && (cpu.spreadShots || 0) > 0;
+    const usePower = !useSnipe && !useArc && (cpu.powerShots || 0) > 0;
+    const useSeeker = !useSnipe && !useArc && (cpu.seekerShots || 0) > 0;
+    if (useSnipe) cpu.snipeShots--;
     if (useArc) cpu.arcShots--;
     if (useSpreadItem) cpu.spreadShots--;
     if (usePower) cpu.powerShots--;
     if (useSeeker) cpu.seekerShots--;
-    if (useArc || useSpreadItem || usePower || useSeeker) {
+    if (useSnipe || useArc || useSpreadItem || usePower || useSeeker) {
       updateCpuItemHUD();
     }
 
@@ -13691,19 +13890,25 @@
         z: mz,
         startY: BULLET_Y,
         angle: a,
-        speed: VS_CPU_BULLET_SPEED,
-        maxBounces: VS_CPU_MAX_BOUNCES,
+        speed: useSnipe ? (PLAYER_BULLET_SPEED * SNIPE_SPEED_MULT) : VS_CPU_BULLET_SPEED,
+        maxBounces: useSnipe ? SNIPE_MAX_BOUNCES : VS_CPU_MAX_BOUNCES,
         powerShot: usePower,
         seeker: useSeeker,
+        snipeShot: useSnipe,
         ignorePlatformTile: null
       });
     }
-    sfx.enemyFire();
+    if (useSnipe) sfx.snipeFire();
+    else sfx.enemyFire();
     triggerBarrelRecoil(cpu);
     const flashX = cpu.x + Math.cos(fireAng) * 0.54;
     const flashZ = cpu.z + Math.sin(fireAng) * 0.54;
-    const flashCol = usePower ? 0xfb923c : (useSeeker ? 0xe879f9 : (useSpreadItem ? 0xfacc15 : (((cpu.rapidTimer || 0) > 0 || cpu.burstFromItem) ? 0xa3e635 : 0xf0abfc)));
-    spawnParticles(flashX, BULLET_Y, flashZ, flashCol, useSpreadItem ? 9 : 6, 2.6, false);
+    const flashCol = useSnipe ? 0xff2442 : (usePower ? 0xfb923c : (useSeeker ? 0xe879f9 : (useSpreadItem ? 0xfacc15 : (((cpu.rapidTimer || 0) > 0 || cpu.burstFromItem) ? 0xa3e635 : 0xf0abfc))));
+    spawnParticles(flashX, BULLET_Y, flashZ, flashCol, useSnipe ? 12 : (useSpreadItem ? 9 : 6), useSnipe ? 3.8 : 2.6, false);
+    if (useSnipe) {
+      spawnRing(flashX, 0.12, flashZ, 0xff2442, 0.72, 0.20);
+      triggerShake(0.14, 0.10);
+    }
     updateVersusReloadHUD();
     return true;
   }
@@ -13719,7 +13924,8 @@
     const fireAng = (typeof angleOverride === 'number' && Number.isFinite(angleOverride))
       ? angleOverride
       : cpu.turretAngle;
-    const isRapid = (cpu.rapidTimer || 0) > 0;
+    const isSnipe = (cpu.snipeShots || 0) > 0;
+    const isRapid = !isSnipe && (cpu.rapidTimer || 0) > 0;
     const reloadDur = getVersusCpuReloadDuration(cpu);
     const fired = fireVersusCpuSingleShot(cpu, fireAng, {
       skipCooldownCheck: true,
@@ -14218,6 +14424,9 @@
     if ((cpu.rapidTimer || 0) > 0) {
       pills.push('<div class="cpu-item-pill rapid">CPU 🔥 連射 ' + cpu.rapidTimer.toFixed(1) + 's</div>');
     }
+    if ((cpu.snipeShots || 0) > 0) {
+      pills.push('<div class="cpu-item-pill snipe">CPU ⊕ 狙撃 ×' + cpu.snipeShots + '</div>');
+    }
     if ((cpu.arcShots || 0) > 0) {
       pills.push('<div class="cpu-item-pill arc">CPU ☄ アーク ×' + cpu.arcShots + '</div>');
     }
@@ -14300,6 +14509,9 @@
     }
     if (p.rapidTimer > 0) {
       pills.push('<div class="item-pill rapid">🔥 連射 ' + p.rapidTimer.toFixed(1) + 's</div>');
+    }
+    if (p.snipeShots > 0) {
+      pills.push('<div class="item-pill snipe">⊕ スナイプ弾 ×' + p.snipeShots + '</div>');
     }
     if (p.arcShots > 0) {
       pills.push('<div class="item-pill arc">☄ アーク弾 ×' + p.arcShots + '</div>');
@@ -14452,6 +14664,10 @@
     if (shot.source === 'sword') {
       return { title: 'BLADE SLASH', subtitle: '自動剣撃フィニッシュ', accent: '#38bdf8' };
     }
+    if (shot.usedSnipe) {
+      if (b >= 1) return { title: 'BANK SNIPE', subtitle: '反射スナイプ・精密狙撃', accent: '#ef4444' };
+      return { title: 'SNIPE KILL', subtitle: '超高速スナイプ撃破', accent: '#ef4444' };
+    }
     if (shot.usedArc) {
       return { title: 'ARC STRIKE', subtitle: 'アーク榴弾・壁越え爆撃', accent: '#fb7185' };
     }
@@ -14539,7 +14755,7 @@
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.1';
+    const themeTagText = theme.label + ' / v5.2';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -15013,7 +15229,7 @@
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.1';
+      ovTag.textContent = '3D DIORAMA v5.2';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
       ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘＆1vs1スロー対戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
@@ -15629,6 +15845,95 @@
     }
 
     const effAmmo = getPlayerEffectiveAmmo(p);
+    // v5.2 スナイプ弾時は細いレーザー風長距離照準線（反射1回分＋ターゲットロック照準）を表示！
+    if (effAmmo.useSnipe) {
+      const previewY = onElevated ? (pY + 0.48) : BULLET_Y;
+      const ox = p.x + dirX * 0.52;
+      const oz = p.z + dirZ * 0.52;
+
+      let seg1 = raycastNormalWorld(ox, oz, dirX, dirZ, SNIPE_AIM_DIST1, BULLET_RADIUS, null, onElevated);
+      const maxD1 = seg1 ? seg1.t : SNIPE_AIM_DIST1;
+      const drum1 = raycastDrumHit(ox, oz, dirX, dirZ, maxD1, BULLET_RADIUS);
+      if (drum1) seg1 = drum1;
+      const end1X = seg1 ? seg1.hx : (ox + dirX * SNIPE_AIM_DIST1);
+      const end1Z = seg1 ? seg1.hz : (oz + dirZ * SNIPE_AIM_DIST1);
+
+      const laserPulse = 0.78 + Math.sin(state.elapsed * 22) * 0.14;
+      snipeSeg1OuterMat.opacity = laserPulse;
+      snipeSeg1CoreMat.opacity = 0.94 + Math.sin(state.elapsed * 26) * 0.06;
+      snipeSeg2OuterMat.opacity = laserPulse * 0.84;
+      snipeSeg2CoreMat.opacity = 0.90;
+
+      snipeSightGroup.visible = true;
+      positionBeamMesh(snipeSeg1Outer, ox, oz, end1X, end1Z, previewY, 1.0);
+      positionBeamMesh(snipeSeg1Core, ox, oz, end1X, end1Z, previewY + 0.005, 1.0);
+
+      // 射線上の敵（直撃または1回反射先）へロック照準リングを合わせる
+      let lockedEnemy = null;
+      let lockedT = Infinity;
+      function scanSnipeLock(ax, az, bx, bz, distOffset) {
+        const segLen = Math.hypot(bx - ax, bz - az);
+        if (segLen < 0.05) return;
+        for (let ei = 0; ei < state.enemies.length; ei++) {
+          const e = state.enemies[ei];
+          if (!e || !e.alive) continue;
+          const eRad = e.radius || (e.type === 'boss' ? BOSS_RADIUS : TANK_RADIUS);
+          const frac = segmentCircleIntersectT(ax, az, bx, bz, e.x, e.z, eRad + BULLET_RADIUS);
+          if (frac >= 0) {
+            const dTotal = distOffset + frac * segLen;
+            if (dTotal < lockedT) {
+              lockedT = dTotal;
+              lockedEnemy = e;
+            }
+          }
+        }
+      }
+      scanSnipeLock(ox, oz, end1X, end1Z, 0);
+
+      const seg1Dist = Math.hypot(end1X - ox, end1Z - oz);
+      if (seg1) {
+        snipeReticle1.position.set(end1X, previewY, end1Z);
+        snipeReticle1.rotation.y = state.elapsed * 2.2;
+        snipeReticle1.scale.setScalar(0.95 + Math.sin(state.elapsed * 12) * 0.09);
+        snipeReticle1.visible = true;
+
+        const stopsHere = seg1.kind === 'drum' || seg1.kind === 'brick' || (seg1.kind === 'glass' && seg1.tile && seg1.tile.hp <= 1);
+        if (!stopsHere) {
+          const dotN = dirX * seg1.nx + dirZ * seg1.nz;
+          const rdx = dirX - 2 * dotN * seg1.nx;
+          const rdz = dirZ - 2 * dotN * seg1.nz;
+          const rOx = seg1.hx + seg1.nx * 0.02;
+          const rOz = seg1.hz + seg1.nz * 0.02;
+
+          let seg2 = raycastNormalWorld(rOx, rOz, rdx, rdz, SNIPE_AIM_DIST2, BULLET_RADIUS, null);
+          const maxD2 = seg2 ? Math.min(seg2.t, SNIPE_AIM_DIST2) : SNIPE_AIM_DIST2;
+          const drum2 = raycastDrumHit(rOx, rOz, rdx, rdz, maxD2, BULLET_RADIUS);
+          if (drum2) seg2 = drum2;
+          const end2X = seg2 ? seg2.hx : (rOx + rdx * SNIPE_AIM_DIST2);
+          const end2Z = seg2 ? seg2.hz : (rOz + rdz * SNIPE_AIM_DIST2);
+
+          positionBeamMesh(snipeSeg2Outer, rOx, rOz, end2X, end2Z, BULLET_Y, 0.88);
+          positionBeamMesh(snipeSeg2Core, rOx, rOz, end2X, end2Z, BULLET_Y + 0.005, 0.88);
+          snipeReticle2.position.set(end2X, BULLET_Y, end2Z);
+          snipeReticle2.rotation.y = -state.elapsed * 2.6;
+          snipeReticle2.scale.setScalar(0.92 + Math.sin(state.elapsed * 14) * 0.09);
+          snipeReticle2.visible = true;
+
+          scanSnipeLock(rOx, rOz, end2X, end2Z, seg1Dist);
+        }
+      }
+
+      if (lockedEnemy) {
+        const lockScale = lockedEnemy.type === 'boss' ? 1.48 : (lockedEnemy.isElite ? 1.2 : 1.0);
+        const lockY = (lockedEnemy.y || 0) + (lockedEnemy.type === 'boss' ? 0.92 : 0.62);
+        snipeLockReticle.position.set(lockedEnemy.x, lockY, lockedEnemy.z);
+        snipeLockReticle.rotation.y = state.elapsed * 3.8;
+        snipeLockReticle.scale.setScalar(lockScale * (0.94 + Math.sin(state.elapsed * 18) * 0.08));
+        snipeLockReticle.visible = true;
+      }
+      return;
+    }
+
     // アーク弾（装備またはアイテム）時は放物線軌道＋着弾予測リングを表示！
     if (effAmmo.useArc) {
       const mx = p.x + dirX * 0.52;
@@ -15790,6 +16095,32 @@
         ownMat: !isBrick
       });
     }
+  }
+
+  function spawnSnipeTrailSegment(x1, z1, x2, z2, y, isBounced) {
+    const dx = x2 - x1;
+    const dz = z2 - z1;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.03) return;
+    const mat = new THREE.MeshBasicMaterial({
+      color: isBounced ? 0xfbbf24 : 0xff2442,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false
+    });
+    const mesh = new THREE.Mesh(SNIPE_BEAM_OUTER_GEO, mat);
+    mesh.position.set((x1 + x2) * 0.5, y, (z1 + z2) * 0.5);
+    mesh.scale.set(len + 0.06, 1.45, 1.45);
+    mesh.rotation.y = -Math.atan2(dz, dx);
+    fxGroup.add(mesh);
+    state.snipeTrails.push({
+      mesh: mesh,
+      mat: mat,
+      len: len + 0.06,
+      baseThick: 1.45,
+      life: 0,
+      maxLife: 0.26
+    });
   }
 
   function spawnRing(x, y, z, colorHex, maxRadius, dur, useRawDt) {
@@ -16162,6 +16493,12 @@
       updateTankSwordVisuals(p, false, 0.016);
       updateSwordHUD();
       triggerLampPop(swordHud);
+    } else if (item.type === 'snipe') {
+      p.snipeShots = Math.min(6, (p.snipeShots || 0) + SNIPE_SHOT_COUNT);
+      p.burstRemaining = 0;
+      p.burstTimer = 0;
+      p.burstFromItem = false;
+      showPickupToast('⊕ スナイプ獲得！(超高速・高威力狙撃×3発)');
     }
     sfx.itemPickup();
     const col = getItemMeta(item.type).hex;
@@ -16215,6 +16552,12 @@
       cpu.swordCooldown = 0;
       notice = 'CPU取得: ⚔ 剣（自動剣撃）';
       updateTankSwordVisuals(cpu, true, 0.016);
+    } else if (item.type === 'snipe') {
+      cpu.snipeShots = Math.min(6, (cpu.snipeShots || 0) + SNIPE_SHOT_COUNT);
+      cpu.burstRemaining = 0;
+      cpu.burstTimer = 0;
+      cpu.burstFromItem = false;
+      notice = 'CPU取得: ⊕ スナイプ×3';
     }
     cpu.lastPickupText = notice;
     cpu.lastPickupTimer = 3.2;
@@ -16307,7 +16650,8 @@
       usedAirbank: bullet ? !!bullet.usedAirbank : false,
       usedRamp: bullet ? !!bullet.usedRamp : false,
       usedArc: bullet ? !!bullet.usedArc : false,
-      source: sourceOverride || (bullet && bullet.mode === 'parabolic' ? 'parabolic' : 'bullet'),
+      usedSnipe: bullet ? !!bullet.snipeShot : false,
+      source: sourceOverride || (bullet && bullet.snipeShot ? 'snipe' : (bullet && bullet.mode === 'parabolic' ? 'parabolic' : 'bullet')),
       stageIndex: state.stageIndex,
       stageName: state.gameMode === 'versus' ? ('対戦 R' + state.vs.round) : (state.gameMode === 'deathmatch' ? ('死闘 WAVE ' + state.dm.wave) : STAGES[state.stageIndex].name),
       theme: state.theme,
@@ -16407,6 +16751,14 @@
   }
 
   function applyBulletBounceAmp(b) {
+    if (b.snipeShot) {
+      // v5.2 スナイプ弾は1回反射後も弾速2.5倍・細長い見た目・威力を維持
+      b.ampLevel = Math.min(3, Math.max(b.ampLevel || 0, b.bounces));
+      if (b.mesh) {
+        b.mesh.rotation.y = -Math.atan2(b.vz, b.vx);
+      }
+      return;
+    }
     if (!b.fromPlayer) {
       if (b.mode !== 'parabolic' && b.seeker && b.bounces >= 1) {
         b.mesh.material = MATS.seekerArmedBullet;
@@ -16526,15 +16878,16 @@
     // 敵撃破時 約25%でアイテムドロップ（地上敵のみ回収可能／死闘モードでは最終敵からもドロップ可／対戦モードではなし）
     const remaining = state.enemies.filter(function (e) { return e.alive; }).length;
     const isMultiBounceKill = !!(shotMeta && (shotMeta.bounces || 0) >= 2);
+    const isSnipeKill = !!(shotMeta && shotMeta.usedSnipe);
     const isLastKill = remaining === 0;
-    triggerHitStop((isMultiBounceKill || isLastKill) ? HITSTOP_BIG_KILL_MS : HITSTOP_KILL_MS);
+    triggerHitStop(isSnipeKill ? HITSTOP_SNIPE_MS : ((isMultiBounceKill || isLastKill) ? HITSTOP_BIG_KILL_MS : HITSTOP_KILL_MS));
     const canDrop = state.gameMode === 'versus'
       ? false
       : (state.gameMode === 'deathmatch'
         ? (enemy.y < 0.25 && state.items.length < DM_MAX_GROUND_ITEMS)
         : (remaining > 0 && enemy.y < 0.25 && state.items.length < STAGE_MAX_GROUND_ITEMS + 1));
     if (canDrop && Math.random() < ITEM_DROP_CHANCE) {
-      const dropType = ENEMY_DROP_ITEM_POOL[Math.floor(Math.random() * ENEMY_DROP_ITEM_POOL.length)];
+      const dropType = pickWeightedItemFromPool(ENEMY_DROP_ITEM_POOL);
       spawnItem(dropType, enemy.x, enemy.z, 0);
     }
 
@@ -16724,13 +17077,30 @@
     let mat = opts.fromPlayer ? MATS.ampBullets[0] : (opts.isLaserShot ? MATS.laserBullet : MATS.enemyBullet);
     if (opts.isArcShot) mat = MATS.arcBullet;
     else if (opts.powerShot) mat = MATS.powerBullet;
-    const mesh = new THREE.Mesh(GEOS.bullet, mat);
+    let mesh;
     const startY = opts.startY !== undefined ? opts.startY : BULLET_Y;
-    mesh.position.set(opts.x, startY, opts.z);
-    if (opts.isArcShot) mesh.scale.setScalar(1.26);
-    else if (opts.powerShot) mesh.scale.setScalar(1.16);
-    else if (opts.isLaserShot) mesh.scale.setScalar(1.12);
-    mesh.castShadow = true;
+    if (opts.snipeShot) {
+      // v5.2 スナイプ弾：細長い高速ニードル弾＋白熱コア
+      mesh = new THREE.Group();
+      const bodyMesh = new THREE.Mesh(GEOS.snipeBody, MATS.snipeBullet);
+      bodyMesh.position.set(-0.08, 0, 0);
+      bodyMesh.castShadow = true;
+      const tipMesh = new THREE.Mesh(GEOS.snipeTip, MATS.snipeBullet);
+      tipMesh.position.set(0.32, 0, 0);
+      tipMesh.castShadow = true;
+      const coreMesh = new THREE.Mesh(GEOS.snipeCore, MATS.snipeBulletCore);
+      coreMesh.position.set(0.02, 0, 0);
+      mesh.add(bodyMesh, tipMesh, coreMesh);
+      mesh.position.set(opts.x, startY, opts.z);
+      mesh.rotation.y = -opts.angle;
+    } else {
+      mesh = new THREE.Mesh(GEOS.bullet, mat);
+      mesh.position.set(opts.x, startY, opts.z);
+      if (opts.isArcShot) mesh.scale.setScalar(1.26);
+      else if (opts.powerShot) mesh.scale.setScalar(1.16);
+      else if (opts.isLaserShot) mesh.scale.setScalar(1.12);
+      mesh.castShadow = true;
+    }
     entityGroup.add(mesh);
 
     const shadow = new THREE.Mesh(GEOS.shadowDot, MATS.shadowDot);
@@ -16743,9 +17113,10 @@
       fromPlayer: !!opts.fromPlayer,
       isLaserShot: !!opts.isLaserShot,
       isArcShot: !!opts.isArcShot,
+      snipeShot: !!opts.snipeShot,
       fromElevated: !!opts.fromElevated,
       ownerId: opts.ownerId,
-      ownerGrace: opts.fromPlayer ? 0.16 : 0.14,
+      ownerGrace: opts.snipeShot ? 0.07 : (opts.fromPlayer ? 0.16 : 0.14),
       mode: isParabolic ? 'parabolic' : 'normal', // 'normal' | 'parabolic'
       x: opts.x,
       y: startY,
@@ -16796,27 +17167,32 @@
     }
 
     const effAmmo = getPlayerEffectiveAmmo(p);
-    const useArc = effAmmo.useArc;
-    const useSpreadItem = p.spreadShots > 0;
-    const usePower = effAmmo.usePower;
-    const useSeeker = effAmmo.useSeeker;
-    const consumedArc = effAmmo.hasArcItem;
-    const consumedPower = !consumedArc && effAmmo.hasPowerItem;
-    const consumedSeeker = !consumedArc && effAmmo.hasSeekerItem;
+    const useSnipe = effAmmo.useSnipe;
+    const useArc = !useSnipe && effAmmo.useArc;
+    const useSpreadItem = !useSnipe && p.spreadShots > 0;
+    const usePower = !useSnipe && effAmmo.usePower;
+    const useSeeker = !useSnipe && effAmmo.useSeeker;
+    const consumedSnipe = effAmmo.hasSnipeItem;
+    const consumedArc = !consumedSnipe && effAmmo.hasArcItem;
+    const consumedPower = !consumedSnipe && !consumedArc && effAmmo.hasPowerItem;
+    const consumedSeeker = !consumedSnipe && !consumedArc && effAmmo.hasSeekerItem;
+    if (consumedSnipe) p.snipeShots--;
     if (consumedArc) p.arcShots--;
     if (useSpreadItem) p.spreadShots--;
     if (consumedPower) p.powerShots--;
     if (consumedSeeker) p.seekerShots--;
-    if (consumedArc || useSpreadItem || consumedPower || consumedSeeker) updateItemHUD();
+    if (consumedSnipe || consumedArc || useSpreadItem || consumedPower || consumedSeeker) updateItemHUD();
 
     const pY = p.y || 0;
     const onElevated = pY >= 0.7;
 
-    const fireAngles = useSpreadItem
-      ? [angle - SPREAD_ITEM_ANGLE, angle, angle + SPREAD_ITEM_ANGLE]
-      : (weapon === 'spread'
-        ? [angle - EQUIP_SPREAD_ANGLE, angle + EQUIP_SPREAD_ANGLE]
-        : [angle]);
+    const fireAngles = useSnipe
+      ? [angle]
+      : (useSpreadItem
+        ? [angle - SPREAD_ITEM_ANGLE, angle, angle + SPREAD_ITEM_ANGLE]
+        : (weapon === 'spread'
+          ? [angle - EQUIP_SPREAD_ANGLE, angle + EQUIP_SPREAD_ANGLE]
+          : [angle]));
 
     if (useArc) {
       const arcStartY = pY + ARC_LAUNCH_Y;
@@ -16873,19 +17249,26 @@
         z: mz,
         startY: startY,
         angle: a,
-        speed: PLAYER_BULLET_SPEED,
-        maxBounces: PLAYER_MAX_BOUNCES,
+        speed: useSnipe ? (PLAYER_BULLET_SPEED * SNIPE_SPEED_MULT) : PLAYER_BULLET_SPEED,
+        maxBounces: useSnipe ? SNIPE_MAX_BOUNCES : PLAYER_MAX_BOUNCES,
         powerShot: usePower,
         seeker: useSeeker,
+        snipeShot: useSnipe,
         ignorePlatformTile: ignorePlat
       });
     }
-    sfx.fire();
+    if (useSnipe) sfx.snipeFire();
+    else sfx.fire();
     triggerBarrelRecoil(p);
     const flashX = p.x + Math.cos(angle) * 0.52;
     const flashZ = p.z + Math.sin(angle) * 0.52;
-    const flashCol = usePower ? 0xfb923c : (useSeeker ? 0xe879f9 : (useSpreadItem ? 0xfacc15 : ((p.rapidTimer > 0 || p.burstFromItem) ? 0xa3e635 : 0xfef08a)));
-    spawnParticles(flashX, startY, flashZ, flashCol, useSpreadItem ? 9 : 6, 2.5, false);
+    const flashCol = useSnipe ? 0xff2442 : (usePower ? 0xfb923c : (useSeeker ? 0xe879f9 : (useSpreadItem ? 0xfacc15 : ((p.rapidTimer > 0 || p.burstFromItem) ? 0xa3e635 : 0xfef08a))));
+    spawnParticles(flashX, startY, flashZ, flashCol, useSnipe ? 12 : (useSpreadItem ? 9 : 6), useSnipe ? 3.8 : 2.5, false);
+    if (useSnipe) {
+      spawnParticles(flashX, startY, flashZ, 0xfff1f2, 6, 3.0, false);
+      spawnRing(flashX, pY + 0.12, flashZ, 0xff2442, 0.78, 0.22);
+      triggerShake(0.15, 0.12);
+    }
     if (state.gameMode === 'versus') updateVersusReloadHUD();
     onTutorialPlayerFired();
     return true;
@@ -18365,6 +18748,8 @@
         } else {
           hideAimPreview();
         }
+      } else {
+        hideAimPreview();
       }
     }
 
@@ -19266,15 +19651,17 @@
           }
         }
 
-        // 強化弾・貫通弾・シーカー弾・高速レーザー弾の視認用トレイル
-        if ((b.fromPlayer && b.ampLevel >= 2) || b.powerShot || (b.seeker && b.bounces >= 1) || b.isLaserShot) {
+        // 強化弾・貫通弾・シーカー弾・高速レーザー弾・スナイプ弾の視認用トレイル
+        if ((b.fromPlayer && b.ampLevel >= 2) || b.powerShot || (b.seeker && b.bounces >= 1) || b.isLaserShot || b.snipeShot) {
           b.trailTimer -= dt;
           if (b.trailTimer <= 0) {
-            b.trailTimer = b.isLaserShot ? 0.022 : 0.04;
-            const tCol = b.isLaserShot
-              ? 0xff2a4b
-              : ((b.seeker && b.bounces >= 1) ? 0xe879f9 : (b.ampLevel >= 3 ? 0xef4444 : 0xfb923c));
-            spawnParticles(b.x, b.y, b.z, tCol, 1, 0.35, false);
+            b.trailTimer = b.snipeShot ? 0.016 : (b.isLaserShot ? 0.022 : 0.04);
+            const tCol = b.snipeShot
+              ? (b.bounces > 0 ? 0xfbbf24 : 0xff2442)
+              : (b.isLaserShot
+                ? 0xff2a4b
+                : ((b.seeker && b.bounces >= 1) ? 0xe879f9 : (b.ampLevel >= 3 ? 0xef4444 : 0xfb923c)));
+            spawnParticles(b.x, b.y, b.z, tCol, 1, b.snipeShot ? 0.55 : 0.35, false);
           }
         }
 
@@ -19282,6 +19669,8 @@
         let safety = 0;
         while (remDist > 1e-5 && safety < 8 && !destroyed) {
           safety++;
+          const segStartX = b.x;
+          const segStartZ = b.z;
           const spd = Math.hypot(b.vx, b.vz) || 1;
           const dx = b.vx / spd;
           const dz = b.vz / spd;
@@ -19295,9 +19684,21 @@
           // 移動区間内の戦車・ドラム缶との衝突判定
           const tankHit = checkSegmentTankHit(b, b.x, b.z, nxPos, nzPos);
           if (tankHit) {
+            if (b.snipeShot) {
+              spawnSnipeTrailSegment(segStartX, segStartZ, tankHit.hx, tankHit.hz, b.y, b.bounces > 0);
+            }
             if (tankHit.kind === 'player') {
               b.hitPlayer = true;
+              const pBefore = state.player;
+              const pWasAlive = !!(pBefore && pBefore.alive);
+              const pPrevHp = pBefore ? (pBefore.hp || 0) : 0;
+              const pHadShield = !!(pBefore && pBefore.hasShield);
               damagePlayer(b.fromPlayer);
+              if (b.snipeShot && pWasAlive && pBefore && (!pBefore.alive || (pBefore.hp || 0) < pPrevHp || (pHadShield && !pBefore.hasShield))) {
+                triggerHitStop(HITSTOP_SNIPE_MS);
+                sfx.snipeHit();
+                spawnRing(pBefore.x, (pBefore.y || 0) + 0.1, pBefore.z, 0xff2442, 1.5, 0.32);
+              }
               if (b.powerShot) {
                 b.x = tankHit.hx + dx * 0.06;
                 b.z = tankHit.hz + dz * 0.06;
@@ -19325,11 +19726,11 @@
               break;
             } else {
               const enemy = tankHit.enemy;
-              // 正面シールド戦車の正面判定（バウンド増幅Lv2以上 または パワーショットで正面破壊可能！）
+              // 正面シールド戦車の正面判定（バウンド増幅Lv2以上・パワーショット・スナイプ弾で正面破壊可能！）
               if (enemy.type === 'shield') {
                 const hitAngle = Math.atan2(tankHit.hz - enemy.z, tankHit.hx - enemy.x);
                 const diff = Math.abs(normAngle(hitAngle - enemy.turretAngle));
-                const breaksShield = b.fromPlayer && (b.ampLevel >= 2 || b.powerShot);
+                const breaksShield = b.fromPlayer && (b.ampLevel >= 2 || b.powerShot || b.snipeShot);
                 if (diff <= SHIELD_HALF_ANGLE && !breaksShield) {
                   let snx = tankHit.hx - enemy.x;
                   let snz = tankHit.hz - enemy.z;
@@ -19361,8 +19762,24 @@
                 }
               }
               b.hitEnemyIds.add(enemy.id);
-              const dmg = (b.fromPlayer && (b.ampLevel >= 2 || b.powerShot)) ? 2 : 1;
-              damageEnemy(enemy, dmg, b.fromPlayer ? captureShotMeta(b, 'bullet', enemy.x, enemy.z) : null);
+              let dmg = 1;
+              if (b.snipeShot) {
+                // v5.2 スナイプ弾：通常敵は一撃、ボス／決闘ボスに3ダメージ（反射後も維持）
+                dmg = enemy.type === 'boss' ? SNIPE_BOSS_DAMAGE : Math.max(SNIPE_BOSS_DAMAGE, enemy.hp || 1);
+              } else if (b.fromPlayer && (b.ampLevel >= 2 || b.powerShot)) {
+                dmg = 2;
+              }
+              const ePrevHp = enemy.hp || 1;
+              const eHadShield = !!enemy.hasShield;
+              const killed = damageEnemy(enemy, dmg, b.fromPlayer ? captureShotMeta(b, b.snipeShot ? 'snipe' : 'bullet', enemy.x, enemy.z) : null);
+              if (b.snipeShot && (killed || (enemy.hp || 0) < ePrevHp || (eHadShield && !enemy.hasShield))) {
+                triggerHitStop(HITSTOP_SNIPE_MS);
+                sfx.snipeHit();
+                spawnRing(enemy.x, (enemy.y || 0) + 0.1, enemy.z, 0xff2442, 1.55, 0.32);
+                spawnParticles(enemy.x, (enemy.y || 0) + 0.55, enemy.z, 0xff2442, 12, 4.6, false);
+                spawnParticles(enemy.x, (enemy.y || 0) + 0.55, enemy.z, 0xfff1f2, 8, 3.6, false);
+                triggerShake(0.32, 0.24);
+              }
               if (b.powerShot) {
                 b.x = tankHit.hx + dx * 0.06;
                 b.z = tankHit.hz + dz * 0.06;
@@ -19372,6 +19789,10 @@
               destroyed = true;
               break;
             }
+          }
+
+          if (b.snipeShot) {
+            spawnSnipeTrailSegment(segStartX, segStartZ, nxPos, nzPos, b.y, b.bounces > 0);
           }
 
           b.x = nxPos;
@@ -19417,7 +19838,7 @@
               applyBulletBounceAmp(b);
               if (b.trailPoints) b.trailPoints.push({ x: b.x, z: b.z, kind: 'bounce', ampLevel: b.ampLevel });
               if (b.bounces >= 2) spawnBouncePopup(b.x, b.y, b.z, b.bounces);
-            } else if (hit.kind === 'airbank') {
+            } else if (hit.kind === 'airbank' && !b.snipeShot) {
               // 空中バンク板：45度上空反射して高い壁を越える放物線へ！
               b.mode = 'parabolic';
               b.x = hit.hx + dx * 0.25;
@@ -19440,7 +19861,7 @@
               spawnParticles(b.x, b.y, b.z, 0xfacc15, 12, 3.4, false);
               spawnRing(hit.airbank.x, 0.12, hit.airbank.z, 0xfacc15, 0.72, 0.24);
               break;
-            } else if (hit.kind === 'ramp' && isRampEntryHit(dx, dz, hit.tile)) {
+            } else if (hit.kind === 'ramp' && !b.snipeShot && isRampEntryHit(dx, dz, hit.tile)) {
               // 45度スロープ板へ突入 → 放物線飛行モードへ移行！
               b.mode = 'parabolic';
               b.x = hit.hx + dx * 0.35;
@@ -19489,6 +19910,9 @@
         removeBulletAt(i);
       } else {
         b.mesh.position.set(b.x, b.y, b.z);
+        if (b.snipeShot) {
+          b.mesh.rotation.y = -Math.atan2(b.vz, b.vx);
+        }
         const groundY = surfaceHeightAt(b.x, b.z);
         b.shadow.position.set(b.x, Math.min(b.y - 0.05, groundY + 0.025), b.z);
         const hScale = Math.max(0.45, 1.0 - (b.y - groundY) * 0.22);
@@ -19648,6 +20072,22 @@
       sl.group.rotation.y = sl.baseYaw + 0.28 * ease;
       sl.fanMat.opacity = (1 - p) * 0.56;
       sl.rimMat.opacity = (1 - p) * 0.90;
+    }
+
+    // v5.2 スナイプ弾の軌跡トレイル減衰
+    for (let i = state.snipeTrails.length - 1; i >= 0; i--) {
+      const tr = state.snipeTrails[i];
+      tr.life += dt;
+      if (tr.life >= tr.maxLife) {
+        fxGroup.remove(tr.mesh);
+        tr.mat.dispose();
+        state.snipeTrails.splice(i, 1);
+        continue;
+      }
+      const p = tr.life / tr.maxLife;
+      const thick = tr.baseThick * Math.max(0.12, 1 - p * 0.85);
+      tr.mesh.scale.set(tr.len, thick, thick);
+      tr.mat.opacity = (1 - p) * 0.90;
     }
 
     // 撃破時に吹き飛ぶ敵砲塔（回転しながら放物線落下＋バウンド）
@@ -20354,7 +20794,10 @@
       const mx = wxToMx(b.x);
       const my = wzToMy(b.z);
       ctx.beginPath();
-      if (b.fromPlayer) {
+      if (b.snipeShot) {
+        ctx.fillStyle = '#ff2442';
+        ctx.arc(mx, my, 4.2, 0, Math.PI * 2);
+      } else if (b.fromPlayer) {
         ctx.fillStyle = b.mode === 'parabolic' ? '#fb923c' : '#fef08a';
         ctx.arc(mx, my, b.mode === 'parabolic' ? 4.2 : 3.4, 0, Math.PI * 2);
       } else {
@@ -21082,7 +21525,19 @@
     getDuelBossPhase: getDuelBossPhase,
     syncDuelBossPhase: syncDuelBossPhase,
     updateDuelBossHUD: updateDuelBossHUD,
-    setDuelBossWarning: setDuelBossWarning
+    setDuelBossWarning: setDuelBossWarning,
+    // v5.2 スナイプアイテム追加ハンドル
+    SNIPE_SHOT_COUNT: SNIPE_SHOT_COUNT,
+    SNIPE_SPEED_MULT: SNIPE_SPEED_MULT,
+    SNIPE_MAX_BOUNCES: SNIPE_MAX_BOUNCES,
+    SNIPE_FIRE_COOLDOWN: SNIPE_FIRE_COOLDOWN,
+    SNIPE_BOSS_DAMAGE: SNIPE_BOSS_DAMAGE,
+    SNIPE_AIM_DIST1: SNIPE_AIM_DIST1,
+    SNIPE_AIM_DIST2: SNIPE_AIM_DIST2,
+    SNIPE_SPAWN_WEIGHT: SNIPE_SPAWN_WEIGHT,
+    HITSTOP_SNIPE_MS: HITSTOP_SNIPE_MS,
+    snipeSight: snipeSight,
+    pickWeightedItemFromPool: pickWeightedItemFromPool
   };
 
   // 自機カラー・アクセサリー・装備復元・段階解放初期化・初期ステージロード＆ループ開始
