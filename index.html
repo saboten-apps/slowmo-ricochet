@@ -232,14 +232,16 @@
     margin-left: 1px;
   }
 
-  .hud-badge.stage.dm-mode {
+  .hud-badge.stage.dm-mode,
+  .hud-badge.stage.duel-mode {
     color: var(--toy-paper-white);
     background: var(--toy-red);
     border-color: var(--toy-ink);
     box-shadow: inset 0 -2px 0 var(--toy-red-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
   }
 
-  .hud-badge.stage.dm-mode.is-pressed {
+  .hud-badge.stage.dm-mode.is-pressed,
+  .hud-badge.stage.duel-mode.is-pressed {
     box-shadow: inset 0 -1px 0 var(--toy-red-lip), 0 0.5px 0 var(--toy-ink);
   }
 
@@ -802,6 +804,130 @@
     z-index: 6;
   }
 
+  #item-hud.duel-offset {
+    top: 66px;
+  }
+
+  /* v5.1 決闘ステージ専用 ボスHP・フェーズ・攻撃警告プレート（おもちゃ箱スタイル） */
+  #duel-boss-hud {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(300px, calc(100% - 20px));
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 9px 6px;
+    border-radius: var(--um-radius-sm);
+    background: var(--toy-paper-white);
+    border: 2.5px solid var(--toy-ink);
+    border-left: 7px solid var(--toy-red);
+    box-shadow: 4px 4px 0 var(--toy-ink);
+    pointer-events: none;
+    z-index: 7;
+  }
+
+  #duel-boss-hud.active {
+    display: flex;
+  }
+
+  #duel-boss-hud[data-phase="2"] { border-left-color: var(--toy-orange); }
+  #duel-boss-hud[data-phase="3"] { border-left-color: var(--toy-purple); }
+  #duel-boss-hud[data-phase="4"] { border-left-color: var(--toy-ink); background: var(--toy-paper-warm); }
+
+  .duel-boss-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    line-height: 1.2;
+  }
+
+  .duel-boss-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .duel-boss-hp-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--toy-red);
+    flex-shrink: 0;
+  }
+
+  .duel-phase-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: var(--um-radius-tag);
+    border: 1.5px solid var(--toy-ink);
+    background: var(--toy-red);
+    color: var(--toy-paper-white);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #duel-boss-hud[data-phase="2"] .duel-phase-pill { background: var(--toy-orange); color: var(--toy-paper-white); }
+  #duel-boss-hud[data-phase="3"] .duel-phase-pill { background: var(--toy-purple); color: var(--toy-paper-white); }
+  #duel-boss-hud[data-phase="4"] .duel-phase-pill { background: var(--toy-ink); color: var(--toy-yellow); }
+
+  .duel-boss-track {
+    display: flex;
+    gap: 2.5px;
+    width: 100%;
+    height: 9px;
+  }
+
+  .duel-hp-seg {
+    flex: 1 1 0;
+    height: 100%;
+    background: var(--toy-paper-deep);
+    border: 1.5px solid var(--toy-ink);
+    border-radius: 1px;
+  }
+
+  .duel-hp-seg.filled { background: var(--toy-red); }
+  #duel-boss-hud[data-phase="2"] .duel-hp-seg.filled { background: var(--toy-orange); }
+  #duel-boss-hud[data-phase="3"] .duel-hp-seg.filled { background: var(--toy-purple); }
+  #duel-boss-hud[data-phase="4"] .duel-hp-seg.filled { background: var(--toy-yellow); }
+
+  #duel-boss-warn {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+    display: none;
+    padding: 2px 10px;
+    border-radius: var(--um-radius-tag);
+    background: var(--toy-yellow);
+    color: var(--toy-ink);
+    border: 2px solid var(--toy-ink);
+    box-shadow: 3px 3px 0 var(--toy-ink);
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  #duel-boss-warn.active {
+    display: inline-block;
+  }
+
+  #duel-boss-warn.danger {
+    background: var(--toy-red);
+    color: var(--toy-paper-white);
+  }
+
   /* アイテム札：紙白＋黒枠2px＋左原色帯＋ベタ影 */
   .item-pill {
     display: inline-flex;
@@ -946,6 +1072,10 @@
 
   #stage-hint.vs-offset {
     top: 10px;
+  }
+
+  #stage-hint.duel-offset {
+    top: 68px;
   }
 
   /* 初回操作チュートリアル：説明書の「あそびかた」カード（左寄せ・黒枠・ベタ影） */
@@ -1892,7 +2022,7 @@
   }
 
   .umimachi-badge::after {
-    content: 'NO.050';
+    content: 'NO.051';
     margin-left: 2px;
     padding: 2px 4px;
     background: var(--toy-ink);
@@ -2983,6 +3113,43 @@
   .stage-pill-btn.theme-beach::before  { background: var(--toy-cyan); }
   .stage-pill-btn.theme-night::before  { background: var(--toy-purple); }
 
+  .stage-pill-btn.stage-extra {
+    grid-column: 1 / -1;
+    min-height: 46px;
+    padding: 6px 10px 6px 14px;
+  }
+
+  .stage-pill-btn.is-duel::before {
+    background: var(--toy-red);
+  }
+
+  .stage-pill-btn .st-top-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .stage-pill-btn .st-duel-tag {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: var(--um-radius-tag);
+    background: var(--toy-red);
+    color: var(--toy-paper-white);
+    border: 1.5px solid var(--toy-ink);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .stage-pill-btn.selected .st-duel-tag {
+    background: var(--toy-ink);
+    color: var(--toy-yellow);
+  }
+
   .stage-pill-btn.is-pressed {
     transform: translateY(var(--um-press-md));
     box-shadow: inset 0 -1px 0 var(--um-key-lip), 0 0.5px 0 var(--toy-ink);
@@ -4032,7 +4199,7 @@
       <div class="hud-left">
         <button id="hud-stage" class="hud-badge stage" title="タイトル・ステージ選択を開く" aria-label="タイトル・ステージ選択を開く">
           <svg class="um-ico um-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
-          <span id="hud-stage-label">STAGE 1/10</span>
+          <span id="hud-stage-label">STAGE 1/15</span>
           <span class="hud-stage-caret" aria-hidden="true">▾</span>
         </button>
         <span id="hud-hp" class="hud-badge hp" style="display:none;" aria-label="自機HP"></span>
@@ -4069,6 +4236,14 @@
       <canvas id="minimap" width="184" height="240" aria-label="ミニマップ"></canvas>
       <div id="item-hud" aria-label="所持アイテム"></div>
       <div id="cpu-item-hud" aria-label="CPU所持アイテム"></div>
+      <div id="duel-boss-hud" data-phase="1" aria-label="決闘ボス状態">
+        <div class="duel-boss-head">
+          <span class="duel-boss-name"><span id="duel-boss-title">決闘・前哨</span><span id="duel-boss-hp-num" class="duel-boss-hp-num">HP 6/6</span></span>
+          <span id="duel-phase-pill" class="duel-phase-pill">P1 通常射撃</span>
+        </div>
+        <div id="duel-boss-track" class="duel-boss-track"></div>
+        <div id="duel-boss-warn" aria-live="polite"></div>
+      </div>
       <div id="pickup-toast"></div>
       <div id="wave-banner" aria-live="polite">
         <div id="wave-banner-title"></div>
@@ -4203,16 +4378,16 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.0</span>
+          <span class="title-ver-pill">v5.1</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.0</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.1</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
-      <p id="ov-desc">全10面・5テーマの立体リコシェ＋死闘モード＆1vs1スロー対戦（CPU）</p>
+      <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘モード＆1vs1スロー対戦（CPU）</p>
       <div id="ov-unlock-banner" role="status" aria-live="polite">
         <div class="ov-unlock-text">
           <div id="ov-unlock-title" class="ov-unlock-title"></div>
@@ -4293,11 +4468,11 @@
       <!-- ステージタブ -->
       <div id="ov-stage-panel">
         <div id="stage-theme-tabs" role="tablist" aria-label="テーマ選択">
-          <button class="theme-tab-btn selected" data-theme="garden" type="button">庭<span class="th-sub">1-2</span></button>
-          <button class="theme-tab-btn" data-theme="snow" type="button">雪原<span class="th-sub">3-4</span></button>
-          <button class="theme-tab-btn" data-theme="desert" type="button">砂漠<span class="th-sub">5-6</span></button>
-          <button class="theme-tab-btn" data-theme="beach" type="button">海辺<span class="th-sub">7-8</span></button>
-          <button class="theme-tab-btn" data-theme="night" type="button">夜戦<span class="th-sub">9-10</span></button>
+          <button class="theme-tab-btn selected" data-theme="garden" type="button">庭<span class="th-sub">1-2,11</span></button>
+          <button class="theme-tab-btn" data-theme="snow" type="button">雪原<span class="th-sub">3-4,12</span></button>
+          <button class="theme-tab-btn" data-theme="desert" type="button">砂漠<span class="th-sub">5-6,13</span></button>
+          <button class="theme-tab-btn" data-theme="beach" type="button">海辺<span class="th-sub">7-8,14</span></button>
+          <button class="theme-tab-btn" data-theme="night" type="button">夜戦<span class="th-sub">9-10,15</span></button>
         </div>
         <div id="ov-stages" class="stage-pills">
           <button class="stage-pill-btn theme-garden selected" data-stage="0" data-theme="garden" data-short="二層壁" type="button"><span class="st-top"><span class="st-theme">STAGE 1</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">二層壁</span><span class="st-best empty">未クリア</span></span></button>
@@ -4310,6 +4485,11 @@
           <button class="stage-pill-btn theme-beach theme-hidden" data-stage="7" data-theme="beach" data-short="空中ジャンプ湾" type="button"><span class="st-top"><span class="st-theme">STAGE 8</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">空中ジャンプ湾</span><span class="st-best empty">未クリア</span></span></button>
           <button class="stage-pill-btn theme-night theme-hidden" data-stage="8" data-theme="night" data-short="警告線" type="button"><span class="st-top"><span class="st-theme">STAGE 9</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">警告線</span><span class="st-best empty">未クリア</span></span></button>
           <button class="stage-pill-btn theme-night theme-hidden" data-stage="9" data-theme="night" data-short="最終決戦" type="button"><span class="st-top"><span class="st-theme">STAGE 10</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">最終決戦</span><span class="st-best empty">未クリア</span></span></button>
+          <button class="stage-pill-btn theme-garden stage-extra" data-stage="10" data-theme="garden" data-short="鏡面迷宮" type="button"><span class="st-top"><span class="st-theme">STAGE 11</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">鏡面迷宮</span><span class="st-best empty">未クリア</span></span></button>
+          <button class="stage-pill-btn theme-snow stage-extra theme-hidden" data-stage="11" data-theme="snow" data-short="氷鏡要塞" type="button"><span class="st-top"><span class="st-theme">STAGE 12</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">氷鏡要塞</span><span class="st-best empty">未クリア</span></span></button>
+          <button class="stage-pill-btn theme-desert stage-extra is-duel theme-hidden" data-stage="12" data-theme="desert" data-short="決闘・前哨" type="button"><span class="st-top"><span class="st-top-left"><span class="st-theme">STAGE 13</span><span class="st-duel-tag">決闘 1vs1</span></span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">決闘・前哨</span><span class="st-best empty">未クリア</span></span></button>
+          <button class="stage-pill-btn theme-beach stage-extra theme-hidden" data-stage="13" data-theme="beach" data-short="双橋砲台" type="button"><span class="st-top"><span class="st-theme">STAGE 14</span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">双橋砲台</span><span class="st-best empty">未クリア</span></span></button>
+          <button class="stage-pill-btn theme-night stage-extra is-duel theme-hidden" data-stage="14" data-theme="night" data-short="決闘・最終決戦" type="button"><span class="st-top"><span class="st-top-left"><span class="st-theme">STAGE 15</span><span class="st-duel-tag">決闘 1vs1</span></span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">決闘・最終決戦</span><span class="st-best empty">未クリア</span></span></button>
         </div>
         <div id="ov-total-time" class="total-time-banner"></div>
       </div>
@@ -4530,6 +4710,20 @@
   const BOSS_BURST_COUNT = 3;
   const BOSS_BURST_STEP = 0.22;
   const BOSS_BURST_COOLDOWN = 1.75;
+
+  // v5.1 決闘ステージ（Stage 13・15）専用定数
+  const DUEL_PLAYER_MAX_HP = 3;
+  const DUEL_ITEM_FIRST_SPAWN_DELAY = 6.0;
+  const DUEL_ITEM_SPAWN_INTERVAL = 8.5;
+  const DUEL_MAX_GROUND_ITEMS = 2;
+  const DUEL_ITEM_POOL = ['heal', 'heal', 'shield', 'power', 'seeker', 'arc', 'rapid', 'spread', 'sword'];
+  const DUEL_BOSS_SWORD_RANGE = 1.65;
+  const DUEL_BOSS_PHASE_DEFS = {
+    1: { label: '通常射撃', pill: 'P1 通常射撃', warn: '⚠ 照準射撃', hull: 0x991b1b, trim: 0x450a0a, turret: 0xb91c1c, crown: 0xfbbf24, emissive: 0x000000, crownEmissive: 0x92400e, ringHex: 0xfef08a },
+    2: { label: '3連射バースト', pill: 'P2 3連射', warn: '⚠ 3連射バースト！', hull: 0xc2410c, trim: 0x7c2d12, turret: 0xea580c, crown: 0xfde047, emissive: 0x3b1305, crownEmissive: 0xb45309, ringHex: 0xf97316 },
+    3: { label: '散弾バラージ', pill: 'P3 散弾', warn: '⚠ 散弾バラージ！', hull: 0x9d174d, trim: 0x500724, turret: 0xdb2777, crown: 0xf472b6, emissive: 0x4a0522, crownEmissive: 0xbe185d, ringHex: 0xf43f5e },
+    4: { label: '突進＆剣撃', pill: 'P4 突進剣撃', warn: '⚠ 突進斬り！回避せよ！', hull: 0x450a0a, trim: 0x18181b, turret: 0xdc2626, crown: 0xfef08a, emissive: 0x7f1d1d, crownEmissive: 0xd97706, ringHex: 0xef4444 }
+  };
 
   const PLAYER_SPEED = 3.1;
   const PLAYER_BULLET_SPEED = 7.4;
@@ -5493,6 +5687,214 @@
       items: [
         { col: 5, row: 11, type: 'shield' }
       ]
+    },
+    // Stage 11 (庭 3/3・上級) - 強化ガラス＆高架橋＆空中バンク複合迷宮
+    {
+      name: '庭の鏡面迷宮',
+      theme: 'garden',
+      hint: '強化ガラスと高壁の反射回廊！リフト高架橋・空中バンク・ドラム缶連鎖で精鋭部隊を一掃せよ',
+      grid: [
+        '............',
+        '..P..HH..P..',
+        '..G......G..',
+        'HHG..BB..GHH',
+        '............',
+        '..L......L..',
+        '....G..G....',
+        '..P======P..',
+        '..E.H..H.E..',
+        '............',
+        '.H..G..G..H.',
+        '....LLLL....',
+        '..H......H..',
+        '............',
+        '............',
+        '............'
+      ],
+      player: { col: 5, row: 14 },
+      enemies: [
+        { type: 'laser', col: 2, row: 1, elevation: HEIGHT_PLAT },
+        { type: 'laser', col: 9, row: 1, elevation: HEIGHT_PLAT },
+        { type: 'shield', col: 5, row: 2, elevation: 0 },
+        { type: 'chaser', col: 2, row: 6, elevation: 0 },
+        { type: 'chaser', col: 9, row: 6, elevation: 0 }
+      ],
+      drums: [
+        { col: 4, row: 2 },
+        { col: 7, row: 2 },
+        { col: 3, row: 1 },
+        { col: 8, row: 1 },
+        { col: 5, row: 6 }
+      ],
+      airbanks: [
+        { col: 1, row: 5, dir: '^' },
+        { col: 10, row: 5, dir: '^' }
+      ],
+      items: [
+        { col: 5, row: 7, type: 'drone' }
+      ]
+    },
+    // Stage 12 (雪原 3/3・上級) - 氷鏡＆リフト橋＆スロープ・空中バンク要塞
+    {
+      name: '雪原の氷鏡空中要塞',
+      theme: 'snow',
+      hint: '氷壁リコシェ・リフト高架橋・空中バンクの複合要塞！予告レーザーと追跡部隊を立体戦術で制圧せよ',
+      grid: [
+        '.....PP.....',
+        '..G.G..G.G..',
+        '....H..H....',
+        'HHG......GHH',
+        '.....GG.....',
+        '..^......^..',
+        '............',
+        '...P====P...',
+        '...E.BB.E...',
+        '............',
+        '..G..HH..G..',
+        '....L..L....',
+        '.H........H.',
+        '............',
+        '............',
+        '............'
+      ],
+      player: { col: 6, row: 14 },
+      enemies: [
+        { type: 'laser', col: 5, row: 0, elevation: HEIGHT_PLAT },
+        { type: 'laser', col: 1, row: 2, elevation: 0 },
+        { type: 'shield', col: 10, row: 2, elevation: 0 },
+        { type: 'shield', col: 6, row: 3, elevation: 0 },
+        { type: 'chaser', col: 2, row: 6, elevation: 0 },
+        { type: 'chaser', col: 9, row: 6, elevation: 0 }
+      ],
+      drums: [
+        { col: 3, row: 1 },
+        { col: 8, row: 1 },
+        { col: 5, row: 2 },
+        { col: 2, row: 2 },
+        { col: 9, row: 2 }
+      ],
+      airbanks: [
+        { col: 5, row: 6, dir: '^' },
+        { col: 6, row: 6, dir: '^' }
+      ],
+      items: [
+        { col: 5, row: 12, type: 'shield' }
+      ]
+    },
+    // Stage 13 (砂漠 3/3・決闘①) - 強敵1対1 決闘・前哨（自機HP3 vs ボスHP6）
+    {
+      name: '決闘・前哨',
+      theme: 'desert',
+      isDuel: true,
+      playerMaxHp: DUEL_PLAYER_MAX_HP,
+      duelTier: 1,
+      hint: '【決闘 1vs1】自機HP3 vs 強敵ボス(HP6)！HP残量で通常→3連射→散弾→突進剣撃へ変化。予備動作を見切って反撃せよ',
+      grid: [
+        '............',
+        '............',
+        '..H......H..',
+        '............',
+        '............',
+        '....L..L....',
+        '............',
+        '.H........H.',
+        '.H........H.',
+        '............',
+        '....L..L....',
+        '............',
+        '............',
+        '..H......H..',
+        '............',
+        '............'
+      ],
+      player: { col: 5, row: 14 },
+      enemies: [
+        { type: 'boss', col: 5, row: 2, elevation: 0, hp: 6, isDuelBoss: true, duelTier: 1, hpLabel: 'DUEL BOSS' }
+      ],
+      drums: [],
+      airbanks: [],
+      items: []
+    },
+    // Stage 14 (海辺 3/3・上級) - 左右リフト双高架橋＋空中バンク総力戦
+    {
+      name: '海辺の双橋クロスファイア',
+      theme: 'beach',
+      hint: '左右リフト＆双高架橋と空中バンクの総力戦！反射・誘爆・高所射撃を組み合わせて包囲網を突破せよ',
+      grid: [
+        '............',
+        '.P..G..G..P.',
+        '.=..B..B..=.',
+        '.=H......H=.',
+        '.P..G..G..P.',
+        '.E........E.',
+        '.....HH.....',
+        '............',
+        '..L..^...L..',
+        '............',
+        '..H..BB..H..',
+        '............',
+        '...LL..LL...',
+        '............',
+        '............',
+        '............'
+      ],
+      player: { col: 5, row: 14 },
+      enemies: [
+        { type: 'laser', col: 1, row: 1, elevation: HEIGHT_PLAT },
+        { type: 'laser', col: 10, row: 1, elevation: HEIGHT_PLAT },
+        { type: 'shield', col: 5, row: 1, elevation: 0 },
+        { type: 'shield', col: 6, row: 5, elevation: 0 },
+        { type: 'chaser', col: 3, row: 6, elevation: 0 },
+        { type: 'chaser', col: 8, row: 6, elevation: 0 }
+      ],
+      drums: [
+        { col: 3, row: 1 },
+        { col: 8, row: 1 },
+        { col: 5, row: 3 },
+        { col: 6, row: 3 },
+        { col: 4, row: 5 }
+      ],
+      airbanks: [
+        { col: 2, row: 7, dir: '^' },
+        { col: 9, row: 7, dir: '^' }
+      ],
+      items: [
+        { col: 6, row: 12, type: 'shield' }
+      ]
+    },
+    // Stage 15 (夜戦 3/3・決闘②) - 強敵1対1 決闘・最終決戦（自機HP3 vs ボスHP10）
+    {
+      name: '決闘・最終決戦',
+      theme: 'night',
+      isDuel: true,
+      playerMaxHp: DUEL_PLAYER_MAX_HP,
+      duelTier: 2,
+      hint: '【決闘・最終決戦】自機HP3 vs 最強ボス(HP10)！4段階フェーズ（通常→3連射→散弾→突進剣撃）を制し全15面を制覇せよ！',
+      grid: [
+        '............',
+        '............',
+        '..H......H..',
+        '....L..L....',
+        '............',
+        '............',
+        '.H........H.',
+        '.....GG.....',
+        '.....GG.....',
+        '.H........H.',
+        '............',
+        '............',
+        '....L..L....',
+        '..H......H..',
+        '............',
+        '............'
+      ],
+      player: { col: 5, row: 14 },
+      enemies: [
+        { type: 'boss', col: 5, row: 1, elevation: 0, hp: 10, isDuelBoss: true, duelTier: 2, hpLabel: 'FINAL BOSS' }
+      ],
+      drums: [],
+      airbanks: [],
+      items: []
     }
   ];
 
@@ -5855,6 +6257,12 @@
   const minimapCtx = minimapCanvas ? minimapCanvas.getContext('2d') : null;
   const itemHud = document.getElementById('item-hud');
   const cpuItemHud = document.getElementById('cpu-item-hud');
+  const duelBossHud = document.getElementById('duel-boss-hud');
+  const duelBossTitle = document.getElementById('duel-boss-title');
+  const duelBossHpNum = document.getElementById('duel-boss-hp-num');
+  const duelPhasePill = document.getElementById('duel-phase-pill');
+  const duelBossTrack = document.getElementById('duel-boss-track');
+  const duelBossWarn = document.getElementById('duel-boss-warn');
   const pickupToast = document.getElementById('pickup-toast');
   const waveBanner = document.getElementById('wave-banner');
   const waveBannerTitle = document.getElementById('wave-banner-title');
@@ -9471,7 +9879,7 @@
     }
   }
 
-  function createBossEnemyMesh(maxHp) {
+  function createBossEnemyMesh(maxHp, isDuelBoss) {
     const root = new THREE.Group();
 
     // ボス本体を約1.6倍スケールで造形する内側グループ（HPバーはワールド等倍で頭上配置）
@@ -9591,11 +9999,90 @@
 
     attachContactShadow(root, 1.68);
 
+    // v5.1 決闘ボス専用の予備動作リング・突進予告レーン・近接剣
+    if (isDuelBoss) {
+      createTankSwordAssembly(root, turretGroup, true);
+      if (root.userData.swordBladeMat) {
+        root.userData.swordBladeMat.color.setHex(0xfee2e2);
+        root.userData.swordBladeMat.emissive.setHex(0xdc2626);
+        root.userData.swordBladeMat.emissiveIntensity = 0.65;
+      }
+      if (root.userData.swordEdgeMat) {
+        root.userData.swordEdgeMat.color.setHex(0xfef08a);
+      }
+      if (root.userData.swordRangeRingMat) {
+        root.userData.swordRangeRingMat.color.setHex(0xef4444);
+      }
+      if (root.userData.swordArcGuideMat) {
+        root.userData.swordArcGuideMat.color.setHex(0xfef08a);
+      }
+
+      const warnRingMat = new THREE.MeshBasicMaterial({
+        color: 0xfef08a,
+        transparent: true,
+        opacity: 0.0,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const warnRing = new THREE.Mesh(new THREE.RingGeometry(0.68, 0.90, 28), warnRingMat);
+      warnRing.rotation.x = -Math.PI / 2;
+      warnRing.position.y = 0.06;
+      warnRing.visible = false;
+      warnRing.renderOrder = 5;
+      root.add(warnRing);
+
+      const dashLane = new THREE.Group();
+      dashLane.position.y = 0.075;
+      dashLane.visible = false;
+      const laneFillMat = new THREE.MeshBasicMaterial({
+        color: 0xef4444,
+        transparent: true,
+        opacity: 0.34,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const laneFill = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.98), laneFillMat);
+      laneFill.rotation.x = -Math.PI / 2;
+      laneFill.position.set(2.65, 0, 0);
+      laneFill.renderOrder = 4;
+      dashLane.add(laneFill);
+
+      const laneEdgeMat = new THREE.MeshBasicMaterial({
+        color: 0xfef08a,
+        transparent: true,
+        opacity: 0.92,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const edgeL = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.09), laneEdgeMat);
+      edgeL.rotation.x = -Math.PI / 2;
+      edgeL.position.set(2.65, 0.005, -0.49);
+      const edgeR = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.09), laneEdgeMat);
+      edgeR.rotation.x = -Math.PI / 2;
+      edgeR.position.set(2.65, 0.005, 0.49);
+      const laneTip = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.52, 3), laneEdgeMat);
+      laneTip.rotation.z = -Math.PI / 2;
+      laneTip.position.set(5.0, 0.02, 0);
+      dashLane.add(edgeL, edgeR, laneTip);
+      root.add(dashLane);
+
+      root.userData.duelWarnRing = warnRing;
+      root.userData.duelWarnRingMat = warnRingMat;
+      root.userData.duelDashLane = dashLane;
+      root.userData.duelLaneFillMat = laneFillMat;
+      root.userData.duelLaneEdgeMat = laneEdgeMat;
+    }
+
     root.userData.bodyGroup = bodyGroup;
     root.userData.turretGroup = turretGroup;
     root.userData.barrelGroup = barrelGroup;
     root.userData.telegraph = telegraph;
     root.userData.flashMats = flashMats;
+    root.userData.hullMat = hullMat;
+    root.userData.trimMat = trimMat;
+    root.userData.turretMat = turretMat;
+    root.userData.crownMat = crownMat;
+    root.userData.coreMat = coreMat;
     root.userData.hpCanvas = hpCanvas;
     root.userData.hpTex = hpTex;
     root.userData.hpSprite = hpSprite;
@@ -9905,7 +10392,8 @@
     ctx.strokeRect(4, 4, w - 8, h - 8);
 
     // ラベル＆数値
-    const label = enemy.hpLabel || (isCpu ? 'CPU' : (isElite ? '★ ELITE' : (maxHp >= 5 ? 'BOSS' : 'MID BOSS')));
+    const baseLabel = enemy.hpLabel || (isCpu ? 'CPU' : (isElite ? '★ ELITE' : (maxHp >= 5 ? 'BOSS' : 'MID BOSS')));
+    const label = enemy.isDuelBoss ? (baseLabel + ' P' + (enemy.duelPhase || 1)) : baseLabel;
     ctx.fillStyle = isCpu ? '#f5d0fe' : (isElite ? '#fde047' : '#fef08a');
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
@@ -9961,6 +10449,146 @@
         if (item.mat.emissive && item.emissive !== null) item.mat.emissive.setHex(item.emissive);
       }
     }
+  }
+
+  // =========================================================
+  // v5.1 決闘ステージ・ボスフェーズ管理＆HUD更新
+  // =========================================================
+  function isCurrentStageDuel() {
+    if (state.gameMode !== 'stage') return false;
+    const def = STAGES[state.stageIndex];
+    return !!(def && def.isDuel);
+  }
+
+  function getDuelBoss() {
+    for (let i = 0; i < state.enemies.length; i++) {
+      const e = state.enemies[i];
+      if (e && e.isDuelBoss) return e;
+    }
+    return null;
+  }
+
+  function getDuelBossPhase(hp, maxHp) {
+    const m = Math.max(1, maxHp || 6);
+    const cur = Math.max(0, hp || 0);
+    const ratio = cur / m;
+    if (ratio > 0.75) return 1;
+    if (ratio > 0.50) return 2;
+    if (ratio > 0.25) return 3;
+    return 4;
+  }
+
+  function applyDuelBossPhaseVisuals(enemy) {
+    if (!enemy || !enemy.isDuelBoss || !enemy.mesh || !enemy.mesh.userData) return;
+    const phase = enemy.duelPhase || 1;
+    const pDef = DUEL_BOSS_PHASE_DEFS[phase] || DUEL_BOSS_PHASE_DEFS[1];
+    const ud = enemy.mesh.userData;
+    if (ud.flashMats && ud.flashMats.length >= 4) {
+      ud.flashMats[0].color = pDef.hull;
+      ud.flashMats[0].emissive = pDef.emissive;
+      ud.flashMats[1].color = pDef.trim;
+      ud.flashMats[1].emissive = 0x000000;
+      ud.flashMats[2].color = pDef.turret;
+      ud.flashMats[2].emissive = pDef.emissive;
+      ud.flashMats[3].color = pDef.crown;
+      ud.flashMats[3].emissive = pDef.crownEmissive;
+    }
+    if (enemy.hitFlashTimer <= 0) {
+      applyBossFlash(enemy, false);
+    }
+    if (ud.coreMat) {
+      ud.coreMat.color.setHex(pDef.ringHex);
+    }
+    if (ud.duelWarnRingMat) {
+      ud.duelWarnRingMat.color.setHex(pDef.ringHex);
+    }
+    enemy.hasSword = phase >= 4;
+    updateTankSwordVisuals(enemy, true, 0.016);
+  }
+
+  function setDuelBossWarning(text, isDanger) {
+    if (!duelBossWarn) return;
+    if (!text) {
+      duelBossWarn.textContent = '';
+      duelBossWarn.classList.remove('active', 'danger');
+      return;
+    }
+    duelBossWarn.textContent = text;
+    duelBossWarn.classList.add('active');
+    duelBossWarn.classList.toggle('danger', !!isDanger);
+  }
+
+  function updateDuelBossHUD() {
+    const isDuel = isCurrentStageDuel() && state.mode === 'playing';
+    if (stageHint) {
+      stageHint.classList.toggle('duel-offset', isDuel);
+    }
+    if (itemHud) {
+      itemHud.classList.toggle('duel-offset', isDuel);
+    }
+    if (!duelBossHud) return;
+    if (!isDuel) {
+      duelBossHud.classList.remove('active');
+      setDuelBossWarning('', false);
+      return;
+    }
+    const boss = getDuelBoss();
+    const def = STAGES[state.stageIndex];
+    if (!boss) {
+      duelBossHud.classList.remove('active');
+      setDuelBossWarning('', false);
+      return;
+    }
+    const phase = boss.duelPhase || getDuelBossPhase(boss.hp, boss.maxHp);
+    const pDef = DUEL_BOSS_PHASE_DEFS[phase] || DUEL_BOSS_PHASE_DEFS[1];
+    const maxHp = Math.max(1, boss.maxHp || 6);
+    const hp = boss.alive ? Math.max(0, Math.min(maxHp, boss.hp)) : 0;
+
+    duelBossHud.classList.add('active');
+    duelBossHud.setAttribute('data-phase', String(phase));
+    if (duelBossTitle) duelBossTitle.textContent = (def && def.name) || '決闘ボス';
+    if (duelBossHpNum) duelBossHpNum.textContent = 'HP ' + hp + '/' + maxHp;
+    if (duelPhasePill) duelPhasePill.textContent = pDef.pill;
+    if (duelBossTrack) {
+      let segs = '';
+      for (let i = 0; i < maxHp; i++) {
+        segs += '<span class="duel-hp-seg' + (i < hp ? ' filled' : '') + '"></span>';
+      }
+      duelBossTrack.innerHTML = segs;
+    }
+    if (!boss.alive) {
+      setDuelBossWarning('', false);
+    }
+  }
+
+  function syncDuelBossPhase(enemy, announce) {
+    if (!enemy || !enemy.isDuelBoss) return 1;
+    const prevPhase = enemy.duelPhase || 1;
+    const nextPhase = getDuelBossPhase(enemy.hp, enemy.maxHp);
+    enemy.duelPhase = nextPhase;
+    applyDuelBossPhaseVisuals(enemy);
+    updateBossHpBar(enemy);
+    updateDuelBossHUD();
+    if (announce && enemy.alive && nextPhase > prevPhase) {
+      const pDef = DUEL_BOSS_PHASE_DEFS[nextPhase] || DUEL_BOSS_PHASE_DEFS[1];
+      // 攻撃状態をリセットして新フェーズの予備動作へスムーズに移行
+      enemy.duelState = 'idle';
+      enemy.duelStateTimer = 0.55;
+      enemy.burstRemaining = 0;
+      enemy.duelCycleCount = 0;
+      if (enemy.mesh && enemy.mesh.userData) {
+        if (enemy.mesh.userData.duelDashLane) enemy.mesh.userData.duelDashLane.visible = false;
+        if (enemy.mesh.userData.duelWarnRing) enemy.mesh.userData.duelWarnRing.visible = false;
+        if (enemy.mesh.userData.telegraph) enemy.mesh.userData.telegraph.material.opacity = 0;
+      }
+      setDuelBossWarning('', false);
+      sfx.bossWarn();
+      spawnRing(enemy.x, (enemy.y || 0) + 0.1, enemy.z, pDef.ringHex, 2.5, 0.45);
+      spawnParticles(enemy.x, (enemy.y || 0) + 0.7, enemy.z, pDef.ringHex, 18, 4.2, false);
+      triggerShake(0.24, 0.2);
+      showWaveBanner('PHASE ' + nextPhase, pDef.label + 'モードへ移行！', 'boss', 1800);
+    }
+    return nextPhase;
   }
 
   // =========================================================
@@ -10741,13 +11369,17 @@
     const saved = loadUnlocks();
     if (saved) {
       state.unlocks = saved;
-      // クリア済みベストタイムとの整合も保証
+      // クリア済みベストタイムとの整合も保証（全15ステージ対応）
       const times = loadBestTimes();
       let changed = false;
-      if (times['0'] > 0 && !state.unlocks.firstLaunchDone) { state.unlocks.firstLaunchDone = true; changed = true; }
-      if (times['1'] > 0 && !state.unlocks.custom) { state.unlocks.custom = true; changed = true; }
-      if (times['3'] > 0 && !state.unlocks.versus) { state.unlocks.versus = true; changed = true; }
-      if (times['5'] > 0 && !state.unlocks.deathmatch) { state.unlocks.deathmatch = true; changed = true; }
+      let highestCleared = -1;
+      for (let i = 0; i < STAGES.length; i++) {
+        if (times[String(i)] > 0) highestCleared = i;
+      }
+      if (highestCleared >= 0 && !state.unlocks.firstLaunchDone) { state.unlocks.firstLaunchDone = true; changed = true; }
+      if (highestCleared >= UNLOCK_DEFS.custom.stageIndex && !state.unlocks.custom) { state.unlocks.custom = true; changed = true; }
+      if (highestCleared >= UNLOCK_DEFS.versus.stageIndex && !state.unlocks.versus) { state.unlocks.versus = true; changed = true; }
+      if (highestCleared >= UNLOCK_DEFS.deathmatch.stageIndex && !state.unlocks.deathmatch) { state.unlocks.deathmatch = true; changed = true; }
       if (changed) saveUnlocks();
       return state.unlocks;
     }
@@ -10876,7 +11508,7 @@
     const keys = ['custom', 'versus', 'deathmatch'];
     for (let i = 0; i < keys.length; i++) {
       const def = UNLOCK_DEFS[keys[i]];
-      if (idx === def.stageIndex && !state.unlocks[def.key]) {
+      if (idx >= def.stageIndex && !state.unlocks[def.key]) {
         state.unlocks[def.key] = true;
         newlyUnlocked.push(def);
         dirty = true;
@@ -11145,7 +11777,8 @@
     state.slowActive = false;
     state.zoomBlend = 0;
     state.stageTime = 0;
-    state.stageItemSpawnTimer = STAGE_ITEM_FIRST_SPAWN_DELAY;
+    const isDuelStage = !!(def && def.isDuel);
+    state.stageItemSpawnTimer = isDuelStage ? DUEL_ITEM_FIRST_SPAWN_DELAY : STAGE_ITEM_FIRST_SPAWN_DELAY;
     state.stageClearedRecorded = false;
     state.lastClearTime = null;
     state.lastBestTime = null;
@@ -11324,11 +11957,12 @@
       spawnItem(it.type, iPos.x, iPos.z, itY);
     }
 
-    // プレイヤー生成
+    // プレイヤー生成（決闘ステージ13・15のみHP3）
     const pPos = gridToWorld(def.player.col, def.player.row);
     const pMesh = createPlayerTankMesh();
     pMesh.position.set(pPos.x, 0, pPos.z);
     entityGroup.add(pMesh);
+    const playerMaxHp = (isDuelStage && def.playerMaxHp) ? def.playerMaxHp : 1;
     state.player = {
       id: nextEntityId++,
       x: pPos.x,
@@ -11350,8 +11984,8 @@
       lastDroneHudDeci: -1,
       hasShield: state.activeSubEquip === 'shield',
       shieldInvuln: 0,
-      hp: 1,
-      maxHp: 1,
+      hp: playerMaxHp,
+      maxHp: playerMaxHp,
       damageInvuln: 0,
       hasSword: state.activeSubEquip === 'sword',
       swordCooldown: 0,
@@ -11379,10 +12013,11 @@
       const ed = def.enemies[i];
       const ePos = gridToWorld(ed.col, ed.row);
       const isBoss = ed.type === 'boss';
+      const isDuelBoss = !!(isBoss && ed.isDuelBoss);
       const maxHp = ed.hp || (isBoss ? BOSS_DEFAULT_HP : 1);
       let eMesh;
       if (isBoss) {
-        eMesh = createBossEnemyMesh(maxHp);
+        eMesh = createBossEnemyMesh(maxHp, isDuelBoss);
       } else if (ed.type === 'shield') {
         eMesh = createShieldEnemyMesh();
       } else if (ed.type === 'chaser') {
@@ -11406,7 +12041,23 @@
         id: nextEntityId++,
         type: ed.type,
         isElite: false,
-        hpLabel: null,
+        isDuelBoss: isDuelBoss,
+        duelTier: ed.duelTier || (def.duelTier || 1),
+        duelPhase: isDuelBoss ? getDuelBossPhase(maxHp, maxHp) : 1,
+        duelState: 'idle',
+        duelStateTimer: isDuelBoss ? 1.1 : 0,
+        duelAttackKind: 'single',
+        duelCycleCount: 0,
+        duelDashAngle: initAngle,
+        duelDashTrailTimer: 0,
+        hasSword: false,
+        swordTime: 0,
+        swordDuration: 0,
+        swordCooldown: 0,
+        swordInvuln: 0,
+        swordAngle: initAngle,
+        swordHitPlayer: false,
+        hpLabel: ed.hpLabel || null,
         radius: isBoss ? BOSS_RADIUS : TANK_RADIUS,
         speedMult: 1.0,
         fireRateMult: 1.0,
@@ -11442,7 +12093,9 @@
       if (eMesh.userData.bodyGroup) {
         eMesh.userData.bodyGroup.rotation.y = -enemy.bodyAngle;
       }
-      if (isBoss) {
+      if (isDuelBoss) {
+        syncDuelBossPhase(enemy, false);
+      } else if (isBoss) {
         updateBossHpBar(enemy);
       }
       state.enemies.push(enemy);
@@ -11459,12 +12112,17 @@
     updateSwordHUD();
     syncOverlay();
     if (startPlaying) {
-      showWaveBanner('STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name, 'stage', 2500);
+      if (isDuelStage) {
+        sfx.bossWarn();
+        showWaveBanner('DUEL STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name + '（HP3 vs BOSS HP' + (def.enemies[0] ? def.enemies[0].hp : 6) + '）', 'boss', 2600);
+      } else {
+        showWaveBanner('STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name, 'stage', 2500);
+      }
       if (state.stageIndex === 0 && state.firstLaunchStage1Run && !state.unlocks.tutorialDone) {
         startControlTutorial();
       } else {
         hideControlTutorial();
-        showStageHint(def.hint, 3500);
+        showStageHint(def.hint, isDuelStage ? 4200 : 3500);
       }
     } else {
       hideControlTutorial();
@@ -12548,12 +13206,29 @@
 
   function spawnStageItem(typeOverride) {
     if (state.gameMode !== 'stage') return null;
-    if (state.items.length >= STAGE_MAX_GROUND_ITEMS) return null;
+    const isDuel = isCurrentStageDuel();
+    const maxItems = isDuel ? DUEL_MAX_GROUND_ITEMS : STAGE_MAX_GROUND_ITEMS;
+    if (state.items.length >= maxItems) return null;
     const tile = findStageItemSpawnTile();
     if (!tile) return null;
-    const type = (typeOverride && ITEM_META[typeOverride])
-      ? typeOverride
-      : STAGE_ITEM_POOL[Math.floor(Math.random() * STAGE_ITEM_POOL.length)];
+    let type = (typeOverride && ITEM_META[typeOverride]) ? typeOverride : null;
+    if (!type) {
+      if (isDuel) {
+        const p = state.player;
+        const hasGroundHeal = state.items.some(function (it) { return it.type === 'heal'; });
+        const needsHeal = !!(p && p.alive && (p.hp || 1) < (p.maxHp || 1));
+        if (needsHeal && !hasGroundHeal && Math.random() < 0.42) {
+          type = 'heal';
+        } else {
+          const pool = hasGroundHeal
+            ? DUEL_ITEM_POOL.filter(function (k) { return k !== 'heal'; })
+            : DUEL_ITEM_POOL;
+          type = pool[Math.floor(Math.random() * pool.length)];
+        }
+      } else {
+        type = STAGE_ITEM_POOL[Math.floor(Math.random() * STAGE_ITEM_POOL.length)];
+      }
+    }
     const it = spawnItem(type, tile.x, tile.z, 0, true);
     if (it) it.spawnAnim = 0.36;
     const meta = getItemMeta(type);
@@ -12566,14 +13241,17 @@
   function updateStageItemSpawning(rawDt) {
     if (state.gameMode !== 'stage' || state.mode !== 'playing') return;
     if (state.finalSlowTimer > 0) return;
-    if (state.items.length >= STAGE_MAX_GROUND_ITEMS) {
-      state.stageItemSpawnTimer = STAGE_ITEM_SPAWN_INTERVAL;
+    const isDuel = isCurrentStageDuel();
+    const maxItems = isDuel ? DUEL_MAX_GROUND_ITEMS : STAGE_MAX_GROUND_ITEMS;
+    const interval = isDuel ? DUEL_ITEM_SPAWN_INTERVAL : STAGE_ITEM_SPAWN_INTERVAL;
+    if (state.items.length >= maxItems) {
+      state.stageItemSpawnTimer = interval;
       return;
     }
     state.stageItemSpawnTimer = Math.max(0, (state.stageItemSpawnTimer || 0) - rawDt);
     if (state.stageItemSpawnTimer <= 0) {
       spawnStageItem();
-      state.stageItemSpawnTimer = STAGE_ITEM_SPAWN_INTERVAL;
+      state.stageItemSpawnTimer = interval;
     }
   }
 
@@ -13665,7 +14343,7 @@
     if (state.gameMode === 'versus') {
       if (hudStageLabel) hudStageLabel.textContent = 'VS R' + state.vs.round;
       else hudStage.textContent = 'VS R' + state.vs.round;
-      hudStage.classList.remove('dm-mode');
+      hudStage.classList.remove('dm-mode', 'duel-mode');
       hudStage.classList.add('vs-mode');
       if (hudHp) {
         const p = state.player;
@@ -13678,6 +14356,7 @@
         hudHp.innerHTML = heartsHtml;
         hudHp.style.display = 'inline-flex';
       }
+      hudEnemies.style.display = '';
       hudEnemies.textContent = state.vs.playerWins + ' - ' + state.vs.cpuWins;
       hudEnemies.classList.add('vs-score');
       if (hudCpuHp) {
@@ -13695,7 +14374,7 @@
     } else if (state.gameMode === 'deathmatch') {
       if (hudStageLabel) hudStageLabel.textContent = 'WAVE ' + state.dm.wave;
       else hudStage.textContent = 'WAVE ' + state.dm.wave;
-      hudStage.classList.remove('vs-mode');
+      hudStage.classList.remove('vs-mode', 'duel-mode');
       hudStage.classList.add('dm-mode');
       if (hudHp) {
         const p = state.player;
@@ -13708,6 +14387,7 @@
         hudHp.innerHTML = heartsHtml;
         hudHp.style.display = 'inline-flex';
       }
+      hudEnemies.style.display = '';
       hudEnemies.textContent = '残敵 ' + aliveCount;
       hudEnemies.classList.remove('vs-score');
       if (hudCpuHp) hudCpuHp.style.display = 'none';
@@ -13717,18 +14397,38 @@
       }
     } else {
       const stageTxt = 'STAGE ' + (state.stageIndex + 1) + '/' + STAGES.length;
+      const isDuel = isCurrentStageDuel();
       if (hudStageLabel) hudStageLabel.textContent = stageTxt;
       else hudStage.textContent = stageTxt;
       hudStage.classList.remove('dm-mode', 'vs-mode');
+      hudStage.classList.toggle('duel-mode', isDuel);
       hudEnemies.classList.remove('vs-score');
-      if (hudHp) hudHp.style.display = 'none';
+      if (isDuel) {
+        if (hudHp) {
+          const p = state.player;
+          const maxHp = (p && p.maxHp) || DUEL_PLAYER_MAX_HP;
+          const hp = p && p.alive ? Math.max(0, Math.min(maxHp, p.hp)) : 0;
+          let heartsHtml = '';
+          for (let i = 0; i < maxHp; i++) {
+            heartsHtml += '<span class="' + (i < hp ? 'heart-on' : 'heart-off') + '">♥</span>';
+          }
+          hudHp.innerHTML = heartsHtml;
+          hudHp.style.display = 'inline-flex';
+        }
+        // 決闘ステージは専用ボスHPプレートを表示するため上段の残敵枠は非表示にしてタイム表示領域を確保
+        hudEnemies.style.display = 'none';
+      } else {
+        if (hudHp) hudHp.style.display = 'none';
+        hudEnemies.style.display = '';
+        hudEnemies.textContent = '残敵 ' + aliveCount;
+      }
       if (hudCpuHp) hudCpuHp.style.display = 'none';
       if (hudKills) hudKills.style.display = 'none';
-      hudEnemies.textContent = '残敵 ' + aliveCount;
       stagePillBtns.forEach(function (btn, idx) {
         btn.classList.toggle('selected', idx === state.stageIndex);
       });
     }
+    updateDuelBossHUD();
     updateItemHUD();
     updateVersusReloadHUD();
   }
@@ -13839,7 +14539,7 @@
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.0';
+    const themeTagText = theme.label + ' / v5.1';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -14288,10 +14988,12 @@
       overlay.classList.remove('title-mode');
       closeEquipDrawer();
       closeHelpModal();
+      updateDuelBossHUD();
       return;
     }
     hideStageHint();
     hideControlTutorial();
+    updateDuelBossHUD();
     overlay.classList.remove('hidden');
     overlay.classList.toggle('title-mode', isTitle);
     if (!isTitle) {
@@ -14311,9 +15013,9 @@
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.0';
+      ovTag.textContent = '3D DIORAMA v5.1';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
-      ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ＋死闘＆1vs1スロー対戦';
+      ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘＆1vs1スロー対戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
       state.titleTab = curTab;
       if (overlayCard) overlayCard.setAttribute('data-active-tab', curTab);
@@ -15758,9 +16460,14 @@
       enemy.damageInvuln = VS_CPU_HIT_INVULN;
     }
     applyBossFlash(enemy, true);
-    updateBossHpBar(enemy);
-    if (enemy.isVersusCpu) {
+    if (enemy.isDuelBoss) {
+      syncDuelBossPhase(enemy, true);
       updateHUD();
+    } else {
+      updateBossHpBar(enemy);
+      if (enemy.isVersusCpu) {
+        updateHUD();
+      }
     }
     sfx.bossHit();
     spawnParticles(enemy.x, enemy.y + 0.65, enemy.z, 0xfef08a, 10, 3.8, false);
@@ -15782,6 +16489,9 @@
     }
     spawnFlyingTurret(enemy);
     entityGroup.remove(enemy.mesh);
+    if (enemy.isDuelBoss) {
+      setDuelBossWarning('', false);
+    }
     if (enemy.type === 'boss') {
       // ボス撃破：大きめの爆発演出
       sfx.drumExplosion();
@@ -15868,7 +16578,7 @@
       updateItemHUD();
       return false;
     }
-    if ((state.gameMode === 'deathmatch' || state.gameMode === 'versus') && (p.hp || 1) > 1) {
+    if ((state.gameMode === 'deathmatch' || state.gameMode === 'versus' || (p.maxHp || 1) > 1) && (p.hp || 1) > 1) {
       p.hp = Math.max(0, p.hp - 1);
       p.damageInvuln = state.gameMode === 'versus' ? VS_HIT_INVULN : DM_HIT_INVULN;
       sfx.playerHit();
@@ -17736,6 +18446,328 @@
     updatePlayerHeadlight();
   }
 
+  // =========================================================
+  // v5.1 決闘ステージ専用ボスAI（HP残量で4フェーズ変化＋予備動作警告）
+  // Phase 1: 通常射撃 / Phase 2: 3連射 / Phase 3: 散弾 / Phase 4: 突進＆剣撃
+  // =========================================================
+  function fireDuelBossBullet(e, angle, speedMult) {
+    const muzzleDist = 0.54 * BOSS_SCALE;
+    const muzzleX = e.x + Math.cos(angle) * muzzleDist;
+    const muzzleZ = e.z + Math.sin(angle) * muzzleDist;
+    spawnBullet({
+      fromPlayer: false,
+      ownerId: e.id,
+      x: muzzleX,
+      z: muzzleZ,
+      startY: BULLET_Y,
+      angle: angle,
+      speed: ENEMY_BULLET_SPEED * (speedMult || 1.06),
+      maxBounces: ENEMY_MAX_BOUNCES,
+      ignorePlatformTile: null
+    });
+  }
+
+  function updateDuelBoss(e, dt, p, eRad) {
+    const ud = (e.mesh && e.mesh.userData) || {};
+    const phase = e.duelPhase || getDuelBossPhase(e.hp, e.maxHp);
+    const pDef = DUEL_BOSS_PHASE_DEFS[phase] || DUEL_BOSS_PHASE_DEFS[1];
+    const tier = e.duelTier || 1;
+    const toPlayerAngle = Math.atan2(p.z - e.z, p.x - e.x);
+    const dxP = p.x - e.x;
+    const dzP = p.z - e.z;
+    const distP = Math.hypot(dxP, dzP) || 0.001;
+    const ux = dxP / distP;
+    const uz = dzP / distP;
+    const px = -uz;
+    const pz = ux;
+
+    if (e.swordTime > 0) e.swordTime = Math.max(0, e.swordTime - dt);
+    if (e.swordCooldown > 0) e.swordCooldown = Math.max(0, e.swordCooldown - dt);
+
+    const baseSpd = BOSS_MOVE_SPEED * (tier >= 2 ? 1.15 : 1.0) * (1 + (phase - 1) * 0.09);
+
+    function strafeMove(spdScale) {
+      e.patrolPhase += dt * (0.95 + phase * 0.14);
+      const strafeDir = Math.sin(e.patrolPhase);
+      const spd = baseSpd * (spdScale !== undefined ? spdScale : 1.0);
+      let mvX = 0;
+      let mvZ = 0;
+      const maxD = phase >= 4 ? 4.4 : 5.4;
+      const minD = phase >= 4 ? 2.4 : 3.2;
+      if (distP > maxD) {
+        mvX = (ux * 0.90 + px * strafeDir * 0.32) * spd;
+        mvZ = (uz * 0.90 + pz * strafeDir * 0.32) * spd;
+      } else if (distP < minD) {
+        mvX = (-ux * 0.68 + px * strafeDir * 0.50) * spd;
+        mvZ = (-uz * 0.68 + pz * strafeDir * 0.50) * spd;
+      } else {
+        mvX = px * strafeDir * spd * 0.68;
+        mvZ = pz * strafeDir * spd * 0.68;
+      }
+      e.x += mvX * dt;
+      e.z += mvZ * dt;
+      resolveTankWalls(e, eRad);
+      const mvSpd = Math.hypot(mvX, mvZ);
+      const targetBodyAng = mvSpd > 0.15 ? Math.atan2(mvZ, mvX) : e.turretAngle;
+      e.bodyAngle += normAngle(targetBodyAng - e.bodyAngle) * Math.min(1, dt * 4.2);
+    }
+
+    if (e.duelState === 'idle') {
+      const turnRate = (1.95 + phase * 0.25) * (tier >= 2 ? 1.1 : 1.0);
+      const diff = normAngle(toPlayerAngle - e.turretAngle);
+      e.turretAngle += Math.max(-turnRate * dt, Math.min(turnRate * dt, diff));
+      strafeMove(1.0);
+
+      if (ud.duelDashLane) ud.duelDashLane.visible = false;
+      if (ud.duelWarnRing) ud.duelWarnRing.visible = false;
+      if (ud.telegraph) ud.telegraph.material.opacity = 0;
+      setDuelBossWarning('', false);
+
+      e.duelStateTimer -= dt;
+      if (e.duelStateTimer <= 0) {
+        if (phase === 1) {
+          e.duelAttackKind = (tier >= 2 && e.duelCycleCount % 2 === 1) ? 'twin' : 'single';
+          e.duelState = 'windup';
+          e.duelStateTimer = tier >= 2 ? 0.44 : 0.50;
+          if (ud.duelWarnRing) ud.duelWarnRing.visible = true;
+          setDuelBossWarning(pDef.warn, false);
+        } else if (phase === 2) {
+          e.duelAttackKind = 'burst';
+          e.duelState = 'windup';
+          e.duelStateTimer = tier >= 2 ? 0.50 : 0.58;
+          if (ud.duelWarnRing) ud.duelWarnRing.visible = true;
+          setDuelBossWarning('⚠ 3連射バースト！', false);
+        } else if (phase === 3) {
+          e.duelAttackKind = 'spread';
+          e.duelState = 'windup';
+          e.duelStateTimer = tier >= 2 ? 0.56 : 0.64;
+          if (ud.duelWarnRing) ud.duelWarnRing.visible = true;
+          setDuelBossWarning('⚠ 散弾バラージ！', true);
+        } else {
+          if (e.duelCycleCount % 2 === 0) {
+            e.duelAttackKind = 'dash_slash';
+            e.duelState = 'dash_charge';
+            e.duelStateTimer = tier >= 2 ? 0.66 : 0.74;
+            e.duelDashAngle = toPlayerAngle;
+            if (ud.duelDashLane) {
+              ud.duelDashLane.visible = true;
+              ud.duelDashLane.rotation.y = -e.duelDashAngle;
+            }
+            if (ud.duelWarnRing) ud.duelWarnRing.visible = true;
+            setDuelBossWarning('⚠ 突進斬り構え！', true);
+            sfx.bossWarn();
+          } else {
+            e.duelAttackKind = 'spread';
+            e.duelState = 'windup';
+            e.duelStateTimer = tier >= 2 ? 0.52 : 0.60;
+            if (ud.duelWarnRing) ud.duelWarnRing.visible = true;
+            setDuelBossWarning('⚠ 散弾バラージ！', true);
+          }
+        }
+        e.duelCycleCount = (e.duelCycleCount || 0) + 1;
+      }
+    } else if (e.duelState === 'windup') {
+      // 予備動作の終盤0.18秒は照準をほぼ固定してプレイヤーが回避できるようにする
+      const trackFactor = e.duelStateTimer > 0.18 ? 2.2 : 0.25;
+      const diff = normAngle(toPlayerAngle - e.turretAngle);
+      e.turretAngle += Math.max(-trackFactor * dt, Math.min(trackFactor * dt, diff));
+      strafeMove(0.32);
+
+      if (ud.duelDashLane) ud.duelDashLane.visible = false;
+      if (ud.telegraph) {
+        ud.telegraph.material.opacity = 0.62 + Math.sin(state.elapsed * 34) * 0.34;
+      }
+      if (ud.duelWarnRing) {
+        ud.duelWarnRing.visible = true;
+        const pulse = 0.96 + Math.sin(state.elapsed * 26) * 0.14;
+        ud.duelWarnRing.scale.setScalar(pulse);
+        if (ud.duelWarnRingMat) ud.duelWarnRingMat.opacity = 0.78;
+      }
+      const warnTxt = e.duelAttackKind === 'spread'
+        ? '⚠ 散弾バラージ！'
+        : (e.duelAttackKind === 'burst' ? '⚠ 3連射バースト！' : pDef.warn);
+      setDuelBossWarning(warnTxt, phase >= 3);
+
+      e.duelStateTimer -= dt;
+      if (e.duelStateTimer <= 0) {
+        if (e.duelAttackKind === 'single') {
+          fireDuelBossBullet(e, e.turretAngle, tier >= 2 ? 1.12 : 1.06);
+          sfx.enemyFire();
+          triggerBarrelRecoil(e);
+          e.duelState = 'idle';
+          e.duelStateTimer = tier >= 2 ? 1.05 : 1.25;
+        } else if (e.duelAttackKind === 'twin') {
+          fireDuelBossBullet(e, e.turretAngle - 0.08, 1.10);
+          fireDuelBossBullet(e, e.turretAngle + 0.08, 1.10);
+          sfx.enemyFire();
+          triggerBarrelRecoil(e);
+          e.duelState = 'idle';
+          e.duelStateTimer = 1.15;
+        } else if (e.duelAttackKind === 'burst') {
+          e.duelState = 'burst';
+          e.burstRemaining = BOSS_BURST_COUNT;
+          e.burstShotIndex = 0;
+          e.burstIntervalTimer = 0;
+        } else if (e.duelAttackKind === 'spread') {
+          const fanOffsets = [-0.38, -0.19, 0, 0.19, 0.38];
+          const spdM = tier >= 2 ? 1.08 : 1.02;
+          for (let fi = 0; fi < fanOffsets.length; fi++) {
+            fireDuelBossBullet(e, e.turretAngle + fanOffsets[fi], spdM);
+          }
+          sfx.enemyFire();
+          triggerBarrelRecoil(e);
+          spawnParticles(
+            e.x + Math.cos(e.turretAngle) * 0.85,
+            BULLET_Y,
+            e.z + Math.sin(e.turretAngle) * 0.85,
+            pDef.ringHex,
+            10,
+            3.2,
+            false
+          );
+          if (ud.duelWarnRing) ud.duelWarnRing.visible = false;
+          if (ud.telegraph) ud.telegraph.material.opacity = 0;
+          setDuelBossWarning('', false);
+          e.duelState = 'recover';
+          e.duelStateTimer = tier >= 2 ? 0.85 : 1.0;
+        }
+      }
+    } else if (e.duelState === 'burst') {
+      const diff = normAngle(toPlayerAngle - e.turretAngle);
+      e.turretAngle += Math.max(-1.1 * dt, Math.min(1.1 * dt, diff));
+      strafeMove(0.45);
+      if (ud.telegraph) ud.telegraph.material.opacity = 0.85;
+      e.burstIntervalTimer -= dt;
+      if (e.burstIntervalTimer <= 0 && e.burstRemaining > 0) {
+        const spreadOffsets = [-0.08, 0, 0.08];
+        const shotAngle = e.turretAngle + spreadOffsets[e.burstShotIndex % spreadOffsets.length];
+        fireDuelBossBullet(e, shotAngle, tier >= 2 ? 1.12 : 1.06);
+        sfx.enemyFire();
+        triggerBarrelRecoil(e);
+        e.burstShotIndex++;
+        e.burstRemaining--;
+        if (e.burstRemaining > 0) {
+          e.burstIntervalTimer = tier >= 2 ? 0.18 : 0.21;
+        } else {
+          if (ud.duelWarnRing) ud.duelWarnRing.visible = false;
+          if (ud.telegraph) ud.telegraph.material.opacity = 0;
+          setDuelBossWarning('', false);
+          e.duelState = 'idle';
+          e.duelStateTimer = tier >= 2 ? 1.12 : 1.32;
+        }
+      }
+    } else if (e.duelState === 'dash_charge') {
+      // 前半は追尾、最後の0.30秒は突進方向を完全固定（横移動で回避可能）
+      const locked = e.duelStateTimer <= 0.30;
+      if (!locked) {
+        const diff = normAngle(toPlayerAngle - e.duelDashAngle);
+        e.duelDashAngle += Math.max(-2.8 * dt, Math.min(2.8 * dt, diff));
+      }
+      e.turretAngle = e.duelDashAngle;
+      e.bodyAngle = e.duelDashAngle;
+
+      if (ud.duelDashLane) {
+        ud.duelDashLane.visible = true;
+        ud.duelDashLane.rotation.y = -e.duelDashAngle;
+        if (ud.duelLaneFillMat) {
+          ud.duelLaneFillMat.opacity = locked
+            ? (0.48 + Math.sin(state.elapsed * 44) * 0.22)
+            : 0.28;
+        }
+      }
+      if (ud.duelWarnRing) {
+        ud.duelWarnRing.visible = true;
+        ud.duelWarnRing.scale.setScalar(1.04 + Math.sin(state.elapsed * 38) * 0.18);
+        if (ud.duelWarnRingMat) ud.duelWarnRingMat.opacity = 0.92;
+      }
+      if (ud.telegraph) ud.telegraph.material.opacity = 0.92;
+      setDuelBossWarning(locked ? '⚠ 突進斬り！今すぐ回避！' : '⚠ 突進斬り構え！', true);
+
+      e.duelStateTimer -= dt;
+      if (e.duelStateTimer <= 0) {
+        e.duelState = 'dash';
+        e.duelStateTimer = tier >= 2 ? 0.46 : 0.42;
+        e.duelDashTrailTimer = 0;
+        if (ud.duelDashLane) ud.duelDashLane.visible = false;
+        sfx.rampLaunch();
+        spawnRing(e.x, 0.08, e.z, 0xef4444, 1.9, 0.32);
+      }
+    } else if (e.duelState === 'dash') {
+      const dashSpd = tier >= 2 ? 8.0 : 7.2;
+      const prevX = e.x;
+      const prevZ = e.z;
+      e.x += Math.cos(e.duelDashAngle) * dashSpd * dt;
+      e.z += Math.sin(e.duelDashAngle) * dashSpd * dt;
+      resolveTankWalls(e, eRad);
+      const moved = Math.hypot(e.x - prevX, e.z - prevZ);
+
+      e.duelDashTrailTimer = (e.duelDashTrailTimer || 0) - dt;
+      if (e.duelDashTrailTimer <= 0) {
+        e.duelDashTrailTimer = 0.035;
+        spawnParticles(e.x, 0.35, e.z, 0xef4444, 3, 2.4, false);
+        spawnParticles(e.x, 0.40, e.z, 0xfef08a, 2, 1.8, false);
+      }
+
+      e.duelStateTimer -= dt;
+      const nowDistP = Math.hypot(p.x - e.x, p.z - e.z);
+      const hitWall = dt > 0.001 && moved < dashSpd * dt * 0.25;
+      if (nowDistP <= DUEL_BOSS_SWORD_RANGE + 0.15 || e.duelStateTimer <= 0 || hitWall) {
+        e.duelState = 'slash';
+        e.duelStateTimer = 0.28;
+        e.swordAngle = Math.atan2(p.z - e.z, p.x - e.x);
+        e.turretAngle = e.swordAngle;
+        e.swordDuration = 0.28;
+        e.swordTime = 0.28;
+        e.swordHitPlayer = false;
+        sfx.swordSlash();
+        spawnSlashArc(e.x, e.y || 0, e.z, e.swordAngle, DUEL_BOSS_SWORD_RANGE, Math.PI, 0xef4444, 0xfef08a, 0.28);
+        spawnParticles(
+          e.x + Math.cos(e.swordAngle) * 0.85,
+          (e.y || 0) + 0.45,
+          e.z + Math.sin(e.swordAngle) * 0.85,
+          0xfef08a,
+          12,
+          4.0,
+          false
+        );
+        triggerShake(0.18, 0.14);
+        setDuelBossWarning('⚔ 剣撃！', true);
+      }
+    } else if (e.duelState === 'slash') {
+      if (!e.swordHitPlayer && p && p.alive && isTargetInSwordArc(e, p, e.swordAngle, DUEL_BOSS_SWORD_RANGE, TANK_RADIUS)) {
+        e.swordHitPlayer = true;
+        sfx.swordHit();
+        damagePlayer(false);
+      }
+      e.duelStateTimer -= dt;
+      if (e.duelStateTimer <= 0) {
+        e.duelState = 'recover';
+        e.duelStateTimer = tier >= 2 ? 0.82 : 0.96;
+        if (ud.duelWarnRing) ud.duelWarnRing.visible = false;
+        if (ud.telegraph) ud.telegraph.material.opacity = 0;
+        setDuelBossWarning('', false);
+      }
+    } else if (e.duelState === 'recover') {
+      const diff = normAngle(toPlayerAngle - e.turretAngle);
+      e.turretAngle += Math.max(-0.9 * dt, Math.min(0.9 * dt, diff));
+      if (ud.duelDashLane) ud.duelDashLane.visible = false;
+      if (ud.duelWarnRing) ud.duelWarnRing.visible = false;
+      if (ud.telegraph) ud.telegraph.material.opacity = 0;
+      setDuelBossWarning('', false);
+      e.duelStateTimer -= dt;
+      if (e.duelStateTimer <= 0) {
+        e.duelState = 'idle';
+        e.duelStateTimer = tier >= 2 ? 0.55 : 0.70;
+      }
+    }
+
+    e.mesh.position.set(e.x, e.y, e.z);
+    if (ud.turretGroup) ud.turretGroup.rotation.y = -e.turretAngle;
+    if (ud.bodyGroup) ud.bodyGroup.rotation.y = -e.bodyAngle;
+    updateBarrelRecoil(e, dt);
+    updateTankSwordVisuals(e, true, dt);
+  }
+
   function updateEnemies(dt) {
     const p = state.player;
     if (!p || !p.alive) return;
@@ -17756,6 +18788,11 @@
       const spdMult = e.speedMult || 1.0;
       const fireMult = e.fireRateMult || 1.0;
       const eRad = e.radius || (e.type === 'boss' ? BOSS_RADIUS : TANK_RADIUS);
+
+      if (e.type === 'boss' && e.isDuelBoss) {
+        updateDuelBoss(e, dt, p, eRad);
+        continue;
+      }
 
       if (e.type === 'turret') {
         // 静止ターレット：ゆっくりプレイヤーを狙って発射
@@ -20034,7 +21071,18 @@
     EQUIP_RAPID_BURST_POST_COOLDOWN: EQUIP_RAPID_BURST_POST_COOLDOWN,
     getPlayerBurstConfig: getPlayerBurstConfig,
     fireSinglePlayerShot: fireSinglePlayerShot,
-    fireVersusCpuSingleShot: fireVersusCpuSingleShot
+    fireVersusCpuSingleShot: fireVersusCpuSingleShot,
+    // v5.1 15ステージ拡張＆決闘ステージ（13・15）ハンドル
+    DUEL_PLAYER_MAX_HP: DUEL_PLAYER_MAX_HP,
+    DUEL_ITEM_POOL: DUEL_ITEM_POOL,
+    DUEL_BOSS_PHASE_DEFS: DUEL_BOSS_PHASE_DEFS,
+    DUEL_BOSS_SWORD_RANGE: DUEL_BOSS_SWORD_RANGE,
+    isCurrentStageDuel: isCurrentStageDuel,
+    getDuelBoss: getDuelBoss,
+    getDuelBossPhase: getDuelBossPhase,
+    syncDuelBossPhase: syncDuelBossPhase,
+    updateDuelBossHUD: updateDuelBossHUD,
+    setDuelBossWarning: setDuelBossWarning
   };
 
   // 自機カラー・アクセサリー・装備復元・段階解放初期化・初期ステージロード＆ループ開始
