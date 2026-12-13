@@ -5280,6 +5280,35 @@
   }
 
   // =========================================================
+  // 簡易計測（回数だけ。イベント名と流入元分類のみ送信し、個人・端末を特定する情報は送らない）
+  // 受け口: tank.umimachilab.com/api/m（Analytics Engine: tank_events）
+  // =========================================================
+  const METRIC_SOURCE = (function () {
+    const aliases = { threads: 'threads', x: 'x', twitter: 'x', youtube: 'youtube', yt: 'youtube', instagram: 'instagram', ig: 'instagram', tiktok: 'tiktok', note: 'note' };
+    try {
+      const utm = (new URLSearchParams(window.location.search).get('utm_source') || '').trim().toLowerCase();
+      if (utm) return aliases[utm] || 'other';
+      if (!document.referrer) return 'direct';
+      const host = new URL(document.referrer).hostname.toLowerCase();
+      if (!host || host === window.location.hostname.toLowerCase()) return 'direct';
+      const hosts = [['threads.net', 'threads'], ['threads.com', 'threads'], ['x.com', 'x'], ['twitter.com', 'x'], ['t.co', 'x'], ['youtube.com', 'youtube'], ['youtu.be', 'youtube'], ['instagram.com', 'instagram'], ['tiktok.com', 'tiktok'], ['note.com', 'note']];
+      for (const [domain, source] of hosts) {
+        if (host === domain || host.endsWith('.' + domain)) return source;
+      }
+      return 'other';
+    } catch (_) { return 'direct'; }
+  })();
+  function trackMetric(event) {
+    try {
+      const body = JSON.stringify({ e: event, s: METRIC_SOURCE });
+      const url = 'https://tank.umimachilab.com/api/m';
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (_) { /* 計測の失敗はゲームに影響させない */ }
+  }
+  trackMetric('visit');
+
+  // =========================================================
   // 定数・ゲームバランス設定
   // =========================================================
   const GRID_COLS = 12;
@@ -13081,6 +13110,7 @@
   // ステージ生成・ロード
   // =========================================================
   function loadStage(index, startPlaying) {
+    if (startPlaying) trackMetric('start');
     state.gameMode = 'stage';
     state.vs.cpuAiming = false;
     state.vs.cpuSlowGauge = getCpuSlowGaugeMax();
@@ -13839,6 +13869,7 @@
 
   function startDeathmatch(startPlaying) {
     const shouldPlay = startPlaying !== false;
+    if (shouldPlay) trackMetric('deathmatch_start');
     state.gameMode = 'deathmatch';
     state.vs.cpuAiming = false;
     state.vs.cpuSlowGauge = getCpuSlowGaugeMax();
@@ -14326,6 +14357,7 @@
 
   function startVersus(diffId, startPlaying) {
     const shouldPlay = startPlaying !== false;
+    if (shouldPlay) trackMetric('versus_start');
     const chosenDiff = setVersusDifficulty(diffId || state.vs.difficulty || 'normal');
     state.gameMode = 'versus';
     hideWaveBanner();
@@ -16041,6 +16073,7 @@
   }
 
   function startOnlineVersusArena() {
+    trackMetric('online_start');
     state.gameMode = 'versus';
     hideWaveBanner();
     hideStageHint();
@@ -17069,6 +17102,7 @@
 
   function startTeamBattle(formatId, diffId, startPlaying) {
     const shouldPlay = startPlaying !== false;
+    if (shouldPlay) trackMetric('team_start');
     const chosenFmt = setTeamFormat(formatId || state.team.format || '2v2');
     const chosenDiff = setTeamDifficulty(diffId || state.team.difficulty || 'normal');
     const fmt = TEAM_FORMATS[chosenFmt] || TEAM_FORMATS['2v2'];
@@ -20890,6 +20924,7 @@
         // クリアタイム記録（多重記録防止）＆段階解放判定
         if (!state.stageClearedRecorded) {
           state.stageClearedRecorded = true;
+          trackMetric('clear');
           recordStageClearTime(state.stageIndex, state.stageTime);
           state.lastUnlockedItems = processStageClearUnlocks(state.stageIndex);
         }
