@@ -1,6 +1,45 @@
 // スローモ・リコシェ 通信対戦サーバー v1
 // ルームコード方式 1v1。DOが審判（順序・スロー・HP・アイテム抽選）、
 // 移動/発射/照準はイベント中継。命中判定は被弾側クライアントが申告する。
+// あわせて簡易計測の受け口 POST /api/m を持つ（回数だけを Analytics Engine に書く。
+// 書くのはイベント名と流入元分類の2つだけ。IP・User-Agent・Cookie等は読まない・保存しない）。
+
+const METRIC_EVENTS = ["visit", "start", "clear", "deathmatch_start", "versus_start", "team_start", "online_start"];
+const METRIC_SOURCES = ["threads", "x", "youtube", "instagram", "tiktok", "note", "other", "direct"];
+const METRIC_ORIGINS = ["https://saboten-apps.github.io", "https://umimachilab.com", "https://www.umimachilab.com", "https://tank.umimachilab.com"];
+const METRIC_MAX_BODY = 128;
+
+async function handleMetric(request, env) {
+  const origin = request.headers.get("Origin");
+  const allowed = origin && METRIC_ORIGINS.includes(origin);
+  const cors = allowed ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {};
+  if (request.method === "OPTIONS") {
+    if (!allowed) return new Response("forbidden origin", { status: 403 });
+    return new Response(null, {
+      status: 204,
+      headers: { ...cors, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" },
+    });
+  }
+  if (request.method !== "POST") return new Response("method not allowed", { status: 405, headers: { Allow: "POST", ...cors } });
+  // ゲーム公開元（GitHub Pages / HP）以外からの送信は断る。Origin がない場合も断る。
+  if (!allowed) return new Response("forbidden origin", { status: 403 });
+  const length = Number(request.headers.get("Content-Length") ?? "0");
+  if (length > METRIC_MAX_BODY) return new Response("too large", { status: 413, headers: cors });
+  const body = await request.text();
+  if (body.length === 0 || body.length > METRIC_MAX_BODY) return new Response("bad request", { status: 400, headers: cors });
+  let v;
+  try { v = JSON.parse(body); } catch { return new Response("bad request", { status: 400, headers: cors }); }
+  // {"e":イベント,"s":流入元} の形で、ほかのキー・ほかの値はすべて断る（ホワイトリスト）
+  if (typeof v !== "object" || v === null || Array.isArray(v)) return new Response("bad request", { status: 400, headers: cors });
+  const keys = Object.keys(v);
+  if (keys.length !== 2 || !keys.includes("e") || !keys.includes("s")) return new Response("bad request", { status: 400, headers: cors });
+  if (!METRIC_EVENTS.includes(v.e) || !METRIC_SOURCES.includes(v.s)) return new Response("bad request", { status: 400, headers: cors });
+  // 書き込みが失敗してもゲームには影響させない（受け口は常に204）
+  try {
+    env.METRICS?.writeDataPoint({ indexes: [v.e], blobs: [v.e, v.s], doubles: [1] });
+  } catch { /* 計測の失敗は無視する */ }
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store", ...cors } });
+}
 
 export class Room {
   constructor(state, env) {
@@ -153,7 +192,13 @@ export default {
       const id = env.ROOM.idFromName(room);
       return env.ROOM.get(id).fetch(request);
     }
+    if (url.pathname === "/api/m") return handleMetric(request, env);
     if (url.pathname === "/health") return new Response("ok");
-    return Response.redirect("https://saboten-apps.github.io/slowmo-ricochet/", 302);
+    // ゲーム本体を tank.umimachilab.com で配信（実体は GitHub Pages をプロキシ）
+    const origin = "https://saboten-apps.github.io/slowmo-ricochet" + (url.pathname === "/" ? "/index.html" : url.pathname);
+    const res = await fetch(origin, { headers: { "User-Agent": "tank-worker" } });
+    const headers = new Headers(res.headers);
+    headers.set("Cache-Control", url.pathname.endsWith(".html") || url.pathname === "/" ? "no-cache" : "public, max-age=86400");
+    return new Response(res.body, { status: res.status, headers });
   }
 };
