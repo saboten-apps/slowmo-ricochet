@@ -4735,6 +4735,7 @@
     font-weight: 800;
     line-height: 1.5;
     color: var(--toy-ink);
+    white-space: pre-line;
   }
 
   #story-overlay {
@@ -4764,10 +4765,12 @@
   .story-card {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     max-width: 408px;
     max-height: calc(100dvh - 28px);
-    overflow-y: auto;
+    overflow: hidden;
     background-color: var(--toy-paper);
     background-image: var(--toy-grain-svg);
     border: 3px solid var(--toy-ink);
@@ -4787,6 +4790,7 @@
   }
 
   .story-head {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -4849,6 +4853,18 @@
     box-shadow: 0 0 0 var(--toy-ink);
   }
 
+  .story-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    margin-bottom: 10px;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(24, 24, 24, 0.35) transparent;
+  }
+
   .story-title {
     font-size: 15px;
     font-weight: 900;
@@ -4877,22 +4893,22 @@
   .story-art-img {
     display: block;
     width: 100%;
-    max-height: min(38vh, 270px);
+    max-height: min(30vh, 215px);
     object-fit: contain;
   }
 
   @media (max-height: 620px) {
     .story-art-img {
-      max-height: min(34vh, 200px);
+      max-height: min(26vh, 165px);
     }
   }
 
   .story-lines {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 12px 12px;
-    margin-bottom: 12px;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 0;
     border-radius: var(--um-radius-sm);
     background: var(--toy-paper-white);
     border: 2px solid var(--toy-ink);
@@ -4900,16 +4916,31 @@
 
   .story-line {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.68;
+    line-height: 1.66;
     color: var(--toy-ink);
   }
 
   .story-foot {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .story-scroll-hint {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--toy-ink);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+  }
+
+  .story-scroll-hint.visible {
+    opacity: 0.65;
   }
 
   .story-tap-hint {
@@ -5144,14 +5175,14 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.7</span>
+          <span class="title-ver-pill">v5.8</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.7</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.8</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
       <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦</p>
       <div id="ov-story-clear" class="ov-story-clear" style="display:none;" role="status">
@@ -5545,10 +5576,13 @@
         </div>
         <button id="btn-story-skip" class="story-skip-btn" type="button">スキップ</button>
       </div>
-      <div id="story-title" class="story-title"></div>
-      <div id="story-art-wrap" class="story-art-wrap"><img id="story-art-img" class="story-art-img" alt="" /></div>
-      <div id="story-lines" class="story-lines"></div>
+      <div id="story-scroll" class="story-scroll">
+        <div id="story-title" class="story-title"></div>
+        <div id="story-art-wrap" class="story-art-wrap"><img id="story-art-img" class="story-art-img" alt="" /></div>
+        <div id="story-lines" class="story-lines"></div>
+      </div>
       <div class="story-foot">
+        <span id="story-scroll-hint" class="story-scroll-hint" aria-hidden="true">↕ スクロール可</span>
         <span id="story-tap-hint" class="story-tap-hint">タップで次へ ▶</span>
       </div>
     </div>
@@ -5757,16 +5791,20 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const VS_ITEM_SPAWN_INTERVAL = 8.0; // 約8秒間隔で空きマスへ出現
   const VS_MAX_GROUND_ITEMS = 2;      // 場に最大2個
   const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
-  // v5.5 ストーリーモード定数・テキスト原稿（story-texts.md 全文）
+  // v5.8 ストーリーモード定数・テキスト原稿（story-texts.md 詳説版 全文）
   const STORY_SEEN_STORAGE_KEY = 'tank3d_story_seen_v55';
   const STORY_OPENING = {
     badge: 'PROLOGUE',
     title: 'オープニング',
     art: 'opening',
     lines: [
-      '19XX年。大国ヴェルグ連邦が、小国リコシェ公国へ侵攻した。',
-      '戦車の数は100対1。正面から戦えば、首都は数日で落ちる。',
-      '公国の答えは、照準の瞬間だけ時間を遅らせる装置――SRSだった。'
+      '19XX年、秋。大陸の覇権を握る大国ヴェルグ連邦は、地下資源に眠る小国リコシェ公国へ宣戦布告した。',
+      '連邦軍の戦車は3,000両。公国の戦車は、わずか30両。数では100対1、勝負にならない。',
+      '公国の首都は、開戦から1週間で陥落すると、世界中の新聞が書いた。',
+      'だが公国には、最後の切り札があった。技師長率いる研究所が10年かけて開発した、照準装置「SRS」である。',
+      'SRS――スローモーション・リコシェット・システム。照準を合わせた瞬間、周囲の時間だけを遅らせるという装置だ。',
+      '壁を跳ね返る弾道を、目で追いながら狙える。1両で100両と戦うための、起死回生の一撃だった。',
+      '試作戦車「リコシェ号」のパイロットに選ばれたのは、無名の若い兵士。彼の名前を、まだ誰も知らない。'
     ]
   };
   const STORY_STAGES = [
@@ -5775,165 +5813,198 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       title: 'ステージ1 庭の二層壁とドラム缶',
       art: 'garden',
       lines: [
-        '連邦軍の先鋒が、首都郊外の庭園に迫る。',
-        '試作戦車「リコシェ号」、ついに初陣。',
-        '技師長「時間は、味方につけるものだ。行け」'
+        '連邦軍の先鋒部隊が、首都郊外の庭園地帯に迫ってきた。ここを抜かれれば、首都は丸裸になる。',
+        '公国軍の残存部隊は後退を続け、庭園を守れるのは、もはやリコシェ号1両だけだった。',
+        '技師長「聞け。SRSは照準の間だけ、時間を遅らせる。弾は壁を跳ねる。跳ねた先まで、全部お前の狙いだ」',
+        '技師長「時間は、味方につけるものだ。行け」',
+        '公国放送が、全国へ実況を始めた。国民全員が、ラジオの前で息を止めている。',
+        '初陣。勝てば希望が生まれ、負ければ国が終わる。'
       ],
-      clear: '壁を跳ねた一発が、戦況を変えた。'
+      clear: '壁を跳ねた一発が、連邦の先鋒を貫いた。庭園は守られた。\nラジオから歓声があふれた。「リコシェ号が勝った！」――小国の反撃が、始まった。'
     },
     {
       badge: 'STAGE 2',
       title: 'ステージ2 庭の連鎖スロープ砦',
       art: 'garden',
       lines: [
-        '庭園を奪い返したが、連邦は砦を築いて居座る。',
+        '庭園を取り戻したのも束の間、連邦軍は庭園の奥に砦を築いて居座った。',
+        '砦の周囲にはスロープと壁が幾重にも巡らされ、正面から撃っても弾は届かない。',
         '公国放送「リコシェ号が来ました！ 国民の皆さん、見ていてください！」',
-        '一両で、砦を落とせるか。'
+        '技師長「地形は全部、味方だ。壁が多いほど、お前の弾は自由になる」',
+        '1両で砦を落とす。無謀な作戦に、参謀本部は首を振った。だが、他に手はなかった。'
       ],
-      clear: '砦は崩れた。だが連邦の本隊は、まだ遠い。'
+      clear: '連鎖する反射弾が砦の内部を焼き、連邦軍は撤退した。\nだが技師長は知っていた。連邦の本隊は、まだ国境の向こうにいることを。'
     },
     {
       badge: 'STAGE 3',
       title: 'ステージ3 雪原の氷壁リコシェ',
       art: 'snow',
       lines: [
-        '連邦の補給線は、雪原を抜けて伸びている。',
-        'ここを断てば、侵攻は止まる。',
-        '氷の壁は、弾をよく跳ね返す。'
+        '冬が来た。連邦軍の補給線は、北の雪原を抜けて前線へ伸びている。',
+        'ここを断てば、連邦軍は食料も弾薬も失い、侵攻は止まる。公国の参謀本部は、雪原作戦を決断した。',
+        '氷の壁は硬く、弾をよく跳ね返す。SRSにとっては、理想的な戦場だった。',
+        '公国放送「雪原でもリコシェ号は止まりません！」',
+        'だが、長時間の照準の後、パイロットは頭痛を訴えた。技師長は「疲れだろう」と笑って、話を逸らした。'
       ],
-      clear: '補給路に、亀裂が入った。頭が、少し痛い。'
+      clear: '補給路に亀裂が入った。連邦軍の進軍速度が、目に見えて落ちた。\nパイロットの頭痛は、その夜も治まらなかった。'
     },
     {
       badge: 'STAGE 4',
       title: 'ステージ4 雪原の空中バンク基地',
       art: 'snow',
       lines: [
-        '雪原の基地から、連邦の増援が次々と出てくる。',
-        '空中板を使えば、死角から撃てる。',
-        '技師長「地形は全部、味方だ」'
+        '雪原の奥に、連邦軍の増援基地があった。ここから次々と戦車が出撃し、補給線を守っている。',
+        '基地の上空には、弾を跳ね返す空中板が設置されていた。連邦も、反射弾への対策を始めたのだ。',
+        '技師長「連邦も学んだな。だが空中板は、こちらも使える。死角から撃て」',
+        '公国放送「基地を落とせば、雪原は公国のものです！」',
+        '雪と氷の戦場で、リコシェ号は今日も1両で戦う。'
       ],
-      clear: '基地は沈黙した。雪原は公国のものだ。'
+      clear: '基地は沈黙した。雪原は公国のものになった。\n技師長は整備記録を見ながら、誰にも聞こえない声で呟いた。「あと何回、使える……」'
     },
     {
       badge: 'STAGE 5',
       title: 'ステージ5 砂漠の熱砂オアシス',
       art: 'desert',
       lines: [
-        '戦線は砂漠へ。オアシスを押さえた者が、水を制する。',
-        '連邦の重戦車が、熱砂の向こうで待っている。',
-        '照準の時間だけ、風も止まる。'
+        '戦線は南の砂漠へ移った。オアシスを押さえた者が、水を制し、砂漠を制する。',
+        '連邦軍は重戦車部隊をオアシスに配置し、公国軍の南下を阻んでいた。',
+        '熱砂の向こうで、重戦車の砲塔がゆっくりとこちらを向く。',
+        '照準の時間だけ、風も止まる。砂の粒が、空中で静止して見えた。',
+        '公国放送「砂漠でも、リコシェ号の照準は外れません！」'
       ],
-      clear: 'オアシスに、公国の旗が立った。'
+      clear: 'オアシスに、公国の旗が立った。砂漠の水は、公国のものになった。\nだがパイロットは、故郷の川の名前を思い出せなかった。気のせいだ、と思った。'
     },
     {
       badge: 'STAGE 6',
       title: 'ステージ6 砂漠の狙撃ピラミッド',
       art: 'desert',
       lines: [
-        'ピラミッドの頂から、連邦の狙撃部隊が睨んでいる。',
-        '真っ直ぐ進めば、撃たれる。',
-        'ならば、壁を跳ねて回り込むだけだ。'
+        '砂漠の遺跡ピラミッドの頂を、連邦の狙撃部隊が占拠した。',
+        '高所から見下ろす狙撃手たちは、近づく戦車を正確に撃ち抜いてくる。',
+        '真っ直ぐ進めば、撃たれる。ならば、壁を跳ねて回り込むだけだ。',
+        '技師長「狙撃手は、真っ直ぐ来る敵しか想定していない。お前の弾は、曲がる」',
+        '公国放送「ピラミッドの頂から、誰もリコシェ号を捉えられません！」'
       ],
-      clear: '狙撃手たちは、どこから撃たれたか分からなかった。'
+      clear: '狙撃手たちは、どこから撃たれたか分からなかった。ピラミッドは陥落した。\n連邦軍司令部では、ある男が報告書を読んでいた。「SRS……やはり、完成していたか」'
     },
     {
       badge: 'STAGE 7',
       title: 'ステージ7 海辺のリコシェ桟橋',
       art: 'sea',
       lines: [
-        '占領された港を取り戻せば、物資が入る。',
-        '桟橋の上は遮るものが少ない。',
-        '公国放送「港の皆さん、もう少しです！」'
+        '公国の港は開戦直後に占領され、海外からの物資が止まっていた。',
+        '港を取り戻せば、食料も医薬品も入ってくる。国民の生活が、かかっている。',
+        '桟橋の上は遮るものが少なく、反射弾の使いどころが難しい戦場だった。',
+        '公国放送「港の皆さん、もう少しです！ リコシェ号が来ました！」',
+        '港の住民たちは、占領下で息を潜めながら、ラジオの実況を聞いていた。'
       ],
-      clear: '港に、久しぶりに公国の船が入った。故郷の海の色を、思い出せない。'
+      clear: '港に、久しぶりに公国の船が入った。住民たちが桟橋に駆け出した。\nパイロットは海を見た。故郷の海の色を、思い出せなかった。'
     },
     {
       badge: 'STAGE 8',
       title: 'ステージ8 海辺の空中ジャンプ湾',
       art: 'sea',
       lines: [
-        '連邦艦隊が湾を封鎖している。',
-        '空中ジャンプで飛び越え、背後を突く。',
-        '無謀な作戦ほど、SRSは冴える。'
+        '港を取り戻した公国に、連邦艦隊が湾の封鎖で応えた。船は出られず、物資は再び止まった。',
+        '湾の上空には空中ジャンプ台が設置されている。飛び越えて、艦隊の背後を突く作戦だ。',
+        '無謀な作戦ほど、SRSは冴える。空中で照準を合わせ、跳ねる弾で敵を貫く。',
+        '技師長「落ちるなよ。……いや、お前なら大丈夫だ」',
+        '公国放送「リコシェ号、飛びました！ 湾を越えていきます！」'
       ],
-      clear: '封鎖は解けた。海は開かれた。'
+      clear: '封鎖は解けた。海は開かれた。公国の船が、次々と出港していく。\n連邦軍は、ついに本気になった。夜襲の計画が、静かに進んでいた。'
     },
     {
       badge: 'STAGE 9',
       title: 'ステージ9 夜戦の警告線',
       art: 'night',
       lines: [
-        '連邦は夜襲を仕掛けてきた。警告線の向こうは闇だ。',
-        'レーザーの光だけが、敵の位置を教えてくれる。',
-        '技師長「無理はするな。……いや、頼む」'
+        '連邦軍は夜襲を仕掛けてきた。闇の中で、警告レーザーの光だけが敵の位置を教えてくれる。',
+        'レーザーに触れれば、正確な砲撃が飛んでくる。一歩も間違えられない夜だった。',
+        '技師長「無理はするな。……いや、頼む。ここを抜かれたら、首都が燃える」',
+        '公国放送の声が、初めて震えた。「リコシェ号……どうか、無事で」',
+        'パイロットは照準を合わせた。闇の中で、時間だけが遅くなっていく。'
       ],
-      clear: '夜は明けた。だが技師長の声が、少し震えていた。'
+      clear: '夜は明けた。首都は守られた。\nだが技師長の声が、少し震えていた。彼は、何かを知っている。'
     },
     {
       badge: 'STAGE 10',
       title: 'ステージ10 夜戦の最終決戦',
       art: 'night',
       lines: [
-        '連邦の本隊が、首都へ総攻撃をかけてきた。',
-        'ここを抜かれれば、公国は終わる。',
-        '公国放送「リコシェ号……！ 国民全員が、見ています！」'
+        '連邦軍の本隊が、ついに首都へ総攻撃をかけてきた。3,000両のうち、残る全てだ。',
+        'ここを抜かれれば、公国は終わる。国民は防空壕の中で、ラジオに耳を澄ませていた。',
+        '公国放送「リコシェ号……！ 国民全員が、見ています！」',
+        '技師長「全部だ。全部の照準を使え。出し惜しみは、するな」',
+        '1両対大軍。歴史に残る夜が、始まった。'
       ],
-      clear: '本隊は退いた。公国は、生き残った。'
+      clear: '本隊は退いた。公国は、生き残った。\n世界中の新聞が書いた。「小国が、大国を退けた」と。だが戦争は、まだ終わっていなかった。'
     },
     {
       badge: 'STAGE 11',
       title: 'ステージ11 庭の鏡面迷宮',
       art: 'garden',
       lines: [
-        '反攻が始まった。だが連邦は庭園に鏡面の迷宮を築いていた。',
-        '守ったはずの庭が、敵の砦になっている。',
-        '取り戻す。何度でも。'
+        '反攻が始まった。だが連邦軍は、庭園に鏡面の迷宮を築いて抵抗していた。',
+        '守ったはずの庭が、敵の砦になっている。花壇は踏み荒らされ、噴水は砲台になっていた。',
+        '取り戻す。何度でも。パイロットは、そう自分に言い聞かせた。',
+        '公国放送「庭園を取り戻しましょう！ あの庭は、私たちの庭です！」',
+        '鏡面の壁は弾を跳ね返す。だが、跳ね返すのは、こちらの得意分野だ。'
       ],
-      clear: '庭園は戻った。花の名前が、出てこない。'
+      clear: '庭園は戻った。国民が花を植え直し始めた。\nパイロットは花を見た。花の名前が、出てこなかった。'
     },
     {
       badge: 'STAGE 12',
       title: 'ステージ12 雪原の白銀要塞',
       art: 'snow',
       lines: [
-        '連邦は雪原に要塞を築き、春まで居座るつもりだ。',
-        '補給を断ち、要塞を孤立させる。',
-        '寒さより、頭の痛みが増してきた。'
+        '連邦軍は雪原に要塞を築き、春まで居座るつもりだった。',
+        '要塞が残れば、春に再び侵攻が始まる。今のうちに、落とさなければならない。',
+        '補給を断ち、要塞を孤立させる。寒さより、頭の痛みが増してきた。',
+        '技師長「……すまない」　パイロット「何がです？」　技師長「いや、何でもない」',
+        '公国放送「要塞を落とせば、冬は終わります！」'
       ],
-      clear: '要塞は落ちた。冬が、終わりに近づく。'
+      clear: '要塞は落ちた。冬が、終わりに近づく。\n連邦軍から、1通の挑戦状が届いた。差出人は――「砂漠の狐」。'
     },
     {
       badge: 'STAGE 13',
       title: 'ステージ13 砂漠の決闘（砂漠の狐）',
       art: 'fox',
       lines: [
-        '連邦のエース「砂漠の狐」が、一騎打ちを申し込んできた。',
+        '連邦のエース「砂漠の狐」が、一騎打ちを申し込んできた。場所は、砂漠の真ん中。',
+        '狐は、かつて公国でSRSを共同開発した技師だった。「小国に未来はない」と、連邦へ寝返った男だ。',
         '狐「お前の照準は、私が作った。真実を教えてやろう」',
-        '狐「お前は時間を止めてるんじゃない。脳を焼いて、未来を計算してるんだ」'
+        '狐「SRSは時間を遅らせていない。装置はお前の脳を超高速化し、弾道も敵の動きも、物理演算で先読みさせている」',
+        '狐「世界は普通に動いている。遅く見えるのは、お前の思考だけが速いからだ。そして脳は、使うたびに焼けていく」',
+        '狐「お前は寿命と記憶を燃やして、未来を計算しているんだ」'
       ],
-      clear: '狐は去った。真実だけが、残った。'
+      clear: '狐は去った。真実だけが、残った。\nゲージは装置のエネルギーではなかった。パイロット自身の、脳の限界だった。'
     },
     {
       badge: 'STAGE 14',
       title: 'ステージ14 海辺の最終封鎖',
       art: 'sea',
       lines: [
-        '真実を知っても、戦いは終わらない。',
-        '連邦艦隊が最後の封鎖線を張った。',
-        '公国放送「リコシェ号、照準……お願い、もう使わないで」'
+        '真実を知っても、戦いは終わらない。連邦艦隊が、最後の封鎖線を張った。',
+        'ここを破れば、連邦軍は撤退する。あと一歩で、戦争が終わる。',
+        '公国放送のアナウンサーも、真実を知ってしまった。実況の声が、途切れた。',
+        '公国放送「リコシェ号、照準……お願い、もう使わないで」',
+        'パイロットは笑った。使うしかない。国のために、そして、帰る場所のために。'
       ],
-      clear: '封鎖は解けた。あと、一つだけだ。'
+      clear: '封鎖は解けた。連邦艦隊は退いていく。\nあと、一つだけだ。連邦の威信をかけた、あの白い機体が残っている。'
     },
     {
       badge: 'STAGE 15',
-      title: 'ステージ15 夜戦の決闘・最終決戦（総司令官）',
+      title: 'ステージ15 夜戦の決闘・最終決戦（白い悪魔）',
       art: 'white-devil',
       lines: [
-        '連邦総司令官の巨大戦車が、首都へ迫る。',
-        '物量こそ正義と信じる男との、最後の決闘。',
-        'これが最後の演算だ。全部、持っていけ。'
+        '連邦総司令官は、最後の切り札を投入した。連邦の威信をかけた人型機動兵器――「白い悪魔」。',
+        '物量こそ正義と信じる男が、1両の戦車を潰すために、国の威信そのものを戦場へ出した。',
+        '総司令官「小国の奇跡も、ここまでだ。白い悪魔の前では、時間さえ止まらない」',
+        '技師長「すまなかった。真実を隠して、お前を戦わせた」',
+        'パイロット「いいんです。時間は、味方につけるものでしょう」',
+        'これが最後の演算だ。記憶も、寿命も、全部持っていけ。'
       ],
-      clear: '総司令官は倒れた。戦争は、終わった。'
+      clear: '白い悪魔は倒れた。総司令官は撤退を命じ、戦争は終わった。\n公国は、生き残った。1両の戦車と、1人のパイロットの代償の上に。'
     }
   ];
   const STORY_ENDING = {
@@ -5942,8 +6013,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     art: 'ending',
     isEnding: true,
     lines: [
-      '平和になった公国。庭園には、また花が咲いている。',
-      '主人公は庭園を見て、初めて見るように笑った。「きれいだな」',
+      '平和になった公国。庭園には、また花が咲いている。港には船が戻り、雪原には春が来た。',
+      'パイロットは庭園を見て、初めて見るように笑った。「きれいだな」',
+      '戦争が始まる前の記憶は、もう戻らない。故郷の川も、海の色も、花の名前も。',
+      'だが、彼は帰ってきた。それで十分だと、国民は言った。',
       '公国放送「リコシェ号、帰還しました……！」',
       '時間は、もう遅らせなくていい。'
     ]
@@ -7590,6 +7663,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const storyOverlay = document.getElementById('story-overlay');
   const storyBackdrop = document.getElementById('story-backdrop');
   const storyCard = document.getElementById('story-card');
+  const storyScroll = document.getElementById('story-scroll');
   const storyBadge = document.getElementById('story-badge');
   const storyPage = document.getElementById('story-page');
   const btnStorySkip = document.getElementById('btn-story-skip');
@@ -7597,6 +7671,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const storyArtWrap = document.getElementById('story-art-wrap');
   const storyArtImg = document.getElementById('story-art-img');
   const storyLines = document.getElementById('story-lines');
+  const storyScrollHint = document.getElementById('story-scroll-hint');
   const storyTapHint = document.getElementById('story-tap-hint');
   const ovUnlockBanner = document.getElementById('ov-unlock-banner');
   const ovUnlockTitle = document.getElementById('ov-unlock-title');
@@ -14197,6 +14272,13 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return queue;
   }
 
+  function updateStoryScrollHint() {
+    if (!storyScroll || !storyScrollHint) return;
+    const canScroll = storyScroll.scrollHeight > storyScroll.clientHeight + 6;
+    const atBottom = (storyScroll.scrollTop + storyScroll.clientHeight) >= (storyScroll.scrollHeight - 8);
+    storyScrollHint.classList.toggle('visible', canScroll && !atBottom);
+  }
+
   function renderStoryPage() {
     if (!state.story.active || !storyOverlay) return;
     const item = state.story.queue[state.story.index];
@@ -14248,6 +14330,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         storyTapHint.textContent = 'タップで出撃 ▶';
       }
     }
+    if (storyScroll) {
+      storyScroll.scrollTop = 0;
+    }
+    requestAnimationFrame(updateStoryScrollHint);
   }
 
   function closeStoryOverlay() {
@@ -19859,7 +19945,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.7';
+    const themeTagText = theme.label + ' / v5.8';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -20341,7 +20427,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.7';
+      ovTag.textContent = '3D DIORAMA v5.8';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
       ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
@@ -23748,7 +23834,58 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
   }
   if (storyCard) {
-    storyCard.addEventListener('click', function () {
+    let storyPointerDown = false;
+    let storyStartX = 0;
+    let storyStartY = 0;
+    let storyStartScrollTop = 0;
+    let storyDragScrolled = false;
+    let lastStoryScrollAt = 0;
+
+    if (storyScroll) {
+      storyScroll.addEventListener('scroll', function () {
+        lastStoryScrollAt = performance.now();
+        updateStoryScrollHint();
+      }, { passive: true });
+    }
+    if (storyArtImg) {
+      storyArtImg.addEventListener('load', updateStoryScrollHint);
+    }
+
+    storyCard.addEventListener('pointerdown', function (ev) {
+      storyPointerDown = true;
+      storyStartX = ev.clientX;
+      storyStartY = ev.clientY;
+      storyStartScrollTop = storyScroll ? storyScroll.scrollTop : 0;
+      storyDragScrolled = false;
+    });
+    storyCard.addEventListener('pointermove', function (ev) {
+      if (!storyPointerDown) return;
+      const dx = ev.clientX - storyStartX;
+      const dy = ev.clientY - storyStartY;
+      const scrolled = storyScroll && Math.abs(storyScroll.scrollTop - storyStartScrollTop) > 2;
+      if (scrolled || Math.hypot(dx, dy) > 8) {
+        storyDragScrolled = true;
+      }
+    });
+    storyCard.addEventListener('pointerup', function () {
+      if (storyScroll && Math.abs(storyScroll.scrollTop - storyStartScrollTop) > 2) {
+        storyDragScrolled = true;
+      }
+      storyPointerDown = false;
+    });
+    storyCard.addEventListener('pointercancel', function () {
+      storyPointerDown = false;
+    });
+
+    storyCard.addEventListener('click', function (ev) {
+      const target = ev.target;
+      const isFootTap = !!(target && target.closest && target.closest('.story-foot'));
+      const recentlyScrolled = (performance.now() - lastStoryScrollAt) < 320;
+      if (!isFootTap && (storyDragScrolled || recentlyScrolled)) {
+        storyDragScrolled = false;
+        return;
+      }
+      storyDragScrolled = false;
       sfx.unlock();
       advanceStoryOverlay();
     });
