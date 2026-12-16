@@ -16938,6 +16938,11 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return nm.length > 5 ? nm.slice(0, 5) : nm;
   }
 
+  // 相手名など外部由来文字列を innerHTML に入れる前のエスケープ
+  function escapeHtmlText(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   function buildInviteUrl(code) {
     const clean = normalizeRoomCode(code);
     try {
@@ -19482,10 +19487,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       cpuItemHud.innerHTML = '';
       return;
     }
-    const oppTag = (isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const oppTag = escapeHtmlText(isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU');
     const pills = [];
     if (cpu.lastPickupTimer > 0 && cpu.lastPickupText) {
-      pills.push('<div class="cpu-item-pill notice">' + cpu.lastPickupText + '</div>');
+      pills.push('<div class="cpu-item-pill notice">' + escapeHtmlText(cpu.lastPickupText) + '</div>');
     }
     if (cpu.hasShield) {
       pills.push('<div class="cpu-item-pill shield">' + oppTag + ' 🛡 シールド</div>');
@@ -19674,7 +19679,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         const cMax = (cpu && cpu.maxHp) || VS_MAX_HP;
         const cHp = cpu && cpu.alive ? Math.max(0, Math.min(cMax, cpu.hp)) : 0;
         const oppLbl = isOnlineVersus() ? getOnlineOpponentShortLabel() : 'CPU';
-        let cpuHearts = '<span class="cpu-hp-lbl">' + oppLbl + '</span>';
+        let cpuHearts = '<span class="cpu-hp-lbl">' + escapeHtmlText(oppLbl) + '</span>';
         for (let i = 0; i < cMax; i++) {
           cpuHearts += '<span class="' + (i < cHp ? 'heart-on' : 'heart-off') + '">♥</span>';
         }
