@@ -4664,6 +4664,243 @@
     color: var(--toy-red);
   }
 
+  /* v5.5 ストーリーモード（タイトル再読ボタン・クリア後1行・開始前／エンディング紙風カード） */
+  .title-top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .title-story-reset-btn {
+    position: relative;
+    appearance: none;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: var(--um-radius-tag);
+    border: 2.5px solid var(--toy-ink);
+    background: var(--toy-paper-white);
+    color: var(--toy-ink);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 0 rgba(26, 25, 24, 0.14), 0 var(--um-lip-md) 0 var(--toy-ink);
+    transition: transform 0.14s var(--um-ease-spring), background-color 0.15s ease;
+  }
+
+  .title-story-reset-btn:active,
+  .title-story-reset-btn.is-pressed {
+    transform: translateY(var(--um-press-md));
+    box-shadow: inset 0 -1px 0 rgba(26, 25, 24, 0.14), 0 0.5px 0 var(--toy-ink);
+    transition: transform 0.05s var(--um-ease-press);
+  }
+
+  .title-story-reset-btn.is-done {
+    background: var(--toy-yellow);
+  }
+
+  .ov-story-clear {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border-radius: var(--um-radius-sm);
+    background: var(--toy-paper-white);
+    border: 2px solid var(--toy-ink);
+    border-left: 5px solid var(--toy-red);
+    box-shadow: 2px 2px 0 var(--toy-ink);
+    text-align: left;
+  }
+
+  .ov-story-clear-tag {
+    flex-shrink: 0;
+    padding: 2px 5px;
+    border-radius: 2px;
+    background: var(--toy-ink);
+    color: var(--toy-yellow);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+
+  .ov-story-clear-text {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--toy-ink);
+  }
+
+  #story-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 36;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+
+  #story-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #story-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 17, 16, 0.78);
+  }
+
+  .story-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 392px;
+    background-color: var(--toy-paper);
+    background-image: var(--toy-grain-svg);
+    border: 3px solid var(--toy-ink);
+    border-top: 8px solid var(--toy-red);
+    border-radius: var(--um-radius-panel);
+    padding: 14px 16px 13px;
+    box-shadow: 6px 6px 0 var(--toy-ink);
+    color: var(--toy-ink);
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .story-card.is-ending {
+    border-top-color: var(--toy-yellow);
+  }
+
+  .story-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--toy-ink);
+  }
+
+  .story-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .story-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--toy-ink);
+    color: var(--toy-yellow);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
+  .story-card.is-ending .story-badge {
+    background: var(--toy-yellow);
+    color: var(--toy-ink);
+    border: 1.5px solid var(--toy-ink);
+  }
+
+  .story-page {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    opacity: 0.65;
+    letter-spacing: 0.04em;
+  }
+
+  .story-skip-btn {
+    position: relative;
+    z-index: 2;
+    appearance: none;
+    padding: 5px 10px;
+    border-radius: var(--um-radius-tag);
+    border: 2px solid var(--toy-ink);
+    background: var(--toy-paper-white);
+    color: var(--toy-ink);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--toy-ink);
+  }
+
+  .story-skip-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--toy-ink);
+  }
+
+  .story-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  .story-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 12px;
+    margin-bottom: 12px;
+    border-radius: var(--um-radius-sm);
+    background: var(--toy-paper-white);
+    border: 2px solid var(--toy-ink);
+  }
+
+  .story-line {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.68;
+    color: var(--toy-ink);
+  }
+
+  .story-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .story-tap-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--um-radius-tag);
+    background: var(--toy-yellow);
+    border: 2px solid var(--toy-ink);
+    box-shadow: 2px 2px 0 var(--toy-ink);
+    font-size: 11.5px;
+    font-weight: 900;
+    color: var(--toy-ink);
+    animation: storyTapPulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes storyTapPulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
   /* prefers-reduced-motion: 沈み量最小・待機/点滅アニメ停止 */
   @media (prefers-reduced-motion: reduce) {
     :root {
@@ -4676,7 +4913,8 @@
     .sword-hud.lamp-pop,
     .shield-hud.lamp-pop,
     .lock-shake,
-    .pad-zone.tut-highlight {
+    .pad-zone.tut-highlight,
+    .story-tap-hint {
       animation: none !important;
     }
     .stick-knob {
@@ -4866,22 +5104,29 @@
   <div id="overlay" class="title-mode">
     <div id="title-top-bar">
       <span id="umimachi-badge" class="umimachi-badge"><span class="umimachi-badge-dot" aria-hidden="true"></span>うみまちラボ</span>
-      <button id="btn-help" class="title-help-btn" type="button" title="操作説明" aria-label="操作説明">?</button>
+      <div class="title-top-actions">
+        <button id="btn-story-reset" class="title-story-reset-btn" type="button" title="既読をリセットしてストーリーを読み直す" aria-label="ストーリー再読">ストーリー再読</button>
+        <button id="btn-help" class="title-help-btn" type="button" title="操作説明" aria-label="操作説明">?</button>
+      </div>
     </div>
     <div id="title-signboard-wrap">
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.4</span>
+          <span class="title-ver-pill">v5.5</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.4</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.5</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
       <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦</p>
+      <div id="ov-story-clear" class="ov-story-clear" style="display:none;" role="status">
+        <span class="ov-story-clear-tag">戦況記録</span>
+        <span id="ov-story-clear-text" class="ov-story-clear-text"></span>
+      </div>
       <div id="ov-unlock-banner" role="status" aria-live="polite">
         <div class="ov-unlock-text">
           <div id="ov-unlock-title" class="ov-unlock-title"></div>
@@ -5257,6 +5502,25 @@
     <div id="unlock-toast-title" class="unlock-toast-title"></div>
     <div id="unlock-toast-sub" class="unlock-toast-sub"></div>
   </div>
+
+  <!-- v5.5 ストーリーモード オーバーレイ（開始前テキスト／オープニング／エンディング） -->
+  <div id="story-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="ストーリー">
+    <div id="story-backdrop"></div>
+    <div id="story-card" class="story-card">
+      <div class="story-head">
+        <div class="story-head-left">
+          <span id="story-badge" class="story-badge">PROLOGUE</span>
+          <span id="story-page" class="story-page"></span>
+        </div>
+        <button id="btn-story-skip" class="story-skip-btn" type="button">スキップ</button>
+      </div>
+      <div id="story-title" class="story-title"></div>
+      <div id="story-lines" class="story-lines"></div>
+      <div class="story-foot">
+        <span id="story-tap-hint" class="story-tap-hint">タップで次へ ▶</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Three.js UMD (global THREE, file:// 対応) -->
@@ -5460,6 +5724,180 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   const VS_ITEM_SPAWN_INTERVAL = 8.0; // 約8秒間隔で空きマスへ出現
   const VS_MAX_GROUND_ITEMS = 2;      // 場に最大2個
   const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
+  // v5.5 ストーリーモード定数・テキスト原稿（story-texts.md 全文）
+  const STORY_SEEN_STORAGE_KEY = 'tank3d_story_seen_v55';
+  const STORY_OPENING = {
+    badge: 'PROLOGUE',
+    title: 'オープニング',
+    lines: [
+      '19XX年。大国ヴェルグ連邦が、小国リコシェ公国へ侵攻した。',
+      '戦車の数は100対1。正面から戦えば、首都は数日で落ちる。',
+      '公国の答えは、照準の瞬間だけ時間を遅らせる装置――SRSだった。'
+    ]
+  };
+  const STORY_STAGES = [
+    {
+      badge: 'STAGE 1',
+      title: 'ステージ1 庭の二層壁とドラム缶',
+      lines: [
+        '連邦軍の先鋒が、首都郊外の庭園に迫る。',
+        '試作戦車「リコシェ号」、ついに初陣。',
+        '技師長「時間は、味方につけるものだ。行け」'
+      ],
+      clear: '壁を跳ねた一発が、戦況を変えた。'
+    },
+    {
+      badge: 'STAGE 2',
+      title: 'ステージ2 庭の連鎖スロープ砦',
+      lines: [
+        '庭園を奪い返したが、連邦は砦を築いて居座る。',
+        '公国放送「リコシェ号が来ました！ 国民の皆さん、見ていてください！」',
+        '一両で、砦を落とせるか。'
+      ],
+      clear: '砦は崩れた。だが連邦の本隊は、まだ遠い。'
+    },
+    {
+      badge: 'STAGE 3',
+      title: 'ステージ3 雪原の氷壁リコシェ',
+      lines: [
+        '連邦の補給線は、雪原を抜けて伸びている。',
+        'ここを断てば、侵攻は止まる。',
+        '氷の壁は、弾をよく跳ね返す。'
+      ],
+      clear: '補給路に、亀裂が入った。頭が、少し痛い。'
+    },
+    {
+      badge: 'STAGE 4',
+      title: 'ステージ4 雪原の空中バンク基地',
+      lines: [
+        '雪原の基地から、連邦の増援が次々と出てくる。',
+        '空中板を使えば、死角から撃てる。',
+        '技師長「地形は全部、味方だ」'
+      ],
+      clear: '基地は沈黙した。雪原は公国のものだ。'
+    },
+    {
+      badge: 'STAGE 5',
+      title: 'ステージ5 砂漠の熱砂オアシス',
+      lines: [
+        '戦線は砂漠へ。オアシスを押さえた者が、水を制する。',
+        '連邦の重戦車が、熱砂の向こうで待っている。',
+        '照準の時間だけ、風も止まる。'
+      ],
+      clear: 'オアシスに、公国の旗が立った。'
+    },
+    {
+      badge: 'STAGE 6',
+      title: 'ステージ6 砂漠の狙撃ピラミッド',
+      lines: [
+        'ピラミッドの頂から、連邦の狙撃部隊が睨んでいる。',
+        '真っ直ぐ進めば、撃たれる。',
+        'ならば、壁を跳ねて回り込むだけだ。'
+      ],
+      clear: '狙撃手たちは、どこから撃たれたか分からなかった。'
+    },
+    {
+      badge: 'STAGE 7',
+      title: 'ステージ7 海辺のリコシェ桟橋',
+      lines: [
+        '占領された港を取り戻せば、物資が入る。',
+        '桟橋の上は遮るものが少ない。',
+        '公国放送「港の皆さん、もう少しです！」'
+      ],
+      clear: '港に、久しぶりに公国の船が入った。故郷の海の色を、思い出せない。'
+    },
+    {
+      badge: 'STAGE 8',
+      title: 'ステージ8 海辺の空中ジャンプ湾',
+      lines: [
+        '連邦艦隊が湾を封鎖している。',
+        '空中ジャンプで飛び越え、背後を突く。',
+        '無謀な作戦ほど、SRSは冴える。'
+      ],
+      clear: '封鎖は解けた。海は開かれた。'
+    },
+    {
+      badge: 'STAGE 9',
+      title: 'ステージ9 夜戦の警告線',
+      lines: [
+        '連邦は夜襲を仕掛けてきた。警告線の向こうは闇だ。',
+        'レーザーの光だけが、敵の位置を教えてくれる。',
+        '技師長「無理はするな。……いや、頼む」'
+      ],
+      clear: '夜は明けた。だが技師長の声が、少し震えていた。'
+    },
+    {
+      badge: 'STAGE 10',
+      title: 'ステージ10 夜戦の最終決戦',
+      lines: [
+        '連邦の本隊が、首都へ総攻撃をかけてきた。',
+        'ここを抜かれれば、公国は終わる。',
+        '公国放送「リコシェ号……！ 国民全員が、見ています！」'
+      ],
+      clear: '本隊は退いた。公国は、生き残った。'
+    },
+    {
+      badge: 'STAGE 11',
+      title: 'ステージ11 庭の鏡面迷宮',
+      lines: [
+        '反攻が始まった。だが連邦は庭園に鏡面の迷宮を築いていた。',
+        '守ったはずの庭が、敵の砦になっている。',
+        '取り戻す。何度でも。'
+      ],
+      clear: '庭園は戻った。花の名前が、出てこない。'
+    },
+    {
+      badge: 'STAGE 12',
+      title: 'ステージ12 雪原の白銀要塞',
+      lines: [
+        '連邦は雪原に要塞を築き、春まで居座るつもりだ。',
+        '補給を断ち、要塞を孤立させる。',
+        '寒さより、頭の痛みが増してきた。'
+      ],
+      clear: '要塞は落ちた。冬が、終わりに近づく。'
+    },
+    {
+      badge: 'STAGE 13',
+      title: 'ステージ13 砂漠の決闘（砂漠の狐）',
+      lines: [
+        '連邦のエース「砂漠の狐」が、一騎打ちを申し込んできた。',
+        '狐「お前の照準は、私が作った。真実を教えてやろう」',
+        '狐「お前は時間を止めてるんじゃない。脳を焼いて、未来を計算してるんだ」'
+      ],
+      clear: '狐は去った。真実だけが、残った。'
+    },
+    {
+      badge: 'STAGE 14',
+      title: 'ステージ14 海辺の最終封鎖',
+      lines: [
+        '真実を知っても、戦いは終わらない。',
+        '連邦艦隊が最後の封鎖線を張った。',
+        '公国放送「リコシェ号、照準……お願い、もう使わないで」'
+      ],
+      clear: '封鎖は解けた。あと、一つだけだ。'
+    },
+    {
+      badge: 'STAGE 15',
+      title: 'ステージ15 夜戦の決闘・最終決戦（総司令官）',
+      lines: [
+        '連邦総司令官の巨大戦車が、首都へ迫る。',
+        '物量こそ正義と信じる男との、最後の決闘。',
+        'これが最後の演算だ。全部、持っていけ。'
+      ],
+      clear: '総司令官は倒れた。戦争は、終わった。'
+    }
+  ];
+  const STORY_ENDING = {
+    badge: 'ENDING',
+    title: 'エンディング',
+    isEnding: true,
+    lines: [
+      '平和になった公国。庭園には、また花が咲いている。',
+      '主人公は庭園を見て、初めて見るように笑った。「きれいだな」',
+      '公国放送「リコシェ号、帰還しました……！」',
+      '時間は、もう遅らせなくていい。'
+    ]
+  };
   // v5.4 通信対戦モード（ルームコード1vs1・共有スロー同期）定数
   const NET_WS_URL = 'wss://tank.umimachilab.com/ws';
   const NET_NAME_STORAGE_KEY = 'tank3d_net_name_v54';
@@ -7086,6 +7524,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
 
   const overlay = document.getElementById('overlay');
   const overlayCard = document.getElementById('overlay-card');
+  const btnStoryReset = document.getElementById('btn-story-reset');
   const btnHelp = document.getElementById('btn-help');
   const helpModal = document.getElementById('help-modal');
   const helpModalBackdrop = document.getElementById('help-modal-backdrop');
@@ -7096,6 +7535,17 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   const ovTag = document.getElementById('ov-tag');
   const ovTitle = document.getElementById('ov-title');
   const ovDesc = document.getElementById('ov-desc');
+  const ovStoryClear = document.getElementById('ov-story-clear');
+  const ovStoryClearText = document.getElementById('ov-story-clear-text');
+  const storyOverlay = document.getElementById('story-overlay');
+  const storyBackdrop = document.getElementById('story-backdrop');
+  const storyCard = document.getElementById('story-card');
+  const storyBadge = document.getElementById('story-badge');
+  const storyPage = document.getElementById('story-page');
+  const btnStorySkip = document.getElementById('btn-story-skip');
+  const storyTitle = document.getElementById('story-title');
+  const storyLines = document.getElementById('story-lines');
+  const storyTapHint = document.getElementById('story-tap-hint');
   const ovUnlockBanner = document.getElementById('ov-unlock-banner');
   const ovUnlockTitle = document.getElementById('ov-unlock-title');
   const ovUnlockSub = document.getElementById('ov-unlock-sub');
@@ -11908,8 +12358,14 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   let stageHintTimer = null;
   let unlockToastTimer = null;
   const state = {
-    mode: 'title', // 'title' | 'playing' | 'clear' | 'allclear' | 'gameover' | 'vs_result' | 'team_result'
+    mode: 'title', // 'title' | 'story' | 'playing' | 'clear' | 'allclear' | 'gameover' | 'vs_result' | 'team_result'
     gameMode: 'stage', // 'stage' | 'deathmatch' | 'versus' | 'team'
+    story: {
+      active: false,
+      queue: [],
+      index: 0,
+      onComplete: null
+    },
     titleTab: 'stage', // 'stage' | 'deathmatch' | 'versus' | 'team'
     titleTheme: 'garden', // 'garden' | 'snow' | 'desert' | 'beach' | 'night'
     cameraMode: 'portrait', // 'portrait' | 'tps'
@@ -13184,9 +13640,209 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   }
 
   // =========================================================
+  // v5.5 ストーリーモード（既読管理・開始前テキスト／エンディング表示）
+  // =========================================================
+  function loadStorySeen() {
+    const empty = { opening: false, stages: [], ending: false };
+    try {
+      const raw = window.localStorage.getItem(STORY_SEEN_STORAGE_KEY);
+      if (!raw) return empty;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return empty;
+      const stages = Array.isArray(parsed.stages)
+        ? parsed.stages
+          .map(function (n) { return Number(n); })
+          .filter(function (n, idx, arr) { return Number.isInteger(n) && n >= 0 && n < STORY_STAGES.length && arr.indexOf(n) === idx; })
+        : [];
+      return {
+        opening: !!parsed.opening,
+        stages: stages,
+        ending: !!parsed.ending
+      };
+    } catch (_) {
+      return empty;
+    }
+  }
+
+  function saveStorySeen(seen) {
+    try {
+      window.localStorage.setItem(STORY_SEEN_STORAGE_KEY, JSON.stringify({
+        opening: !!(seen && seen.opening),
+        stages: Array.isArray(seen && seen.stages) ? seen.stages : [],
+        ending: !!(seen && seen.ending)
+      }));
+    } catch (_) {}
+  }
+
+  function markStoryItemSeen(item) {
+    if (!item) return;
+    const seen = loadStorySeen();
+    if (item.key === 'opening') {
+      seen.opening = true;
+    } else if (item.key === 'ending') {
+      seen.ending = true;
+    } else if (typeof item.stageIndex === 'number' && item.stageIndex >= 0 && item.stageIndex < STORY_STAGES.length) {
+      if (seen.stages.indexOf(item.stageIndex) === -1) {
+        seen.stages.push(item.stageIndex);
+      }
+    }
+    saveStorySeen(seen);
+  }
+
+  function resetStorySeen() {
+    try {
+      window.localStorage.removeItem(STORY_SEEN_STORAGE_KEY);
+    } catch (_) {}
+  }
+
+  function buildPreStageStoryQueue(stageIndex) {
+    const seen = loadStorySeen();
+    const queue = [];
+    if (stageIndex === 0 && !seen.opening) {
+      queue.push({
+        key: 'opening',
+        badge: STORY_OPENING.badge,
+        title: STORY_OPENING.title,
+        lines: STORY_OPENING.lines,
+        isEnding: false
+      });
+    }
+    const st = STORY_STAGES[stageIndex];
+    if (st && seen.stages.indexOf(stageIndex) === -1) {
+      queue.push({
+        key: 'stage:' + stageIndex,
+        stageIndex: stageIndex,
+        badge: st.badge,
+        title: st.title,
+        lines: st.lines,
+        isEnding: false
+      });
+    }
+    return queue;
+  }
+
+  function renderStoryPage() {
+    if (!state.story.active || !storyOverlay) return;
+    const item = state.story.queue[state.story.index];
+    if (!item) return;
+    const total = state.story.queue.length;
+    const isLast = state.story.index >= total - 1;
+    if (storyCard) {
+      storyCard.classList.toggle('is-ending', !!item.isEnding);
+    }
+    if (storyBadge) {
+      storyBadge.textContent = item.badge || 'STORY';
+    }
+    if (storyPage) {
+      storyPage.textContent = total > 1 ? ((state.story.index + 1) + ' / ' + total) : '';
+    }
+    if (storyTitle) {
+      storyTitle.textContent = item.title || '';
+    }
+    if (storyLines) {
+      storyLines.innerHTML = '';
+      const lines = Array.isArray(item.lines) ? item.lines : [];
+      for (let i = 0; i < lines.length; i++) {
+        const p = document.createElement('p');
+        p.className = 'story-line';
+        p.textContent = lines[i];
+        storyLines.appendChild(p);
+      }
+    }
+    if (storyTapHint) {
+      if (!isLast) {
+        storyTapHint.textContent = 'タップで次へ ▶';
+      } else if (item.isEnding) {
+        storyTapHint.textContent = 'タップでクリア画面へ ▶';
+      } else {
+        storyTapHint.textContent = 'タップで出撃 ▶';
+      }
+    }
+  }
+
+  function closeStoryOverlay() {
+    state.story.active = false;
+    state.story.queue = [];
+    state.story.index = 0;
+    state.story.onComplete = null;
+    if (storyOverlay) {
+      storyOverlay.classList.remove('open');
+      storyOverlay.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function openStoryOverlay(queue, onComplete) {
+    if (!Array.isArray(queue) || queue.length === 0 || !storyOverlay) {
+      closeStoryOverlay();
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
+    state.story.active = true;
+    state.story.queue = queue.slice();
+    state.story.index = 0;
+    state.story.onComplete = typeof onComplete === 'function' ? onComplete : null;
+    state.mode = 'story';
+    resetInputs();
+    syncOverlay();
+    renderStoryPage();
+    storyOverlay.classList.add('open');
+    storyOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function advanceStoryOverlay() {
+    if (!state.story.active) return;
+    const cur = state.story.queue[state.story.index];
+    markStoryItemSeen(cur);
+    sfx.uiConfirm();
+    vibrateUi('tap');
+    if (state.story.index + 1 < state.story.queue.length) {
+      state.story.index += 1;
+      renderStoryPage();
+      return;
+    }
+    const cb = state.story.onComplete;
+    closeStoryOverlay();
+    if (typeof cb === 'function') cb();
+  }
+
+  function skipStoryOverlay() {
+    if (!state.story.active) return;
+    for (let i = state.story.index; i < state.story.queue.length; i++) {
+      markStoryItemSeen(state.story.queue[i]);
+    }
+    sfx.uiCancel();
+    vibrateUi('tap');
+    const cb = state.story.onComplete;
+    closeStoryOverlay();
+    if (typeof cb === 'function') cb();
+  }
+
+  function beginStagePlay(def, isDuelStage) {
+    state.mode = 'playing';
+    updateHUD();
+    updateSwordHUD();
+    syncOverlay();
+    if (isDuelStage) {
+      sfx.bossWarn();
+      sfx.voice('boss');
+      showWaveBanner('DUEL STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name + '（HP3 vs BOSS HP' + (def.enemies[0] ? def.enemies[0].hp : 6) + '）', 'boss', 2600);
+    } else {
+      sfx.voice('start');
+      showWaveBanner('STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name, 'stage', 2500);
+    }
+    if (state.stageIndex === 0 && state.firstLaunchStage1Run && !state.unlocks.tutorialDone) {
+      startControlTutorial();
+    } else {
+      hideControlTutorial();
+      showStageHint(def.hint, isDuelStage ? 4200 : 3500);
+    }
+  }
+
+  // =========================================================
   // ステージ生成・ロード
   // =========================================================
   function loadStage(index, startPlaying) {
+    closeStoryOverlay();
     if (startPlaying) trackMetric('start');
     state.gameMode = 'stage';
     state.vs.cpuAiming = false;
@@ -13575,26 +14231,20 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
     tpsCam.yaw = state.player.bodyAngle;
     computeDesiredTpsCamera(state.player.x, state.player.z, tpsCam.yaw, tpsCam.pos, tpsCam.look, state.player.y);
     tpsCam.initialized = true;
-    state.mode = startPlaying ? 'playing' : 'title';
     updateHUD();
     updateSwordHUD();
-    syncOverlay();
     if (startPlaying) {
-      if (isDuelStage) {
-        sfx.bossWarn();
-        sfx.voice('boss');
-        showWaveBanner('DUEL STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name + '（HP3 vs BOSS HP' + (def.enemies[0] ? def.enemies[0].hp : 6) + '）', 'boss', 2600);
+      const storyQueue = buildPreStageStoryQueue(state.stageIndex);
+      if (storyQueue.length > 0) {
+        openStoryOverlay(storyQueue, function () {
+          beginStagePlay(def, isDuelStage);
+        });
       } else {
-        sfx.voice('start');
-        showWaveBanner('STAGE ' + (state.stageIndex + 1) + ' / ' + STAGES.length, def.name, 'stage', 2500);
-      }
-      if (state.stageIndex === 0 && state.firstLaunchStage1Run && !state.unlocks.tutorialDone) {
-        startControlTutorial();
-      } else {
-        hideControlTutorial();
-        showStageHint(def.hint, isDuelStage ? 4200 : 3500);
+        beginStagePlay(def, isDuelStage);
       }
     } else {
+      state.mode = 'title';
+      syncOverlay();
       hideControlTutorial();
     }
   }
@@ -13948,6 +14598,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   }
 
   function startDeathmatch(startPlaying) {
+    closeStoryOverlay();
     const shouldPlay = startPlaying !== false;
     if (shouldPlay) trackMetric('deathmatch_start');
     state.gameMode = 'deathmatch';
@@ -14439,6 +15090,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   }
 
   function startVersus(diffId, startPlaying) {
+    closeStoryOverlay();
     const shouldPlay = startPlaying !== false;
     if (shouldPlay) trackMetric('versus_start');
     const chosenDiff = setVersusDifficulty(diffId || state.vs.difficulty || 'normal');
@@ -17187,6 +17839,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
   }
 
   function startTeamBattle(formatId, diffId, startPlaying) {
+    closeStoryOverlay();
     const shouldPlay = startPlaying !== false;
     if (shouldPlay) trackMetric('team_start');
     const chosenFmt = setTeamFormat(formatId || state.team.format || '2v2');
@@ -18706,7 +19359,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.4';
+    const themeTagText = theme.label + ' / v5.5';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -19150,11 +19803,15 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
     if (wasTitle !== isTitle) {
       fitCamera();
     }
-    if (state.mode === 'playing') {
+    if (state.mode === 'playing' || state.mode === 'story') {
       overlay.classList.add('hidden');
       overlay.classList.remove('title-mode');
       closeEquipDrawer();
       closeHelpModal();
+      if (state.mode === 'story') {
+        hideStageHint();
+        hideControlTutorial();
+      }
       updateDuelBossHUD();
       return;
     }
@@ -19169,6 +19826,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
     }
     ovTag.className = 'card-tag';
     if (ovPrimary) ovPrimary.classList.remove('launch-dm', 'launch-vs', 'launch-team', 'launch-online', 'is-launch-2line');
+    if (ovStoryClear) ovStoryClear.style.display = 'none';
     if (ovUnlockBanner) ovUnlockBanner.style.display = 'none';
     if (ovResultBox) ovResultBox.style.display = 'none';
     if (ovDmResult) ovDmResult.style.display = 'none';
@@ -19183,7 +19841,7 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.4';
+      ovTag.textContent = '3D DIORAMA v5.5';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
       ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
@@ -19322,6 +19980,13 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
       ovDesc.textContent = isAll
         ? '庭・雪原・砂漠・海辺・ナイト工場すべての立体リコシェを制覇しました！'
         : '見事な立体リコシェ！次のステージへ進みます。';
+      if (ovStoryClear && state.gameMode === 'stage') {
+        const storyDef = STORY_STAGES[state.stageIndex];
+        if (storyDef && storyDef.clear) {
+          if (ovStoryClearText) ovStoryClearText.textContent = storyDef.clear;
+          ovStoryClear.style.display = 'flex';
+        }
+      }
 
       if (ovResultBox) {
         const shot = state.lastKillShot || { bounces: 0, source: 'bullet', theme: state.theme, points: [] };
@@ -22171,7 +22836,9 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
     }
     input.keys.add(ev.code);
     if (ev.code === 'Escape') {
-      if (helpModal && helpModal.classList.contains('open')) {
+      if (state.mode === 'story' && state.story.active) {
+        skipStoryOverlay();
+      } else if (helpModal && helpModal.classList.contains('open')) {
         closeHelpModal();
       } else if (equipDrawer && equipDrawer.classList.contains('open')) {
         closeEquipDrawer();
@@ -22180,11 +22847,13 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
       }
     } else if (ev.code === 'KeyV') {
       setCameraMode(state.cameraMode === 'tps' ? 'portrait' : 'tps', true);
-    } else if (ev.code === 'KeyR' && state.mode !== 'title') {
+    } else if (ev.code === 'KeyR' && state.mode !== 'title' && state.mode !== 'story') {
       if (state.gameMode === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
       else if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
       else if (state.gameMode === 'deathmatch') startDeathmatch(true);
       else loadStage(state.stageIndex, true);
+    } else if ((ev.code === 'Enter' || ev.code === 'Space') && state.mode === 'story' && state.story.active) {
+      if (!ev.repeat) advanceStoryOverlay();
     } else if ((ev.code === 'Enter' || ev.code === 'Space') && state.mode !== 'playing') {
       const modalOpen = (equipDrawer && equipDrawer.classList.contains('open')) || (helpModal && helpModal.classList.contains('open'));
       if (!modalOpen) ovPrimary.click();
@@ -22551,6 +23220,43 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
       sfx.uiCancel();
       vibrateUi('tap');
       closeEquipDrawer();
+    });
+  }
+
+  if (btnStoryReset) {
+    let storyResetFeedbackTimer = null;
+    btnStoryReset.addEventListener('click', function () {
+      sfx.unlock();
+      sfx.uiConfirm();
+      vibrateUi('tap');
+      resetStorySeen();
+      btnStoryReset.classList.add('is-done');
+      btnStoryReset.textContent = '既読リセット済';
+      if (storyResetFeedbackTimer) clearTimeout(storyResetFeedbackTimer);
+      storyResetFeedbackTimer = setTimeout(function () {
+        storyResetFeedbackTimer = null;
+        btnStoryReset.classList.remove('is-done');
+        btnStoryReset.textContent = 'ストーリー再読';
+      }, 1800);
+    });
+  }
+  if (btnStorySkip) {
+    btnStorySkip.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      sfx.unlock();
+      skipStoryOverlay();
+    });
+  }
+  if (storyCard) {
+    storyCard.addEventListener('click', function () {
+      sfx.unlock();
+      advanceStoryOverlay();
+    });
+  }
+  if (storyBackdrop) {
+    storyBackdrop.addEventListener('click', function () {
+      sfx.unlock();
+      advanceStoryOverlay();
     });
   }
 
@@ -25696,9 +26402,23 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
       if (state.finalSlowTimer === 0 && state.mode === 'playing') {
         sfx.clear();
         sfx.voice('clear');
-        state.mode = state.stageIndex + 1 >= STAGES.length ? 'allclear' : 'clear';
+        const nextMode = state.stageIndex + 1 >= STAGES.length ? 'allclear' : 'clear';
         resetInputs();
-        syncOverlay();
+        if (state.gameMode === 'stage' && nextMode === 'allclear') {
+          openStoryOverlay([{
+            key: 'ending',
+            badge: STORY_ENDING.badge,
+            title: STORY_ENDING.title,
+            lines: STORY_ENDING.lines,
+            isEnding: true
+          }], function () {
+            state.mode = 'allclear';
+            syncOverlay();
+          });
+        } else {
+          state.mode = nextMode;
+          syncOverlay();
+        }
       }
     } else if (slowEngaged) {
       timeScale = SLOW_SCALE;
@@ -26169,7 +26889,16 @@ window.VOICE_DATA={"start": ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAA
     findNearestFloorTileForNet: findNearestFloorTileForNet,
     updateOnlineOpponent: updateOnlineOpponent,
     updateOnlinePlayerMoveSync: updateOnlinePlayerMoveSync,
-    showOnlineDisconnected: showOnlineDisconnected
+    showOnlineDisconnected: showOnlineDisconnected,
+    // v5.5 ストーリーモードハンドル
+    STORY_SEEN_STORAGE_KEY: STORY_SEEN_STORAGE_KEY,
+    STORY_OPENING: STORY_OPENING,
+    STORY_STAGES: STORY_STAGES,
+    STORY_ENDING: STORY_ENDING,
+    loadStorySeen: loadStorySeen,
+    resetStorySeen: resetStorySeen,
+    advanceStoryOverlay: advanceStoryOverlay,
+    skipStoryOverlay: skipStoryOverlay
   };
 
   // 自機カラー・アクセサリー・装備復元・段階解放初期化・初期ステージロード＆ループ開始
