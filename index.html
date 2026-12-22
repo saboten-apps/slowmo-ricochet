@@ -3748,6 +3748,77 @@
     transition: transform 0.05s var(--um-ease-press);
   }
 
+  /* v6.0 決着リプレイ */
+  .result-card-actions { flex-wrap: wrap; }
+  #btn-replay { flex: 1 0 100%; }
+
+  #app.is-replay #viewport-wrap > :not(#gl-canvas),
+  #app.is-replay ~ #unlock-toast,
+  #app.is-replay #unlock-toast { visibility: hidden; }
+
+  #replay-ui {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 14;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--toy-ink);
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  #app.is-replay #replay-ui { display: block; }
+
+  .replay-tag,
+  .replay-skip,
+  .replay-title {
+    position: absolute;
+    border: 2.5px solid var(--toy-ink);
+    border-radius: var(--um-radius-tag);
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .replay-tag {
+    top: 60px;
+    left: 12px;
+    padding: 4px 10px;
+    background: var(--toy-red);
+    color: var(--toy-paper-white);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+
+  .replay-skip {
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 18px;
+    background: var(--toy-paper-white);
+    font-size: 13px;
+  }
+
+  .replay-title {
+    top: 100px;
+    left: 50%;
+    padding: 6px 16px;
+    background: var(--toy-yellow);
+    box-shadow: 4px 4px 0 var(--toy-ink);
+    font-size: 21px;
+    opacity: 0;
+    transform: translateX(-50%) rotate(-2deg) scale(1.5);
+    transition: opacity 0.12s, transform 0.18s;
+  }
+
+  #replay-ui.is-hit .replay-title {
+    opacity: 1;
+    transform: translateX(-50%) rotate(-2deg) scale(1);
+  }
+
   /* v5.9 リザルトが縦に長くても「次のステージへ」等を常に見せる */
   #overlay:not(.title-mode) .card-actions {
     position: sticky;
@@ -5240,6 +5311,13 @@
     </div>
   </section>
 
+  <!-- v6.0 決着リプレイ（画面全体のタップでスキップ） -->
+  <button id="replay-ui" type="button" aria-label="リプレイをスキップ">
+    <span class="replay-tag">▶ REPLAY</span>
+    <span id="replay-title" class="replay-title"></span>
+    <span class="replay-skip">タップでスキップ</span>
+  </button>
+
   <!-- モーダルオーバーレイ（タイトル1画面化＆リザルト） -->
   <div id="overlay" class="title-mode">
     <div id="title-top-bar">
@@ -5253,14 +5331,14 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.9</span>
+          <span class="title-ver-pill">v6.0</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.9</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v6.0</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
       <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦</p>
       <div id="ov-story-clear" class="ov-story-clear" style="display:none;" role="status">
@@ -5282,6 +5360,7 @@
         <div id="res-stats" class="result-stats-row"></div>
         <canvas id="result-card-canvas" width="480" height="640"></canvas>
         <div class="result-card-actions">
+          <button id="btn-replay" class="btn-save-card" type="button">▶ リプレイ</button>
           <button id="btn-share-card" class="btn-share-card" type="button">画像をシェア</button>
           <button id="btn-save-card" class="btn-save-card" type="button">PNG保存</button>
         </div>
@@ -5612,7 +5691,7 @@
         </div>
         <div class="help-item">
           <div class="help-item-title">★3評価と跳弾スコア（ステージ）</div>
-          <div class="help-item-body">★は「クリア」「規定弾数以内でクリア」「2回以上反射した弾で撃破（ボスは命中でもOK）」の3つ。別々の挑戦で集めてもOK。連射・散弾は1回の発射で1発と数えます。反射が多いほど、1発でまとめて倒すほど、弾を残すほど高得点。</div>
+          <div class="help-item-body">★は「クリア」「規定弾数以内でクリア」「2回以上反射した弾で撃破（ボスは命中でもOK）」の3つ。別々の挑戦で集めてもOK。連射・散弾は1回の発射で1発と数えます。反射が多いほど、1発でまとめて倒すほど、弾を残すほど高得点。反射や誘爆で決めると、とどめの一発がリプレイ再生されます（クリア画面の「リプレイ」でも見られます）。</div>
         </div>
         <div class="help-item help-item-snipe">
           <div class="help-item-title">アイテム図鑑：⊕ スナイプ ＆ 各種パワーアップ</div>
@@ -7778,6 +7857,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const ovResultBox = document.getElementById('ov-result-box');
   const resTitle = document.getElementById('res-title');
   const resSub = document.getElementById('res-sub');
+  const replayUi = document.getElementById('replay-ui');
+  const replayTitle = document.getElementById('replay-title');
+  const btnReplay = document.getElementById('btn-replay');
   const resRating = document.getElementById('res-rating');
   const runGoal = document.getElementById('run-goal');
   const resTimeRow = document.getElementById('res-time-row');
@@ -8907,6 +8989,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     laserEyeGlow: new THREE.MeshBasicMaterial({ color: 0xff2a4b }),
 
     // バウンド増幅4段階マテリアル（0:白 → 1:黄 → 2:橙 → 3:赤）
+    replayDot: new THREE.MeshBasicMaterial({ color: 0xfacc15 }),
     ampBullets: [
       new THREE.MeshPhongMaterial({ color: 0xf8fafc, emissive: 0xbae6fd, emissiveIntensity: 0.55 }),
       new THREE.MeshPhongMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.72 }),
@@ -14676,6 +14759,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function loadStage(index, startPlaying) {
     closeStoryOverlay();
     if (startPlaying) trackMetric('start');
+    resetReplay();
     state.gameMode = 'stage';
     state.vs.cpuAiming = false;
     state.vs.cpuSlowGauge = getCpuSlowGaugeMax();
@@ -20204,7 +20288,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.9';
+    const themeTagText = theme.label + ' / v6.0';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -20664,7 +20748,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if (wasTitle !== isTitle) {
       fitCamera();
     }
-    if (state.mode === 'playing' || state.mode === 'story') {
+    if (state.mode === 'playing' || state.mode === 'story' || state.mode === 'replay') {
       overlay.classList.add('hidden');
       overlay.classList.remove('title-mode');
       closeEquipDrawer();
@@ -20702,7 +20786,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.9';
+      ovTag.textContent = '3D DIORAMA v6.0';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
       ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
@@ -21633,6 +21717,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   // エフェクト（パーティクル・レンガ破片・リング・小爆発）
   // =========================================================
   function spawnParticles(x, y, z, colorHex, count, speed, isBrick) {
+    recordReplayEvent(spawnParticles, arguments);
     const mat = isBrick ? MATS.brickDebris : new THREE.MeshBasicMaterial({ color: colorHex });
     const geo = isBrick ? GEOS.brickChunk : GEOS.particle;
     for (let i = 0; i < count; i++) {
@@ -21656,6 +21741,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function spawnSnipeTrailSegment(x1, z1, x2, z2, y, isBounced) {
+    recordReplayEvent(spawnSnipeTrailSegment, arguments);
     const dx = x2 - x1;
     const dz = z2 - z1;
     const len = Math.hypot(dx, dz);
@@ -21682,6 +21768,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function spawnRing(x, y, z, colorHex, maxRadius, dur, useRawDt) {
+    recordReplayEvent(spawnRing, arguments);
     const mat = new THREE.MeshBasicMaterial({
       color: colorHex,
       side: THREE.DoubleSide,
@@ -21696,6 +21783,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function spawnBlastSphere(x, y, z, radius, colorHex) {
+    recordReplayEvent(spawnBlastSphere, arguments);
     const mat = new THREE.MeshBasicMaterial({
       color: colorHex,
       transparent: true,
@@ -21709,6 +21797,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function spawnSlashArc(x, y, z, centerAngle, radius, arcRad, colorHex, rimHex, dur) {
+    recordReplayEvent(spawnSlashArc, arguments);
     const group = new THREE.Group();
     group.position.set(x, y + 0.48, z);
     group.rotation.y = -centerAngle - 0.14;
@@ -21755,6 +21844,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function triggerShake(mag, dur) {
+    recordReplayEvent(triggerShake, arguments);
     state.shakeMag = Math.max(state.shakeMag, mag);
     state.shakeTime = Math.max(state.shakeTime, dur);
   }
@@ -21824,6 +21914,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function spawnBouncePopup(x, y, z, bounces) {
+    recordReplayEvent(spawnBouncePopup, arguments);
     if (!bounces || bounces < 2) return;
     const mat = new THREE.SpriteMaterial({
       map: getBouncePopupTexture(bounces),
@@ -21897,6 +21988,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function spawnFlyingTurret(enemy) {
+    recordReplayEvent(spawnFlyingTurret, arguments);
     if (!enemy || !enemy.mesh || !enemy.mesh.userData || !enemy.mesh.userData.turretGroup) return;
     const turret = enemy.mesh.userData.turretGroup;
     const ud = enemy.mesh.userData;
@@ -21914,6 +22006,13 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     turret.getWorldQuaternion(wQuat);
     turret.getWorldScale(wScale);
 
+    // リプレイで砲塔を元の位置へ戻すために取り付け状態を控える
+    ud.turretHome = {
+      parent: turret.parent,
+      position: turret.position.clone(),
+      quaternion: turret.quaternion.clone(),
+      scale: turret.scale.clone()
+    };
     if (turret.parent) turret.parent.remove(turret);
     turret.position.copy(wPos);
     turret.quaternion.copy(wQuat);
@@ -21969,7 +22068,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function breakBrickTile(tile) {
     if (!tile || tile.type !== 'brick') return;
     if (tile.mesh) {
-      stageGroup.remove(tile.mesh);
+      recordReplayEvent(removeStageMesh, [tile.mesh]);
+      removeStageMesh(tile.mesh);
       tile.mesh = null;
     }
     tile.type = 'floor';
@@ -21996,7 +22096,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function shatterGlassTile(tile) {
     if (!tile || tile.type !== 'glass') return;
     if (tile.mesh) {
-      stageGroup.remove(tile.mesh);
+      recordReplayEvent(removeStageMesh, [tile.mesh]);
+      removeStageMesh(tile.mesh);
       tile.mesh = null;
     }
     tile.type = 'floor';
@@ -22599,6 +22700,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           state.lastUnlockedItems = processStageClearUnlocks(state.stageIndex);
         }
         hideControlTutorial();
+        replay.killT = replay.clock;
+        replay.killPos.set(enemy.x, 0.5, enemy.z);
         // 決着時の0.9秒フィニッシュスロー（0.15倍速＋微ズーム＋紙吹雪）
         state.finalSlowTimer = FINISH_SLOW_DURATION;
         state.zoomTarget.set(enemy.x, enemy.y + 0.3, enemy.z);
@@ -22903,6 +23006,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       mesh: mesh,
       shadow: shadow
     };
+    mesh.userData.bulletId = bullet.id;
     state.bullets.push(bullet);
     return bullet;
   }
@@ -23742,6 +23846,11 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     sfx.unlock();
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].indexOf(ev.code) !== -1) {
       ev.preventDefault();
+    }
+    if (state.mode === 'replay') {
+      ev.preventDefault(); // Enterで「リプレイ」ボタンが再度押されるのを防ぐ
+      if (!ev.repeat && ['Escape', 'Enter', 'Space', 'KeyR'].indexOf(ev.code) !== -1) skipReplay();
+      return;
     }
     input.keys.add(ev.code);
     if (ev.code === 'Escape') {
@@ -27338,6 +27447,403 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   let lastTs = performance.now();
+  // =========================================================
+  // v6.0 決着リプレイ（ステージモードのみ）
+  // 直近の戦場の動き・エフェクト・効果音を記録し、とどめの一発を弾を追うカメラで再現する
+  // =========================================================
+  const REPLAY_FRAME_STEP = 1 / 60;   // 記録間隔（ゲーム内時間）
+  const REPLAY_MAX_FRAMES = 460;      // 約7.6秒ぶん
+  const REPLAY_STRIDE = 12;
+  const REPLAY_LEAD_IN = 0.22;        // 発射の少し前から再生
+  const REPLAY_FLIGHT_SEC = 2.8;      // 弾の飛行を見せる目安時間（実時間）
+  const REPLAY_TAIL_SEC = 1.5;        // 決着後の余韻（実時間）
+  const REPLAY_DOT_GAP = 0.3;
+  const REPLAY_FOV = 50;
+
+  const replay = {
+    frames: [],
+    pool: [],
+    events: [],
+    clock: 0,
+    lastFrameT: -1,
+    killT: -1,
+    killPos: new THREE.Vector3(),
+    active: false
+  };
+
+  function removeStageMesh(mesh) {
+    stageGroup.remove(mesh);
+  }
+
+  function resetReplay() {
+    replay.active = false;
+    if (appEl) appEl.classList.remove('is-replay');
+    while (replay.frames.length) recycleReplayFrame(replay.frames.pop());
+    replay.events.length = 0;
+    replay.clock = 0;
+    replay.lastFrameT = -1;
+    replay.killT = -1;
+  }
+
+  function recycleReplayFrame(frame) {
+    frame.meshes.length = 0;
+    frame.mats.length = 0;
+    replay.pool.push(frame);
+  }
+
+  function isReplayRecording() {
+    return state.mode === 'playing' && state.gameMode === 'stage';
+  }
+
+  function recordReplayEvent(fn, args) {
+    if (!isReplayRecording()) return;
+    replay.events.push({ t: replay.clock, fn: fn, args: Array.prototype.slice.call(args) });
+  }
+
+  // 効果音も同じ仕組みで記録（ボイスとUI音は対象外）
+  ['fire', 'snipeFire', 'arcFire', 'enemyFire', 'laserFire', 'bounce', 'shieldDeflect', 'rampLaunch', 'airbankBounce',
+    'explosion', 'drumExplosion', 'swordSlash', 'swordHit', 'bossHit', 'snipeHit', 'brickBreak', 'glassCrack', 'glassShatter'
+  ].forEach(function (name) {
+    const orig = sfx[name];
+    if (typeof orig !== 'function') return;
+    sfx[name] = function () {
+      recordReplayEvent(orig, arguments);
+      return orig.apply(sfx, arguments);
+    };
+  });
+
+  function recordReplayFrame(simDt) {
+    if (!isReplayRecording()) return;
+    replay.clock += simDt;
+    if (replay.clock - replay.lastFrameT >= REPLAY_FRAME_STEP) captureReplayFrame();
+  }
+
+  function captureReplayFrame() {
+    const kids = entityGroup.children;
+    const frame = replay.pool.pop() || { t: 0, lift: 0, meshes: [], mats: [], data: new Float32Array(0) };
+    if (frame.data.length < kids.length * REPLAY_STRIDE) {
+      frame.data = new Float32Array((kids.length + 8) * REPLAY_STRIDE);
+    }
+    frame.t = replay.clock;
+    frame.lift = state.liftClock || 0;
+    const d = frame.data;
+    for (let i = 0, o = 0; i < kids.length; i++, o += REPLAY_STRIDE) {
+      const m = kids[i];
+      const ud = m.userData;
+      frame.meshes.push(m);
+      frame.mats.push(m.isMesh ? m.material : null);
+      d[o] = m.position.x;
+      d[o + 1] = m.position.y;
+      d[o + 2] = m.position.z;
+      d[o + 3] = m.rotation.x;
+      d[o + 4] = m.rotation.y;
+      d[o + 5] = m.rotation.z;
+      d[o + 6] = m.scale.x;
+      d[o + 7] = m.scale.y;
+      d[o + 8] = m.scale.z;
+      d[o + 9] = ud.bodyGroup ? ud.bodyGroup.rotation.y : 0;
+      d[o + 10] = ud.turretGroup ? ud.turretGroup.rotation.y : 0;
+      d[o + 11] = m.visible ? 1 : 0;
+    }
+    replay.frames.push(frame);
+    replay.lastFrameT = frame.t;
+    if (replay.frames.length > REPLAY_MAX_FRAMES) {
+      recycleReplayFrame(replay.frames.shift());
+      const oldest = replay.frames[0].t;
+      let drop = 0;
+      while (drop < replay.events.length && replay.events[drop].t < oldest) drop++;
+      if (drop > 0) replay.events.splice(0, drop);
+    }
+  }
+
+  // 見どころのある決着だけ自動再生（それ以外もリザルトのボタンから見られる）
+  function shouldAutoReplay() {
+    const shot = state.lastKillShot;
+    if (!shot || replay.frames.length < 2) return false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    const multi = !!(state.run && shot.bulletId && state.run.killsByBullet[shot.bulletId] >= 2);
+    return isCurrentStageDuel() || multi || shot.bounces >= 1 || shot.source === 'drum' ||
+      shot.source === 'parabolic' || !!shot.usedAirbank;
+  }
+
+  function clearReplayFx() {
+    [state.particles, state.rings, state.blasts, state.slashes, state.snipeTrails,
+      state.flyingTurrets, state.confetti, state.popups].forEach(function (list) { list.length = 0; });
+    clearGroup(fxGroup);
+    state.shakeTime = 0;
+    state.shakeMag = 0;
+  }
+
+  function startReplay(onDone) {
+    const frames = replay.frames;
+    const shot = state.lastKillShot;
+    if (replay.active || frames.length < 2 || !shot) {
+      onDone();
+      return;
+    }
+
+    // 弾の軌跡を集める
+    const path = [];
+    let bulletMesh = null;
+    if (shot.bulletId) {
+      for (let f = 0; f < frames.length; f++) {
+        const idx = bulletMesh
+          ? frames[f].meshes.indexOf(bulletMesh)
+          : frames[f].meshes.findIndex(function (m) { return m.userData.bulletId === shot.bulletId; });
+        if (idx < 0) continue;
+        bulletMesh = frames[f].meshes[idx];
+        const o = idx * REPLAY_STRIDE;
+        path.push({ t: frames[f].t, x: frames[f].data[o], y: frames[f].data[o + 1], z: frames[f].data[o + 2] });
+      }
+    }
+
+    const killT = replay.killT;
+    const firedT = path.length ? path[0].t : killT - 1.0;
+    replay.active = true;
+    replay.onDone = onDone;
+    replay.path = path;
+    replay.t = Math.max(frames[0].t, firedT - REPLAY_LEAD_IN);
+    replay.rate = Math.max(0.3, Math.min(1.5, (killT - firedT) / REPLAY_FLIGHT_SEC));
+    replay.realTime = 0;
+    replay.tail = 0;
+    replay.frameIdx = 0;
+    replay.camReady = false;
+
+    // 盤面を開始時点へ巻き戻す（砲塔・壊れた壁）
+    clearReplayFx();
+    hideAimPreview();
+    for (let i = 0; i < state.enemies.length; i++) {
+      const ud = state.enemies[i].mesh.userData;
+      const home = ud.turretHome;
+      if (ud.hpSprite) ud.hpSprite.visible = false; // 表示は撃破後のHP0のままなので隠す
+      if (home && ud.turretGroup.parent !== home.parent) {
+        ud.turretGroup.position.copy(home.position);
+        ud.turretGroup.quaternion.copy(home.quaternion);
+        ud.turretGroup.scale.copy(home.scale);
+        home.parent.add(ud.turretGroup);
+      }
+    }
+    replay.eventIdx = replay.events.findIndex(function (ev) { return ev.t >= replay.t; });
+    if (replay.eventIdx < 0) replay.eventIdx = replay.events.length;
+    for (let i = replay.eventIdx; i < replay.events.length; i++) {
+      if (replay.events[i].fn === removeStageMesh) stageGroup.add(replay.events[i].args[0]);
+    }
+
+    // 弾道の点線
+    const dots = [];
+    path.forEach(function (p) {
+      const last = dots[dots.length - 1];
+      if (!last || Math.hypot(p.x - last.x, p.y - last.y, p.z - last.z) >= REPLAY_DOT_GAP) dots.push(p);
+    });
+    replay.dots = dots;
+    replay.dotMesh = null;
+    if (dots.length) {
+      const inst = new THREE.InstancedMesh(GEOS.particle, MATS.replayDot, dots.length);
+      const mtx = new THREE.Matrix4();
+      dots.forEach(function (p, i) { inst.setMatrixAt(i, mtx.makeScale(0.6, 0.6, 0.6).setPosition(p.x, p.y, p.z)); });
+      inst.count = 0;
+      inst.frustumCulled = false;
+      fxGroup.add(inst);
+      replay.dotMesh = inst;
+    }
+
+    state.mode = 'replay';
+    if (replayTitle) replayTitle.textContent = getShotTitle(shot).title;
+    if (replayUi) replayUi.classList.remove('is-hit');
+    if (appEl) appEl.classList.add('is-replay');
+    syncOverlay();
+    applyReplayFrame(replay.t);
+  }
+
+  function applyReplayFrame(t) {
+    const frames = replay.frames;
+    while (replay.frameIdx < frames.length - 2 && frames[replay.frameIdx + 1].t <= t) replay.frameIdx++;
+    const a = frames[replay.frameIdx];
+    const b = frames[replay.frameIdx + 1];
+    const u = Math.max(0, Math.min(1, (t - a.t) / Math.max(1e-6, b.t - a.t)));
+    const cur = u >= 1 ? b : a;
+
+    const kids = entityGroup.children;
+    for (let i = kids.length - 1; i >= 0; i--) {
+      if (cur.meshes.indexOf(kids[i]) < 0) entityGroup.remove(kids[i]);
+    }
+    for (let i = 0; i < cur.meshes.length; i++) {
+      const m = cur.meshes[i];
+      if (m.parent !== entityGroup) entityGroup.add(m);
+      const o = i * REPLAY_STRIDE;
+      const d = cur.data;
+      const j = cur === b ? i : (b.meshes[i] === m ? i : b.meshes.indexOf(m));
+      const e = j < 0 ? d : b.data;
+      const q = j < 0 ? o : j * REPLAY_STRIDE;
+      const mix = function (k) { return d[o + k] + (e[q + k] - d[o + k]) * u; };
+      const mixAngle = function (k) { return d[o + k] + normAngle(e[q + k] - d[o + k]) * u; };
+      m.position.set(mix(0), mix(1), mix(2));
+      m.rotation.set(d[o + 3], mixAngle(4), d[o + 5]);
+      m.scale.set(d[o + 6], d[o + 7], d[o + 8]);
+      if (m.userData.bodyGroup) m.userData.bodyGroup.rotation.y = mixAngle(9);
+      if (m.userData.turretGroup && m.userData.turretGroup.parent !== fxGroup) m.userData.turretGroup.rotation.y = mixAngle(10);
+      m.visible = d[o + 11] > 0;
+      if (cur.mats[i]) m.material = cur.mats[i];
+    }
+    state.liftClock = a.lift + (b.lift - a.lift) * u;
+    updateLifts(0);
+  }
+
+  // 戻り値：エフェクトに渡すゲーム内時間の進み
+  function updateReplay(rawDt) {
+    const prevT = replay.t;
+    replay.realTime += rawDt;
+    const toKill = replay.killT - replay.t;
+    let rate = replay.rate;
+    if (toKill <= 0) {
+      replay.tail += rawDt;
+      rate = replay.tail < 0.7 ? 0.22 : 0.9;
+    } else if (toKill < 0.16) {
+      rate = Math.min(rate, 0.3); // 命中直前はさらにスロー
+    }
+    replay.slow = rate < 0.6;
+    replay.t += rawDt * rate;
+
+    applyReplayFrame(replay.t);
+    while (replay.eventIdx < replay.events.length && replay.events[replay.eventIdx].t <= replay.t) {
+      const ev = replay.events[replay.eventIdx++];
+      ev.fn.apply(null, ev.args);
+    }
+    if (replay.dotMesh) {
+      let n = replay.dotMesh.count;
+      while (n < replay.dots.length && replay.dots[n].t <= replay.t) n++;
+      replay.dotMesh.count = n;
+    }
+    if (toKill <= 0 && replayUi) replayUi.classList.add('is-hit');
+    if (replay.tail >= REPLAY_TAIL_SEC) finishReplay();
+    return replay.t - prevT;
+  }
+
+  function finishReplay() {
+    if (!replay.active) return;
+    replay.active = false;
+    // 途中で飛ばしても、盤面は必ず決着後の状態に揃える
+    const frames = replay.frames;
+    replay.frameIdx = frames.length - 2;
+    applyReplayFrame(frames[frames.length - 1].t);
+    for (; replay.eventIdx < replay.events.length; replay.eventIdx++) {
+      const ev = replay.events[replay.eventIdx];
+      if (ev.fn === removeStageMesh) ev.fn.apply(null, ev.args);
+    }
+    clearReplayFx();
+    if (appEl) appEl.classList.remove('is-replay');
+    replay.onDone();
+  }
+
+  function skipReplay() {
+    // 直前まで照準していた指の離しで飛ばないよう、開始直後は無視
+    if (state.mode !== 'replay' || replay.realTime < 0.35) return;
+    vibrateUi('tap');
+    finishReplay();
+  }
+
+  const replayCam = {
+    pos: new THREE.Vector3(),
+    look: new THREE.Vector3(),
+    dir: new THREE.Vector3(0, 0, -1),
+    target: new THREE.Vector3(),
+    up: new THREE.Vector3(0, 1, 0),
+    wantPos: new THREE.Vector3(),
+    wantLook: new THREE.Vector3()
+  };
+
+  function updateReplayCamera(rawDt) {
+    const cam = replayCam;
+    const path = replay.path;
+    const t = Math.min(replay.t, replay.killT);
+    let target = replay.killPos;
+    let height = 3.1;
+    let back = 3.7;
+    // 弾が飛んでいる間は弾を、消えた後（誘爆待ち・決着後）は撃破地点を追う
+    if (path.length > 1 && t < path[path.length - 1].t) {
+      let i = 0;
+      while (i < path.length - 2 && path[i + 1].t <= t) i++;
+      const p = path[i];
+      const n = path[i + 1];
+      const u = Math.max(0, Math.min(1, (t - p.t) / Math.max(1e-6, n.t - p.t)));
+      target = cam.target.set(p.x + (n.x - p.x) * u, p.y + (n.y - p.y) * u, p.z + (n.z - p.z) * u);
+      const len = Math.hypot(n.x - p.x, n.z - p.z);
+      if (len > 1e-4) {
+        const k = replay.camReady ? 1 - Math.exp(-rawDt * 3.2) : 1;
+        cam.dir.x += ((n.x - p.x) / len - cam.dir.x) * k;
+        cam.dir.z += ((n.z - p.z) / len - cam.dir.z) * k;
+      }
+    } else {
+      cam.dir.applyAxisAngle(cam.up, rawDt * 0.45);
+      height = 2.6;
+      back = 3.4;
+    }
+    const dirLen = Math.max(0.35, Math.hypot(cam.dir.x, cam.dir.z));
+    const dx = cam.dir.x / dirLen;
+    const dz = cam.dir.z / dirLen;
+    cam.wantLook.set(target.x + dx * 0.9, Math.min(target.y, 1.6), target.z + dz * 0.9);
+    cam.wantPos.set(target.x - dx * back, Math.max(height, target.y + 1.8), target.z - dz * back);
+    if (!replay.camReady) {
+      cam.pos.copy(cam.wantPos);
+      cam.look.copy(cam.wantLook);
+      replay.camReady = true;
+    } else {
+      cam.pos.lerp(cam.wantPos, 1 - Math.exp(-rawDt * 4.5));
+      cam.look.lerp(cam.wantLook, 1 - Math.exp(-rawDt * 8));
+    }
+    let sx = 0;
+    let sy = 0;
+    if (state.shakeTime > 0) {
+      state.shakeTime = Math.max(0, state.shakeTime - rawDt);
+      sx = (Math.random() - 0.5) * state.shakeMag * 0.7;
+      sy = (Math.random() - 0.5) * state.shakeMag * 0.7;
+      if (state.shakeTime === 0) state.shakeMag = 0;
+    }
+    if (camera.fov !== REPLAY_FOV) {
+      camera.fov = REPLAY_FOV;
+      camera.updateProjectionMatrix();
+    }
+    camera.position.set(cam.pos.x + sx, cam.pos.y + sy, cam.pos.z);
+    camera.lookAt(cam.look);
+  }
+
+  if (replayUi) replayUi.addEventListener('click', skipReplay);
+  if (btnReplay) {
+    btnReplay.addEventListener('click', function () {
+      const back = state.mode;
+      if (back !== 'clear' && back !== 'allclear') return;
+      sfx.unlock();
+      vibrateUi('tap');
+      startReplay(function () {
+        state.mode = back;
+        syncOverlay();
+      });
+    });
+  }
+
+  // 決着スロー後：クリア音→（最終面はエンディング）→リザルト
+  function finishStageClear() {
+    sfx.clear();
+    sfx.voice('clear');
+    const isLast = state.stageIndex + 1 >= STAGES.length;
+    const showResult = function () {
+      state.mode = isLast ? 'allclear' : 'clear';
+      syncOverlay();
+    };
+    if (!isLast) {
+      showResult();
+      return;
+    }
+    openStoryOverlay([{
+      key: 'ending',
+      badge: STORY_ENDING.badge,
+      title: STORY_ENDING.title,
+      art: STORY_ENDING.art || null,
+      lines: STORY_ENDING.lines,
+      isEnding: true
+    }], showResult);
+  }
+
   function animate(now) {
     requestAnimationFrame(animate);
     const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
@@ -27369,26 +27875,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       timeScale = FINISH_SLOW_SCALE;
       state.finalSlowTimer = Math.max(0, state.finalSlowTimer - rawDt);
       if (state.finalSlowTimer === 0 && state.mode === 'playing') {
-        sfx.clear();
-        sfx.voice('clear');
-        const nextMode = state.stageIndex + 1 >= STAGES.length ? 'allclear' : 'clear';
         resetInputs();
-        if (state.gameMode === 'stage' && nextMode === 'allclear') {
-          openStoryOverlay([{
-            key: 'ending',
-            badge: STORY_ENDING.badge,
-            title: STORY_ENDING.title,
-            art: STORY_ENDING.art || null,
-            lines: STORY_ENDING.lines,
-            isEnding: true
-          }], function () {
-            state.mode = 'allclear';
-            syncOverlay();
-          });
-        } else {
-          state.mode = nextMode;
-          syncOverlay();
-        }
+        captureReplayFrame();
+        if (shouldAutoReplay()) startReplay(finishStageClear);
+        else finishStageClear();
       }
     } else if (slowEngaged) {
       timeScale = SLOW_SCALE;
@@ -27412,9 +27902,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           : ('🎯 ' + oppWho + '照準中（ゲージ空）');
       }
     }
-    sfx.setSlow(slowEngaged);
+    sfx.setSlow(slowEngaged || (state.mode === 'replay' && replay.slow));
 
-    const simDt = rawDt * timeScale;
+    let simDt = rawDt * timeScale;
 
     if (state.mode === 'playing') {
       updateControlTutorial(rawDt);
@@ -27475,6 +27965,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           updateItems(simDt);
         }
       }
+      recordReplayFrame(simDt);
+    } else if (state.mode === 'replay') {
+      simDt = updateReplay(rawDt);
     } else {
       // タイトル画面プレビュー時もプロペラ回転＆リフト動作を軽く見せる
       updateLifts(rawDt);
@@ -27509,10 +28002,11 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     updateFX(simDt, rawDt);
     updateVersusReloadHUD();
-    updateCamera(rawDt);
+    if (state.mode === 'replay') updateReplayCamera(rawDt);
+    else updateCamera(rawDt);
 
     renderer.render(scene, camera);
-    if (state.cameraMode === 'tps') {
+    if (state.cameraMode === 'tps' && state.mode !== 'replay') {
       renderMinimap();
     }
   }
@@ -27593,6 +28087,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     loadBestTimes: loadBestTimes,
     recordStageClearTime: recordStageClearTime,
     loadStageRatings: loadStageRatings,
+    replay: replay,
     getStageShotPar: getStageShotPar,
     getTotalBestTime: getTotalBestTime,
     refreshStageSelectTimes: refreshStageSelectTimes,
