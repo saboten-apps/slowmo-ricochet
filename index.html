@@ -3350,6 +3350,72 @@
     margin: 7px 0 5px;
   }
 
+  /* v5.9 ★3評価 */
+  .run-goal {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    margin-left: 8px;
+    padding-left: 8px;
+    border-left: 2px solid var(--toy-ink);
+    font-size: 10.5px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--toy-ink);
+    flex-shrink: 0;
+  }
+
+  .run-goal.show { display: inline-flex; }
+  .run-goal .over { color: var(--toy-red); }
+
+  .stage-pill-btn .st-stars {
+    margin-left: auto;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--toy-ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .result-rating {
+    margin: 8px 0 6px;
+  }
+
+  .result-rating-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .result-stars {
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--toy-orange);
+  }
+
+  .result-score {
+    font-size: 16px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--toy-ink);
+  }
+
+  .result-goal {
+    display: flex;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--toy-ink-sub);
+  }
+
+  .result-goal.done { color: var(--toy-ink); }
+
   .result-time-chip {
     padding: 3px 8px;
     border-radius: var(--um-radius-tag);
@@ -3680,6 +3746,17 @@
     transform: translateY(var(--um-press-sm));
     box-shadow: 0 0.5px 0 var(--toy-ink);
     transition: transform 0.05s var(--um-ease-press);
+  }
+
+  /* v5.9 リザルトが縦に長くても「次のステージへ」等を常に見せる */
+  #overlay:not(.title-mode) .card-actions {
+    position: sticky;
+    bottom: -14px;
+    z-index: 2;
+    margin: 0 -15px -14px;
+    padding: 9px 15px 14px;
+    background: var(--toy-paper);
+    border-top: 2px solid var(--toy-ink);
   }
 
   .card-actions {
@@ -5087,6 +5164,7 @@
       <span id="slow-gauge-label">SLOW</span>
       <div id="slow-gauge-track"><div id="slow-gauge-fill"></div></div>
       <span id="slow-you-val" class="slow-gauge-val">4.0s</span>
+      <span id="run-goal" class="run-goal" title="★の条件：弾数と2回反射撃破"></span>
     </div>
     <span class="slow-boundary-divider" aria-hidden="true"></span>
     <div id="slow-cpu-row" class="slow-gauge-row cpu" aria-label="CPUスローゲージ">
@@ -5175,14 +5253,14 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v5.8</span>
+          <span class="title-ver-pill">v5.9</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v5.8</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v5.9</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
       <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦</p>
       <div id="ov-story-clear" class="ov-story-clear" style="display:none;" role="status">
@@ -5199,6 +5277,7 @@
       <div id="ov-result-box">
         <div id="res-title" class="result-shot-title">BANK SHOT</div>
         <div id="res-sub" class="result-shot-sub">1バウンド・リコシェ</div>
+        <div id="res-rating" class="result-rating"></div>
         <div id="res-time-row" class="result-time-row"></div>
         <div id="res-stats" class="result-stats-row"></div>
         <canvas id="result-card-canvas" width="480" height="640"></canvas>
@@ -5531,6 +5610,10 @@
           <div class="help-item-title">自動剣撃・リコシェ</div>
           <div class="help-item-body">剣アイテム取得（または装備「剣初期所持」）で近接射程の敵に自動剣撃。高い壁は反射（バウンドで強化）、低い壁は弾が通過。※自爆注意！</div>
         </div>
+        <div class="help-item">
+          <div class="help-item-title">★3評価と跳弾スコア（ステージ）</div>
+          <div class="help-item-body">★は「クリア」「規定弾数以内でクリア」「2回以上反射した弾で撃破（ボスは命中でもOK）」の3つ。別々の挑戦で集めてもOK。連射・散弾は1回の発射で1発と数えます。反射が多いほど、1発でまとめて倒すほど、弾を残すほど高得点。</div>
+        </div>
         <div class="help-item help-item-snipe">
           <div class="help-item-title">アイテム図鑑：⊕ スナイプ ＆ 各種パワーアップ</div>
           <div class="help-item-body"><strong>⊕ スナイプ（3発）</strong>：弾速2.5倍の超高威力狙撃弾。通常敵は一撃、ボス／決闘ボスに3ダメージ！反射1回まで伸びるレーザー照準線付き（同時1発・リロード約0.9秒）。ほか⚡貫通／🎯シーカー／☄アーク／🔥連射／✴散弾／🛸偵察／🛡シールド／⚔剣／💚回復が出現。</div>
@@ -5757,6 +5840,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const AMMO_STORAGE_KEY = 'tank3d_equip_ammo';
   const SUB_EQUIP_STORAGE_KEY = 'tank3d_equip_sub';
   const BEST_TIMES_STORAGE_KEY = 'tank3d_best_times_v3';
+  const STAGE_RATINGS_STORAGE_KEY = 'tank3d_stage_ratings_v59';
   const DEATHMATCH_BEST_STORAGE_KEY = 'tank3d_deathmatch_best_v33';
   const VERSUS_RECORD_STORAGE_KEY = 'tank3d_versus_records_v34';
   const TEAM_RECORD_STORAGE_KEY = 'tank3d_team_records_v53';
@@ -5791,6 +5875,20 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const VS_ITEM_SPAWN_INTERVAL = 8.0; // 約8秒間隔で空きマスへ出現
   const VS_MAX_GROUND_ITEMS = 2;      // 場に最大2個
   const VS_ITEM_POOL = ['shield', 'rapid', 'spread', 'power', 'seeker', 'arc', 'heal', 'sword', 'snipe'];
+  // v5.9 ★3評価・跳弾スコア
+  const PLAY_URL = 'https://tank.umimachilab.com/';
+  const STAR_CLEAR = 1;
+  const STAR_SHOTS = 2;
+  const STAR_BANK = 4;
+  const STAR_BANK_MIN_BOUNCES = 2;
+  const SHOT_PAR_SLACK = 2;                     // 規定弾数 = 敵の合計HP + 2
+  const SCORE_KILL_PER_HP = 100;
+  const SCORE_BOUNCE_BONUS = [0, 100, 300, 600]; // 反射0〜3回
+  const SCORE_DRUM_BONUS = 150;
+  const SCORE_AIRBANK_BONUS = 200;
+  const SCORE_MULTI_KILL_BONUS = 300;           // 同じ弾で2体目+300、3体目+600…
+  const SCORE_SHOT_LEFT_BONUS = 100;            // 規定弾数の残り1発ごと
+
   // v5.8 ストーリーモード定数・テキスト原稿（story-texts.md 詳説版 全文）
   const STORY_SEEN_STORAGE_KEY = 'tank3d_story_seen_v55';
   const STORY_OPENING = {
@@ -7680,6 +7778,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const ovResultBox = document.getElementById('ov-result-box');
   const resTitle = document.getElementById('res-title');
   const resSub = document.getElementById('res-sub');
+  const resRating = document.getElementById('res-rating');
+  const runGoal = document.getElementById('run-goal');
   const resTimeRow = document.getElementById('res-time-row');
   const resStats = document.getElementById('res-stats');
   const resultCardCanvas = document.getElementById('result-card-canvas');
@@ -12947,6 +13047,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     confetti: [],
     popups: [],
     lastKillShot: null,
+    run: null,        // v5.9 今回の挑戦（発射数・スコア）
+    lastRating: null, // v5.9 直近クリアの評価
     shakeTime: 0,
     shakeMag: 0,
     hitStopTimer: 0,
@@ -13145,6 +13247,145 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     } catch (_) {}
   }
 
+  // =========================================================
+  // v5.9 ★3評価・跳弾スコア（ステージモードのみ）
+  // =========================================================
+  function getStageShotPar(stageIdx) {
+    return STAGES[stageIdx].enemies.reduce(function (sum, e) {
+      return sum + (e.hp || (e.type === 'boss' ? BOSS_DEFAULT_HP : 1));
+    }, SHOT_PAR_SLACK);
+  }
+
+  function createStageRun(stageIdx) {
+    return { shots: 0, par: getStageShotPar(stageIdx), score: 0, bankHit: false, killsByBullet: {} };
+  }
+
+  // 計測中の挑戦を返す（ステージ以外・決着後は null）
+  function getActiveRun() {
+    if (state.gameMode !== 'stage' || state.mode !== 'playing' || state.stageClearedRecorded) return null;
+    return state.run;
+  }
+
+  function loadStageRatings() {
+    const out = {};
+    let parsed = null;
+    try {
+      parsed = JSON.parse(window.localStorage.getItem(STAGE_RATINGS_STORAGE_KEY) || 'null');
+    } catch (_) {}
+    const times = loadBestTimes();
+    for (let i = 0; i < STAGES.length; i++) {
+      const key = String(i);
+      const saved = (parsed && parsed[key]) || {};
+      let stars = (Number(saved.stars) || 0) & (STAR_CLEAR | STAR_SHOTS | STAR_BANK);
+      // v5.8以前にクリア済みの面は「クリア」の★を引き継ぐ
+      if (times[key] > 0) stars |= STAR_CLEAR;
+      const score = Number(saved.score);
+      if (stars) out[key] = { stars: stars, score: Number.isFinite(score) && score > 0 ? Math.round(score) : 0 };
+    }
+    return out;
+  }
+
+  function countStars(mask) {
+    return (mask & STAR_CLEAR ? 1 : 0) + (mask & STAR_SHOTS ? 1 : 0) + (mask & STAR_BANK ? 1 : 0);
+  }
+
+  function formatStars(mask) {
+    const n = countStars(mask);
+    return '★★★'.slice(0, n) + '☆☆☆'.slice(n);
+  }
+
+  function recordStageRating(stageIdx, run) {
+    const shotsLeft = Math.max(0, run.par - run.shots);
+    const score = run.score + shotsLeft * SCORE_SHOT_LEFT_BONUS;
+    const stars = STAR_CLEAR | (run.shots <= run.par ? STAR_SHOTS : 0) | (run.bankHit ? STAR_BANK : 0);
+    const ratings = loadStageRatings();
+    const key = String(stageIdx);
+    const prev = ratings[key] || { stars: 0, score: 0 };
+    ratings[key] = { stars: prev.stars | stars, score: Math.max(prev.score, score) };
+    try {
+      window.localStorage.setItem(STAGE_RATINGS_STORAGE_KEY, JSON.stringify(ratings));
+    } catch (_) {}
+    state.lastRating = {
+      stars: stars,
+      totalStars: ratings[key].stars,
+      score: score,
+      bestScore: ratings[key].score,
+      isBestScore: score > prev.score,
+      shots: run.shots,
+      par: run.par
+    };
+    return state.lastRating;
+  }
+
+  function countRunShot() {
+    const run = getActiveRun();
+    if (!run) return;
+    run.shots++;
+    updateRunGoalHUD();
+  }
+
+  // 自機の攻撃が敵に通ったときの加点（killed: この一撃で撃破するか）
+  function scoreStageHit(enemy, shotMeta, killed) {
+    const run = getActiveRun();
+    if (!run || !shotMeta) return;
+    const bounces = shotMeta.bounces || 0;
+    let gained = SCORE_BOUNCE_BONUS[Math.min(bounces, SCORE_BOUNCE_BONUS.length - 1)];
+    let multi = 0;
+    if (bounces >= STAR_BANK_MIN_BOUNCES) run.bankHit = true;
+    if (killed) {
+      gained += (enemy.maxHp || 1) * SCORE_KILL_PER_HP;
+      if (shotMeta.source === 'drum') gained += SCORE_DRUM_BONUS;
+      if (shotMeta.usedAirbank) gained += SCORE_AIRBANK_BONUS;
+      if (shotMeta.bulletId) {
+        multi = (run.killsByBullet[shotMeta.bulletId] || 0) + 1;
+        run.killsByBullet[shotMeta.bulletId] = multi;
+        gained += (multi - 1) * SCORE_MULTI_KILL_BONUS;
+      }
+    }
+    if (gained > 0) {
+      run.score += gained;
+      spawnScorePopup(enemy.x, enemy.y || 0, enemy.z, gained, multi);
+    }
+    updateRunGoalHUD();
+  }
+
+  function updateRunGoalHUD() {
+    if (!runGoal) return;
+    const run = state.gameMode === 'stage' ? state.run : null;
+    runGoal.classList.toggle('show', !!run);
+    if (!run) return;
+    runGoal.innerHTML =
+      '<span class="' + (run.shots > run.par ? 'over' : '') + '">弾 ' + run.shots + '/' + run.par + '</span>' +
+      '<span>2反射' + (run.bankHit ? '★' : '☆') + '</span>';
+  }
+
+  function renderRating(rating) {
+    if (!resRating) return;
+    if (!rating) {
+      resRating.innerHTML = '';
+      return;
+    }
+    const goals = [
+      [STAR_CLEAR, 'クリア'],
+      [STAR_SHOTS, rating.par + '発以内でクリア（今回 ' + rating.shots + '発）'],
+      [STAR_BANK, '2回以上反射した弾で撃破（ボスは命中でもOK）']
+    ];
+    resRating.innerHTML =
+      '<div class="result-rating-head">' +
+        '<span class="result-stars" role="img" aria-label="星' + countStars(rating.stars) + 'つ">' + formatStars(rating.stars) + '</span>' +
+        '<span class="result-score">' + rating.score.toLocaleString('en-US') + '点</span>' +
+        (rating.isBestScore
+          ? '<span class="new-record-badge">スコア更新!</span>'
+          : '<span class="result-stat-chip">ベスト ' + rating.bestScore.toLocaleString('en-US') + '点</span>') +
+      '</div>' +
+      goals.map(function (g) {
+        const done = !!(rating.stars & g[0]);
+        const owned = !done && !!(rating.totalStars & g[0]);
+        return '<div class="result-goal' + (done ? ' done' : '') + '"><span>' + (done ? '★' : '☆') + '</span><span>' +
+          g[1] + (owned ? '［獲得済み］' : '') + '</span></div>';
+      }).join('');
+  }
+
   function getTotalBestTime() {
     const times = loadBestTimes();
     let sum = 0;
@@ -13326,6 +13567,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function refreshStageSelectTimes() {
     const times = loadBestTimes();
+    const ratings = loadStageRatings();
+    let starTotal = 0;
     const themeTotals = {};
     const themeCleared = {};
     stagePillBtns.forEach(function (btn, idx) {
@@ -13335,6 +13578,18 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       const best = times[String(idx)];
       const cleared = !!(best && best > 0);
       btn.classList.toggle('is-cleared', cleared);
+      const starMask = ratings[String(idx)] ? ratings[String(idx)].stars : 0;
+      starTotal += countStars(starMask);
+      const stampEl = btn.querySelector ? btn.querySelector('.st-stamp') : null;
+      if (stampEl) {
+        let starsEl = btn.querySelector('.st-stars');
+        if (!starsEl) {
+          starsEl = document.createElement('span');
+          starsEl.className = 'st-stars';
+          stampEl.parentNode.insertBefore(starsEl, stampEl);
+        }
+        starsEl.textContent = formatStars(starMask);
+      }
       if (cleared && th) themeCleared[th] = (themeCleared[th] || 0) + 1;
       if (!bestEl) return;
       if (cleared) {
@@ -13353,8 +13608,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     updateStageDetailBar(times);
     if (ovTotalTime) {
       const total = getTotalBestTime();
-      if (total !== null && (state.mode === 'title' || state.mode === 'allclear')) {
-        ovTotalTime.textContent = '🏆 全' + STAGES.length + '面クリア 総ベストタイム: ' + formatTime(total);
+      if (starTotal > 0 && (state.mode === 'title' || state.mode === 'allclear')) {
+        ovTotalTime.textContent = '★ ' + starTotal + '/' + (STAGES.length * 3) +
+          (total !== null ? '　🏆 全' + STAGES.length + '面 総ベスト: ' + formatTime(total) : '');
         ovTotalTime.style.display = 'block';
       } else {
         ovTotalTime.textContent = '';
@@ -14477,6 +14733,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     state.zoomBlend = 0;
     state.stageTime = 0;
     const isDuelStage = !!(def && def.isDuel);
+    state.run = createStageRun(state.stageIndex);
+    state.lastRating = null;
     state.stageItemSpawnTimer = isDuelStage ? DUEL_ITEM_FIRST_SPAWN_DELAY : STAGE_ITEM_FIRST_SPAWN_DELAY;
     state.stageClearedRecorded = false;
     state.lastClearTime = null;
@@ -19830,6 +20088,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         btn.classList.toggle('selected', idx === state.stageIndex);
       });
     }
+    updateRunGoalHUD();
     updateDuelBossHUD();
     updateItemHUD();
     updateVersusReloadHUD();
@@ -19945,7 +20204,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const stageDef = STAGES[state.stageIndex] || { name: '' };
     ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
 
-    const themeTagText = theme.label + ' / v5.8';
+    const themeTagText = theme.label + ' / v5.9';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -20026,9 +20285,22 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ctx.restore();
     }
 
+    // 3.5 ★評価＋跳弾スコア
+    const rating = state.lastRating;
+    if (rating) {
+      ctx.fillStyle = '#1A1918';
+      ctx.font = '900 17px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(
+        formatStars(rating.stars) + '  ' + rating.score.toLocaleString('en-US') + '点  •  ' + rating.shots + '発',
+        W / 2, 127
+      );
+    }
+
     // 4. 盤面グリッド（12×16縦長俯瞰・太黒枠＋ベタオフセット影）
-    const boardTopY = 116;
-    const boardMaxH = 406;
+    const boardTopY = rating ? 142 : 116;
+    const boardMaxH = rating ? 380 : 406;
     const availW = W - padX * 2;
     const cell = Math.min(availW / GRID_COLS, boardMaxH / GRID_ROWS);
     const boardW = cell * GRID_COLS;
@@ -20347,7 +20619,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const filename = 'ricochet3d-stage' + (state.stageIndex + 1) + '.png';
     const meta = state.lastRenderedCardMeta || {};
     const shareTitle = 'スローモ・リコシェ 3D';
-    const shareText = 'STAGE ' + (state.stageIndex + 1) + ' ' + (meta.title || 'CLEAR') + ' #スローモリコシェ3D';
+    const rating = state.lastRating;
+    const shareText = 'STAGE ' + (state.stageIndex + 1) + ' ' + (meta.title || 'CLEAR') +
+      (rating ? ' ' + formatStars(rating.stars) + ' ' + rating.score.toLocaleString('en-US') + '点' : '') +
+      ' #スローモリコシェ3D\n' + PLAY_URL;
 
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
       try {
@@ -20427,7 +20702,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v5.8';
+      ovTag.textContent = '3D DIORAMA v5.9';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
       ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
@@ -20580,6 +20855,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         resTitle.textContent = info.title;
         resTitle.style.color = info.accent;
         resSub.textContent = info.subtitle;
+        renderRating(state.lastRating);
         if (resTimeRow) {
           const curTime = state.lastClearTime !== null ? state.lastClearTime : state.stageTime;
           const bestTime = state.lastBestTime !== null ? state.lastBestTime : curTime;
@@ -20615,16 +20891,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         if (ovUnlockSub) ovUnlockSub.textContent = unlockedDef.sub;
         ovUnlockBanner.style.display = 'flex';
       }
-      if (!isAll && state.firstLaunchStage1Run) {
-        ovDesc.textContent = 'ステージ1クリア！タイトル画面から次のステージへ進もう。';
-        ovPrimary.textContent = 'タイトルへ';
-        ovSecondary.textContent = 'もう一度';
-        ovSecondary.style.display = 'block';
-      } else {
-        ovPrimary.textContent = isAll ? '最初から遊ぶ' : '次のステージへ';
-        ovSecondary.textContent = isAll ? 'この面をもう一度' : 'もう一度';
-        ovSecondary.style.display = 'block';
-      }
+      ovPrimary.textContent = isAll ? '最初から遊ぶ' : '次のステージへ';
+      ovSecondary.textContent = isAll ? 'この面をもう一度' : 'もう一度';
+      ovSecondary.style.display = 'block';
     } else if (state.mode === 'gameover') {
       if (state.gameMode === 'deathmatch') {
         const res = state.dm.lastResult || recordDeathmatchResult();
@@ -21577,6 +21846,56 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     });
   }
 
+  // v5.9 得点ポップアップ（1発で複数撃破したときは「n体!」も表示）
+  const scorePopupTextures = {};
+  function getScorePopupTexture(label, isMulti) {
+    if (scorePopupTextures[label]) return scorePopupTextures[label];
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 64;
+    const ctx = c.getContext('2d');
+    if (ctx) {
+      ctx.font = '900 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 9;
+      ctx.strokeStyle = '#1A1918';
+      ctx.strokeText(label, 128, 34, 240);
+      ctx.fillStyle = isMulti ? '#F7C600' : '#FFFDF7';
+      ctx.fillText(label, 128, 34, 240);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearFilter;
+    tex.encoding = THREE.sRGBEncoding;
+    scorePopupTextures[label] = tex;
+    return tex;
+  }
+
+  function spawnScorePopup(x, y, z, gained, multi) {
+    const isMulti = multi >= 2;
+    const mat = new THREE.SpriteMaterial({
+      map: getScorePopupTexture((isMulti ? multi + '体! ' : '') + '+' + gained, isMulti),
+      transparent: true,
+      opacity: 1,
+      depthTest: false
+    });
+    const sprite = new THREE.Sprite(mat);
+    sprite.position.set(x, y + 1.15, z);
+    sprite.scale.set(2.3, 0.575, 1);
+    sprite.renderOrder = 23;
+    fxGroup.add(sprite);
+    state.popups.push({
+      sprite: sprite,
+      mat: mat,
+      baseW: 2.3,
+      baseH: 0.575,
+      startY: sprite.position.y,
+      life: 0,
+      maxLife: 1.0
+    });
+  }
+
   function spawnFlyingTurret(enemy) {
     if (!enemy || !enemy.mesh || !enemy.mesh.userData || !enemy.mesh.userData.turretGroup) return;
     const turret = enemy.mesh.userData.turretGroup;
@@ -21979,6 +22298,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       pts.push({ x: killX, z: killZ, kind: 'hit', ampLevel: bullet ? bullet.ampLevel : 0 });
     }
     return {
+      bulletId: bullet ? bullet.id : null,
       bounces: bullet ? (bullet.bounces || 0) : 0,
       ampLevel: bullet ? (bullet.ampLevel || 0) : 0,
       usedAirbank: bullet ? !!bullet.usedAirbank : false,
@@ -22153,6 +22473,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     const dmg = (enemy.isVersusCpu || enemy.isTeamCpu) ? 1 : Math.max(1, amount || 1);
     enemy.hp = Math.max(0, (enemy.hp || 1) - dmg);
+    scoreStageHit(enemy, shotMeta, enemy.hp <= 0);
     if (enemy.hp <= 0) {
       killEnemy(enemy, shotMeta);
       return true;
@@ -22273,6 +22594,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         if (!state.stageClearedRecorded) {
           state.stageClearedRecorded = true;
           trackMetric('clear');
+          recordStageRating(state.stageIndex, state.run);
           recordStageClearTime(state.stageIndex, state.stageTime);
           state.lastUnlockedItems = processStageClearUnlocks(state.stageIndex);
         }
@@ -22753,6 +23075,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       reloadDur: burstCfg.reloadDur
     });
     if (!fired) return false;
+    countRunShot();
 
     if (burstCfg.isBurst && burstCfg.count > 1) {
       p.burstRemaining = burstCfg.count - 1;
@@ -24184,13 +24507,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       state.mode = 'title';
       loadStage(state.stageIndex, false);
     } else if (state.mode === 'clear') {
-      if (state.firstLaunchStage1Run) {
-        state.firstLaunchStage1Run = false;
-        state.titleTab = 'stage';
-        loadStage(Math.min(STAGES.length - 1, state.stageIndex + 1), false);
-      } else {
-        loadStage(state.stageIndex + 1, true);
-      }
+      state.firstLaunchStage1Run = false;
+      loadStage(state.stageIndex + 1, true);
     } else if (state.mode === 'allclear') {
       loadStage(0, true);
     } else if (state.mode === 'team_result') {
@@ -25964,7 +26282,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       const popScale = p < 0.18
         ? (0.45 + (p / 0.18) * 0.72)
         : (1.17 - Math.min(1, (p - 0.18) / 0.24) * 0.17);
-      pop.sprite.scale.set(0.95 * popScale, 0.48 * popScale, 1);
+      pop.sprite.scale.set((pop.baseW || 0.95) * popScale, (pop.baseH || 0.48) * popScale, 1);
       pop.sprite.position.y = pop.startY + (1 - Math.pow(1 - p, 2)) * 0.82;
       pop.mat.opacity = p > 0.65 ? Math.max(0, 1 - (p - 0.65) / 0.35) : 1;
     }
@@ -27274,6 +27592,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     formatTime: formatTime,
     loadBestTimes: loadBestTimes,
     recordStageClearTime: recordStageClearTime,
+    loadStageRatings: loadStageRatings,
+    getStageShotPar: getStageShotPar,
     getTotalBestTime: getTotalBestTime,
     refreshStageSelectTimes: refreshStageSelectTimes,
     syncOverlay: syncOverlay,
