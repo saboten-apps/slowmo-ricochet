@@ -2277,7 +2277,7 @@
   /* 最上位4モードタブ：厚紙凹み溝＋選択中が浮く原色プラキーキャップ */
   #title-mode-tabs {
     display: none;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
     padding: 4px 4px 6px;
     border-radius: var(--um-radius-card);
@@ -2323,6 +2323,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
+    white-space: nowrap;
     line-height: 1.15;
   }
 
@@ -2346,7 +2347,7 @@
     color: var(--toy-ink-sub);
     letter-spacing: 0;
     line-height: 1.1;
-    white-space: nowrap;
+    text-align: center;
   }
 
   /* ロック中：印刷斜線ハッチングSVG（gradient不使用） */
@@ -3747,6 +3748,125 @@
     box-shadow: 0 0.5px 0 var(--toy-ink);
     transition: transform 0.05s var(--um-ease-press);
   }
+
+  /* v6.1 今日の一発・ステージ作成・挑戦状・死闘の強化3択 */
+  .fun-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+
+  .fun-btn {
+    appearance: none;
+    min-height: 34px;
+    padding: 5px 6px;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    background: var(--toy-paper-white);
+    color: var(--toy-ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 0 var(--um-key-lip), 0 var(--um-lip-sm) 0 var(--toy-ink);
+  }
+
+  .fun-btn.is-primary { background: var(--toy-green); color: var(--toy-paper-white); }
+  .fun-btn.is-daily { background: var(--toy-yellow); }
+  .fun-btn:disabled { opacity: 0.45; cursor: default; }
+
+  #btn-challenge { flex: 1 0 100%; }
+  .result-challenge { margin: 6px 0; font-size: 14px; font-weight: 900; line-height: 1.5; white-space: pre-line; }
+  .result-challenge:empty { display: none; }
+  .star-unlock { margin-top: 4px; font-weight: 900; color: var(--toy-red); }
+  .is-star-locked { opacity: 0.5; }
+
+  #fun-sheet, #stage-editor {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 32;
+    color: var(--toy-ink);
+  }
+
+  #fun-sheet.open { display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(26, 25, 24, 0.6); }
+
+  .sheet-card {
+    width: 100%;
+    max-width: 360px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 14px;
+    border: 3px solid var(--toy-ink);
+    border-radius: var(--um-radius-card);
+    background: var(--toy-paper);
+    box-shadow: 5px 5px 0 var(--toy-ink);
+  }
+
+  .sheet-title { font-size: 18px; font-weight: 900; }
+  .sheet-body { margin: 6px 0 12px; font-size: 13px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+  .sheet-options { display: grid; gap: 9px; }
+  .sheet-options .fun-btn { min-height: 46px; font-size: 15px; white-space: normal; }
+  .sheet-options small { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; }
+
+  #stage-editor.open { display: flex; flex-direction: column; gap: 7px; padding: 10px; overflow-y: auto; background: var(--toy-paper); }
+  .editor-head { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 900; }
+  .editor-head span { flex: 1; white-space: nowrap; }
+
+  #editor-grid {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    width: min(100%, calc((100vh - 290px) * 0.75));
+    width: min(100%, calc((100dvh - 290px) * 0.75));
+    min-width: 210px;
+    margin: 0 auto;
+    border: 2.5px solid var(--toy-ink);
+    background: #8ccf72;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #editor-grid span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border: 0.5px solid rgba(26, 25, 24, 0.18);
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  #editor-tools { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+
+  #editor-tools button {
+    appearance: none;
+    padding: 3px 0;
+    border: 2px solid var(--toy-ink);
+    border-radius: var(--um-radius-sm);
+    background: var(--toy-paper-white);
+    color: var(--toy-ink);
+    font: inherit;
+    font-size: 9px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  #editor-tools button.selected { background: var(--toy-yellow); }
+  #editor-tools i { display: block; width: 20px; height: 20px; margin: 0 auto 1px; font-style: normal; font-size: 13px; line-height: 20px; }
+  .ed-H { background: #5b5f68; color: #fff; }
+  .ed-L { background: #d9b27a; }
+  .ed-B { background: #b4532f; color: #fff; }
+  .ed-G { background: #bfe9f7; }
+  .ed-P { background: #9a7b4f; color: #fff; }
+  .ed-u, .ed-d, .ed-l, .ed-r { background: #f7a35c; }
+  .ed-o { background: #e63229; color: #fff; }
+  .ed-p { background: #169e4e; color: #fff; }
+  .ed-t, .ed-s, .ed-c, .ed-z { background: #1a1918; color: #f7c600; }
+  #editor-status { min-height: 18px; font-size: 12px; font-weight: 800; text-align: center; }
+  .editor-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   /* v6.0 決着リプレイ */
   .result-card-actions { flex-wrap: wrap; }
@@ -5311,6 +5431,32 @@
     </div>
   </section>
 
+  <!-- v6.1 汎用シート（挑戦状の受け取り・死闘の強化3択） -->
+  <div id="fun-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-card">
+      <div id="sheet-title" class="sheet-title"></div>
+      <div id="sheet-body" class="sheet-body"></div>
+      <div id="sheet-options" class="sheet-options"></div>
+    </div>
+  </div>
+
+  <!-- v6.1 ステージエディタ -->
+  <div id="stage-editor" role="dialog" aria-modal="true" aria-label="ステージ作成">
+    <div class="editor-head">
+      <span>ステージ作成</span>
+      <button id="btn-editor-theme" class="fun-btn" type="button">庭</button>
+      <button id="btn-editor-clear" class="fun-btn" type="button">全消し</button>
+      <button id="btn-editor-close" class="fun-btn" type="button">閉じる</button>
+    </div>
+    <div id="editor-grid" role="application" aria-label="盤面 12列×16行。タップやなぞりで配置"></div>
+    <div id="editor-tools"></div>
+    <div id="editor-status" role="status"></div>
+    <div class="editor-actions">
+      <button id="btn-editor-test" class="fun-btn is-primary" type="button">テストプレイ</button>
+      <button id="btn-editor-share" class="fun-btn" type="button">リンクを送る</button>
+    </div>
+  </div>
+
   <!-- v6.0 決着リプレイ（画面全体のタップでスキップ） -->
   <button id="replay-ui" type="button" aria-label="リプレイをスキップ">
     <span class="replay-tag">▶ REPLAY</span>
@@ -5331,14 +5477,14 @@
       <div class="title-signboard" role="banner" aria-label="スローモ・リコシェ 3D">
         <div class="title-signboard-main">
           <span class="title-logo-text">スローモ・リコシェ 3D</span>
-          <span class="title-ver-pill">v6.0</span>
+          <span class="title-ver-pill">v6.1</span>
         </div>
         <div class="title-signboard-sub">SLOW-MO RICOCHET DIORAMA</div>
       </div>
     </div>
     <div id="title-diorama-window" aria-hidden="true"></div>
     <div id="overlay-card" class="card" data-active-tab="stage">
-      <div id="ov-tag" class="card-tag">3D DIORAMA v6.0</div>
+      <div id="ov-tag" class="card-tag">3D DIORAMA v6.1</div>
       <h1 id="ov-title">スローモ・リコシェ 3D</h1>
       <p id="ov-desc">全15面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦</p>
       <div id="ov-story-clear" class="ov-story-clear" style="display:none;" role="status">
@@ -5355,12 +5501,14 @@
       <div id="ov-result-box">
         <div id="res-title" class="result-shot-title">BANK SHOT</div>
         <div id="res-sub" class="result-shot-sub">1バウンド・リコシェ</div>
+        <div id="res-challenge" class="result-challenge" role="status"></div>
         <div id="res-rating" class="result-rating"></div>
         <div id="res-time-row" class="result-time-row"></div>
         <div id="res-stats" class="result-stats-row"></div>
         <canvas id="result-card-canvas" width="480" height="640"></canvas>
         <div class="result-card-actions">
           <button id="btn-replay" class="btn-save-card" type="button">▶ リプレイ</button>
+          <button id="btn-challenge" class="btn-share-card" type="button">挑戦状を送る</button>
           <button id="btn-share-card" class="btn-share-card" type="button">画像をシェア</button>
           <button id="btn-save-card" class="btn-save-card" type="button">PNG保存</button>
         </div>
@@ -5478,6 +5626,10 @@
           <button class="stage-pill-btn theme-night stage-extra is-duel theme-hidden" data-stage="14" data-theme="night" data-short="決闘・最終決戦" type="button"><span class="st-top"><span class="st-top-left"><span class="st-theme">STAGE 15</span><span class="st-duel-tag">決闘 1vs1</span></span><span class="st-stamp" aria-hidden="true">CLEAR</span></span><span class="st-bottom"><span class="st-name">決闘・最終決戦</span><span class="st-best empty">未クリア</span></span></button>
         </div>
         <div id="ov-total-time" class="total-time-banner"></div>
+        <div class="fun-row">
+          <button id="btn-daily" class="fun-btn is-daily" type="button">🎯 今日の一発</button>
+          <button id="btn-editor" class="fun-btn" type="button">🛠 ステージ作成</button>
+        </div>
       </div>
 
       <!-- 死闘タブ -->
@@ -5615,6 +5767,9 @@
           <button class="color-swatch-btn" data-color="azure" type="button"><span class="color-dot" style="background:#38bdf8"></span>青</button>
           <button class="color-swatch-btn" data-color="crimson" type="button"><span class="color-dot" style="background:#fb7185"></span>赤</button>
           <button class="color-swatch-btn" data-color="gold" type="button"><span class="color-dot" style="background:#fbbf24"></span>金</button>
+          <button class="color-swatch-btn" data-color="white" type="button"><span class="color-dot" style="background:#f1f5f9"></span>白</button>
+          <button class="color-swatch-btn" data-color="black" type="button"><span class="color-dot" style="background:#334155"></span>黒</button>
+          <button class="color-swatch-btn" data-color="purple" type="button"><span class="color-dot" style="background:#8b5cf6"></span>紫</button>
         </div>
       </div>
       <div id="ov-accessories" class="color-picker-wrap">
@@ -5624,6 +5779,7 @@
           <button class="acc-swatch-btn" data-acc="hat" type="button"><span class="acc-icon">🎩</span>帽子</button>
           <button class="acc-swatch-btn" data-acc="antenna" type="button"><span class="acc-icon">📡</span>アンテナ</button>
           <button class="acc-swatch-btn" data-acc="propeller" type="button"><span class="acc-icon">🚁</span>プロペラ</button>
+          <button class="acc-swatch-btn" data-acc="crown" type="button"><span class="acc-icon">👑</span>王冠</button>
         </div>
       </div>
       <div id="ov-equipment" class="equip-section">
@@ -5693,6 +5849,26 @@
           <div class="help-item-title">★3評価と跳弾スコア（ステージ）</div>
           <div class="help-item-body">★は「クリア」「規定弾数以内でクリア」「2回以上反射した弾で撃破（ボスは命中でもOK）」の3つ。別々の挑戦で集めてもOK。連射・散弾は1回の発射で1発と数えます。反射が多いほど、1発でまとめて倒すほど、弾を残すほど高得点。反射や誘爆で決めると、とどめの一発がリプレイ再生されます（クリア画面の「リプレイ」でも見られます）。</div>
         </div>
+        <div class="help-item">
+          <div class="help-item-title">今日の一発</div>
+          <div class="help-item-body">毎日0時に変わる盤面を、弾1発で解くパズル。戦車は動けず、予測線は最初の壁までしか出ない。2回以上の反射で敵を全滅させよう。何度でも挑戦でき、当てるまでの回数を共有できる。</div>
+        </div>
+        <div class="help-item">
+          <div class="help-item-title">ステージ作成と挑戦状</div>
+          <div class="help-item-body">盤面を作り、テストプレイで自分がクリアすると、リンクで送れる。クリア画面の「挑戦状を送る」では、自分のタイムを目標にしたリンクを送れる。</div>
+        </div>
+        <div class="help-item">
+          <div class="help-item-title">死闘の強化</div>
+          <div class="help-item-body">ウェーブを突破するたび、3つの強化から1つを選べる。効果はその挑戦が終わるまで続く。</div>
+        </div>
+        <div class="help-item">
+          <div class="help-item-title">★で解放</div>
+          <div class="help-item-body">ステージで集めた★の合計が10・20・30・40個になると、戦車の色と王冠が使えるようになる。</div>
+        </div>
+        <div class="help-item">
+          <div class="help-item-title">ニアミス</div>
+          <div class="help-item-body">ステージと死闘では、敵の弾をギリギリでかわすとスローゲージが回復する。</div>
+        </div>
         <div class="help-item help-item-snipe">
           <div class="help-item-title">アイテム図鑑：⊕ スナイプ ＆ 各種パワーアップ</div>
           <div class="help-item-body"><strong>⊕ スナイプ（3発）</strong>：弾速2.5倍の超高威力狙撃弾。通常敵は一撃、ボス／決闘ボスに3ダメージ！反射1回まで伸びるレーザー照準線付き（同時1発・リロード約0.9秒）。ほか⚡貫通／🎯シーカー／☄アーク／🔥連射／✴散弾／🛸偵察／🛡シールド／⚔剣／💚回復が出現。</div>
@@ -5716,6 +5892,13 @@
           <span id="vibrate-setting-note" class="help-setting-note">ボタン押下・出撃時に短く振動</span>
         </div>
         <button id="btn-vibrate-toggle" class="help-toggle-btn is-on" type="button" role="switch" aria-checked="true">ON</button>
+      </div>
+      <div class="help-setting-row">
+        <div>
+          <span class="help-setting-label">BGM</span>
+          <span class="help-setting-note">効果音はそのまま、音楽だけ切り替え</span>
+        </div>
+        <button id="btn-bgm-toggle" class="help-toggle-btn is-on" type="button" role="switch" aria-checked="true">ON</button>
       </div>
       <button id="btn-help-close" class="btn btn-secondary" type="button" style="width:100%;">閉じる</button>
     </div>
@@ -6344,13 +6527,24 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     green:   { name: 'グリーン', body: 0x013d0f, turret: 0x03781c, emissive: 0x01380e, specular: 0x085c1b, outline: 0x09c93c, ring: 0x10e048, css: '#22c55e' },
     azure:   { name: 'ブルー',   body: 0x011a8f, turret: 0x043bd6, emissive: 0x01187d, specular: 0x0d3db8, outline: 0x0b6cff, ring: 0x1884ff, css: '#38bdf8' },
     crimson: { name: 'レッド',   body: 0x7a0104, turret: 0xc8040a, emissive: 0x6b0104, specular: 0x9e0a10, outline: 0xe8122c, ring: 0xf5223c, css: '#fb7185' },
-    gold:    { name: 'ゴールド', body: 0x803600, turret: 0xd46800, emissive: 0x6b2c00, specular: 0xb86204, outline: 0xf29004, ring: 0xffa614, css: '#fbbf24' }
+    gold:    { name: 'ゴールド', body: 0x803600, turret: 0xd46800, emissive: 0x6b2c00, specular: 0xb86204, outline: 0xf29004, ring: 0xffa614, css: '#fbbf24' },
+    white:   { name: 'ホワイト', body: 0x8a929c, turret: 0xc4cbd4, emissive: 0x3c4148, specular: 0x9aa3ad, outline: 0xffffff, ring: 0xffffff, css: '#f1f5f9' },
+    black:   { name: 'ブラック', body: 0x0b0d12, turret: 0x1c212b, emissive: 0x07080b, specular: 0x3a4250, outline: 0x94a3b8, ring: 0xcbd5e1, css: '#334155' },
+    purple:  { name: 'パープル', body: 0x2e0a78, turret: 0x5b1fc9, emissive: 0x26075f, specular: 0x6b35c9, outline: 0x9d5cff, ring: 0xb47bff, css: '#8b5cf6' }
   };
+  // v6.1 ★の合計で解放されるカラー・アクセサリー
+  const STAR_UNLOCKS = [
+    { stars: 10, attr: 'data-color', key: 'white', label: 'カラー「白」' },
+    { stars: 20, attr: 'data-color', key: 'black', label: 'カラー「黒」' },
+    { stars: 30, attr: 'data-color', key: 'purple', label: 'カラー「紫」' },
+    { stars: 40, attr: 'data-acc', key: 'crown', label: 'アクセサリー「王冠」' }
+  ];
   const PLAYER_ACCESSORIES = {
     none:      { name: 'なし',     icon: '—' },
     hat:       { name: '帽子',     icon: '🎩' },
     antenna:   { name: 'アンテナ', icon: '📡' },
-    propeller: { name: 'プロペラ', icon: '🚁' }
+    propeller: { name: 'プロペラ', icon: '🚁' },
+    crown:     { name: '王冠',     icon: '👑' }
   };
   const EQUIP_WEAPONS = {
     balance: {
@@ -7447,6 +7641,86 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       osc.stop(t0 + dur + 0.02);
     }
 
+    // v6.1 BGM：短い和音進行をその場で合成する。filterを通すのでスロー中は音がこもる
+    const BGM_STORAGE_KEY = 'tank3d_bgm_v61';
+    const BGM_TRACKS = {
+      title:  { bpm: 84,  root: 48, lead: 'triangle', hat: false, chords: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 5]], arp: '0.1.2.3.2.1.2...' },
+      garden: { bpm: 104, root: 48, lead: 'triangle', hat: true,  chords: [[0, 4, 7, 12], [-5, -1, 2, 7], [-3, 0, 4, 9], [-7, -3, 0, 5]], arp: '0.2.3.2.1.2.3.1.' },
+      snow:   { bpm: 88,  root: 50, lead: 'sine',     hat: false, chords: [[0, 4, 7, 14], [-3, 0, 4, 11], [-7, -3, 2, 7], [-5, -1, 2, 9]], arp: '3..2..1.3..2..0.' },
+      desert: { bpm: 100, root: 52, lead: 'square',   hat: true,  chords: [[0, 4, 7, 12], [1, 5, 8, 13], [0, 4, 7, 12], [-2, 1, 5, 10]], arp: '0.12.3.21.0.1.2.' },
+      beach:  { bpm: 112, root: 53, lead: 'triangle', hat: true,  chords: [[0, 4, 7, 9], [-3, 0, 4, 7], [-10, -7, -3, 2], [-5, -1, 2, 5]], arp: '0..2..3.1..3..2.' },
+      night:  { bpm: 96,  root: 45, lead: 'square',   hat: true,  chords: [[0, 3, 7, 12], [-4, 0, 3, 8], [3, 7, 10, 15], [-2, 2, 5, 10]], arp: '0...2.3...1.2...' },
+      battle: { bpm: 132, root: 45, lead: 'square',   hat: true,  chords: [[0, 3, 7, 12], [0, 3, 7, 12], [-4, 0, 3, 8], [-2, 2, 5, 10]], arp: '0.2.1.3.0.2.1.32' }
+    };
+    let bgmOn = true;
+    try { bgmOn = window.localStorage.getItem(BGM_STORAGE_KEY) !== '0'; } catch (_) {}
+    let bgmGain = null;
+    let bgmName = null;
+    let bgmStep = 0;
+    let bgmNextAt = 0;
+
+    function bgmNote(type, midi, at, dur, vol) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(vol, at + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      osc.connect(g);
+      g.connect(bgmGain);
+      osc.start(at);
+      osc.stop(at + dur + 0.02);
+    }
+
+    function bgmHat(at, vol) {
+      const src = ctx.createBufferSource();
+      const g = ctx.createGain();
+      src.buffer = uiNoiseBuf;
+      g.gain.value = vol;
+      src.connect(g);
+      g.connect(bgmGain);
+      src.start(at);
+    }
+
+    // 毎フレーム呼ぶ。少し先の音だけを予約する（音声が解禁されるまでは何もしない）
+    function setBgm(name) {
+      if (name !== bgmName) {
+        bgmName = name;
+        bgmStep = 0;
+      }
+      if (!ctx || ctx.state !== 'running' || !enabled || !bgmOn) return;
+      const track = BGM_TRACKS[name];
+      if (!track) return;
+      if (!bgmGain) {
+        bgmGain = ctx.createGain();
+        bgmGain.gain.value = 0.55;
+        bgmGain.connect(filter);
+      }
+      if (bgmNextAt < ctx.currentTime) bgmNextAt = ctx.currentTime + 0.05;
+      const stepSec = 60 / track.bpm / 4;
+      while (bgmNextAt < ctx.currentTime + 0.2) {
+        const pos = bgmStep % 16;
+        const bar = Math.floor(bgmStep / 16);
+        const chord = track.chords[bar % track.chords.length];
+        if (pos === 0 || pos === 10) bgmNote('triangle', track.root + chord[0] - 12, bgmNextAt, stepSec * 5, 0.30);
+        const tone = track.arp[pos];
+        if (tone !== '.') {
+          const octave = bar % 8 >= 4 && pos % 8 === 0 ? 24 : 12;
+          bgmNote(track.lead, track.root + chord[Number(tone)] + octave, bgmNextAt, stepSec * 2.6, track.lead === 'square' ? 0.06 : 0.15);
+        }
+        if (track.hat && pos % 4 === 2) bgmHat(bgmNextAt, 0.10);
+        bgmStep++;
+        bgmNextAt += stepSec;
+      }
+    }
+
+    function toggleBgm() {
+      bgmOn = !bgmOn;
+      try { window.localStorage.setItem(BGM_STORAGE_KEY, bgmOn ? '1' : '0'); } catch (_) {}
+      return bgmOn;
+    }
+
     function uiTone(type, fStart, fEnd, dur, vol, delay, lpFreq) {
       const c = ensure();
       if (!c || !uiGain) return;
@@ -7684,6 +7958,13 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       },
       // v4.7 UI操作音5種（フィルタ非経由・ゲームSEより控えめ・ミュート連動）
       isEnabled: function () { return enabled; },
+      setBgm: setBgm,
+      toggleBgm: toggleBgm,
+      isBgmOn: function () { return bgmOn; },
+      nearMiss: function () {
+        tone('sine', 880, 1760, 0.12, 0.34);
+        tone('triangle', 1320, 2200, 0.09, 0.18, 0.04);
+      },
       uiTap: function () {
         uiTone('square', 1800, 1200, 0.024, 0.22, 0, 4200);
         uiClickNoise(0.008, 0.18, 3600);
@@ -7860,6 +8141,24 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const replayUi = document.getElementById('replay-ui');
   const replayTitle = document.getElementById('replay-title');
   const btnReplay = document.getElementById('btn-replay');
+  const btnDaily = document.getElementById('btn-daily');
+  const btnEditor = document.getElementById('btn-editor');
+  const btnChallenge = document.getElementById('btn-challenge');
+  const btnBgmToggle = document.getElementById('btn-bgm-toggle');
+  const resChallenge = document.getElementById('res-challenge');
+  const funSheet = document.getElementById('fun-sheet');
+  const sheetTitle = document.getElementById('sheet-title');
+  const sheetBody = document.getElementById('sheet-body');
+  const sheetOptions = document.getElementById('sheet-options');
+  const stageEditor = document.getElementById('stage-editor');
+  const editorGrid = document.getElementById('editor-grid');
+  const editorTools = document.getElementById('editor-tools');
+  const editorStatus = document.getElementById('editor-status');
+  const btnEditorTheme = document.getElementById('btn-editor-theme');
+  const btnEditorClear = document.getElementById('btn-editor-clear');
+  const btnEditorClose = document.getElementById('btn-editor-close');
+  const btnEditorTest = document.getElementById('btn-editor-test');
+  const btnEditorShare = document.getElementById('btn-editor-share');
   const resRating = document.getElementById('res-rating');
   const runGoal = document.getElementById('run-goal');
   const resTimeRow = document.getElementById('res-time-row');
@@ -9613,6 +9912,16 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       bladeB.rotation.z = -0.18;
       propellerBlades.add(bladeA, bladeB);
       accGroup.add(cap, mast, hub, propellerBlades);
+    } else if (accKey === 'crown') {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.16, 0.08, 14), MATS.accHatBand);
+      band.position.y = 0.04;
+      accGroup.add(band);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.15, 6), MATS.accHatBand);
+        spike.position.set(Math.cos(a) * 0.13, 0.15, Math.sin(a) * 0.13);
+        accGroup.add(spike);
+      }
     }
     return propellerBlades;
   }
@@ -9807,7 +10116,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if (state.gameMode === 'versus' && state.vs && state.vs.isOnline) {
       return SLOW_GAUGE_MAX;
     }
-    return getActiveSubEquip() === 'gauge' ? SLOW_GAUGE_MAX * 1.5 : SLOW_GAUGE_MAX;
+    return (getActiveSubEquip() === 'gauge' ? SLOW_GAUGE_MAX * 1.5 : SLOW_GAUGE_MAX) + dmUp('slow');
   }
 
   function getCpuSlowGaugeMax() {
@@ -9815,7 +10124,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function getPlayerMoveSpeed() {
-    return getActiveSubEquip() === 'speed' ? PLAYER_SPEED * 1.2 : PLAYER_SPEED;
+    return (getActiveSubEquip() === 'speed' ? PLAYER_SPEED * 1.2 : PLAYER_SPEED) * (1 + dmUp('speed') * 0.12);
   }
 
   function getSwordCooldownMax() {
@@ -12749,7 +13058,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   // =========================================================
   function isCurrentStageDuel() {
     if (state.gameMode !== 'stage') return false;
-    const def = STAGES[state.stageIndex];
+    const def = getStageDef();
     return !!(def && def.isDuel);
   }
 
@@ -13334,13 +13643,17 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   // v5.9 ★3評価・跳弾スコア（ステージモードのみ）
   // =========================================================
   function getStageShotPar(stageIdx) {
-    return STAGES[stageIdx].enemies.reduce(function (sum, e) {
+    return getDefShotPar(STAGES[stageIdx]);
+  }
+
+  function getDefShotPar(def) {
+    return def.enemies.reduce(function (sum, e) {
       return sum + (e.hp || (e.type === 'boss' ? BOSS_DEFAULT_HP : 1));
     }, SHOT_PAR_SLACK);
   }
 
-  function createStageRun(stageIdx) {
-    return { shots: 0, par: getStageShotPar(stageIdx), score: 0, bankHit: false, killsByBullet: {} };
+  function createStageRun(par) {
+    return { shots: 0, par: par, score: 0, bankHit: false, killsByBullet: {} };
   }
 
   // 計測中の挑戦を返す（ステージ以外・決着後は null）
@@ -13377,11 +13690,23 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     return '★★★'.slice(0, n) + '☆☆☆'.slice(n);
   }
 
+  function getRunResult(run) {
+    return {
+      score: run.score + Math.max(0, run.par - run.shots) * SCORE_SHOT_LEFT_BONUS,
+      stars: STAR_CLEAR | (run.shots <= run.par ? STAR_SHOTS : 0) | (run.bankHit ? STAR_BANK : 0)
+    };
+  }
+
+  function getStarTotal(ratings) {
+    return Object.keys(ratings).reduce(function (sum, key) { return sum + countStars(ratings[key].stars); }, 0);
+  }
+
   function recordStageRating(stageIdx, run) {
-    const shotsLeft = Math.max(0, run.par - run.shots);
-    const score = run.score + shotsLeft * SCORE_SHOT_LEFT_BONUS;
-    const stars = STAR_CLEAR | (run.shots <= run.par ? STAR_SHOTS : 0) | (run.bankHit ? STAR_BANK : 0);
+    const result = getRunResult(run);
+    const score = result.score;
+    const stars = result.stars;
     const ratings = loadStageRatings();
+    const starsBefore = getStarTotal(ratings);
     const key = String(stageIdx);
     const prev = ratings[key] || { stars: 0, score: 0 };
     ratings[key] = { stars: prev.stars | stars, score: Math.max(prev.score, score) };
@@ -13395,7 +13720,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       bestScore: ratings[key].score,
       isBestScore: score > prev.score,
       shots: run.shots,
-      par: run.par
+      par: run.par,
+      unlock: STAR_UNLOCKS.filter(function (u) {
+        return u.stars > starsBefore && u.stars <= getStarTotal(ratings);
+      })[0] || null
     };
     return state.lastRating;
   }
@@ -13437,6 +13765,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const run = state.gameMode === 'stage' ? state.run : null;
     runGoal.classList.toggle('show', !!run);
     if (!run) return;
+    if (isDailyPlay()) {
+      runGoal.innerHTML = '<span>弾 ' + run.shots + '/1</span><span>' + (loadDaily(state.special.day).misses + 1) + '回目</span>';
+      return;
+    }
     runGoal.innerHTML =
       '<span class="' + (run.shots > run.par ? 'over' : '') + '">弾 ' + run.shots + '/' + run.par + '</span>' +
       '<span>2反射' + (run.bankHit ? '★' : '☆') + '</span>';
@@ -13466,7 +13798,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         const owned = !done && !!(rating.totalStars & g[0]);
         return '<div class="result-goal' + (done ? ' done' : '') + '"><span>' + (done ? '★' : '☆') + '</span><span>' +
           g[1] + (owned ? '［獲得済み］' : '') + '</span></div>';
-      }).join('');
+      }).join('') +
+      (rating.unlock ? '<div class="star-unlock">★' + rating.unlock.stars + '個達成！ ' + rating.unlock.label + 'を解放</div>' : '');
   }
 
   function getTotalBestTime() {
@@ -13689,6 +14022,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       btn.classList.toggle('theme-cleared', !!allCleared);
     });
     updateStageDetailBar(times);
+    syncStarUnlocks(starTotal);
+    syncDailyButton();
     if (ovTotalTime) {
       const total = getTotalBestTime();
       if (starTotal > 0 && (state.mode === 'title' || state.mode === 'allclear')) {
@@ -14586,7 +14921,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function buildPreStageStoryQueue(stageIndex) {
     const seen = loadStorySeen();
     const queue = [];
-    if (stageIndex === 0 && !seen.opening) {
+    // 最初は短い1ページだけで遊び始め、オープニングはステージ1の後に出す
+    if (stageIndex === 1 && !seen.opening) {
       queue.push({
         key: 'opening',
         badge: STORY_OPENING.badge,
@@ -14737,6 +15073,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     updateHUD();
     updateSwordHUD();
     syncOverlay();
+    if (state.special) {
+      beginSpecialPlay();
+      return;
+    }
     if (isDuelStage) {
       sfx.bossWarn();
       sfx.voice('boss');
@@ -14749,16 +15089,19 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       startControlTutorial();
     } else {
       hideControlTutorial();
-      showStageHint(def.hint, isDuelStage ? 4200 : 3500);
+      showStageHint(state.challenge ? ('挑戦状の目標: ' + formatTime(state.challenge.time)) : def.hint, isDuelStage ? 4200 : 3500);
     }
   }
 
   // =========================================================
   // ステージ生成・ロード
   // =========================================================
-  function loadStage(index, startPlaying) {
+  // opts.special: 今日の一発・自作ステージ / opts.challenge: 挑戦状の目標タイム
+  function loadStage(index, startPlaying, opts) {
     closeStoryOverlay();
-    if (startPlaying) trackMetric('start');
+    state.special = (opts && opts.special) || null;
+    state.challenge = (opts && opts.challenge) || null;
+    if (startPlaying) trackMetric(state.special ? state.special.kind + '_start' : 'start');
     resetReplay();
     state.gameMode = 'stage';
     state.vs.cpuAiming = false;
@@ -14772,7 +15115,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     hideWaveBanner();
     hideStageHint();
     state.stageIndex = Math.max(0, Math.min(STAGES.length - 1, index));
-    const def = STAGES[state.stageIndex];
+    const def = getStageDef();
 
     for (let i = 0; i < state.enemies.length; i++) {
       const oldE = state.enemies[i];
@@ -14789,6 +15132,12 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     state.activeWeapon = EQUIP_WEAPONS[state.equipWeapon] ? state.equipWeapon : 'balance';
     state.activeAmmo = EQUIP_AMMOS[state.equipAmmo] ? state.equipAmmo : 'normal';
     state.activeSubEquip = EQUIP_SUBS[state.equipSub] ? state.equipSub : 'shield';
+    if (isDailyPlay()) {
+      // 今日の一発は全員同じ条件（通常弾・装備なし）
+      state.activeWeapon = 'balance';
+      state.activeAmmo = 'normal';
+      state.activeSubEquip = 'none';
+    }
 
     state.tiles = [];
     state.lifts = [];
@@ -14817,7 +15166,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     state.zoomBlend = 0;
     state.stageTime = 0;
     const isDuelStage = !!(def && def.isDuel);
-    state.run = createStageRun(state.stageIndex);
+    state.run = createStageRun(isDailyPlay() ? 1 : getDefShotPar(def));
     state.lastRating = null;
     state.stageItemSpawnTimer = isDuelStage ? DUEL_ITEM_FIRST_SPAWN_DELAY : STAGE_ITEM_FIRST_SPAWN_DELAY;
     state.stageClearedRecorded = false;
@@ -15157,7 +15506,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     updateHUD();
     updateSwordHUD();
     if (startPlaying) {
-      const storyQueue = buildPreStageStoryQueue(state.stageIndex);
+      const storyQueue = (state.special || state.challenge) ? [] : buildPreStageStoryQueue(state.stageIndex);
       if (storyQueue.length > 0) {
         openStoryOverlay(storyQueue, function () {
           beginStagePlay(def, isDuelStage);
@@ -15445,7 +15794,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     }
     if (state.mode === 'playing') {
       const dmHint = w % 5 === 0
-        ? ('⚠ WAVE ' + w + ' ボス戦車出現！クリアでHP+1回復（最大3）')
+        ? ('⚠ WAVE ' + w + ' ボス戦車出現！クリアでHP+1回復')
         : ('死闘 WAVE ' + w + '：高壁反射とアイテム（剣・武器）で強敵を殲滅せよ');
       showStageHint(dmHint, 3500);
     }
@@ -15593,7 +15942,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       waveTransitionTimer: 0,
       itemSpawnTimer: DM_ITEM_FIRST_SPAWN_DELAY,
       resultRecorded: false,
-      lastResult: null
+      lastResult: null,
+      up: {}
     };
     updateSlowGaugeHUD();
     updateHudTime();
@@ -16324,7 +16674,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   function updateStageItemSpawning(rawDt) {
-    if (state.gameMode !== 'stage' || state.mode !== 'playing') return;
+    if (state.gameMode !== 'stage' || state.mode !== 'playing' || state.special) return;
     if (state.finalSlowTimer > 0) return;
     const isDuel = isCurrentStageDuel();
     const maxItems = isDuel ? DUEL_MAX_GROUND_ITEMS : STAGE_MAX_GROUND_ITEMS;
@@ -16551,7 +16901,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function getActiveBulletCount(fromPlayer) {
     let count = 0;
     for (let i = 0; i < state.bullets.length; i++) {
-      if (!!state.bullets[i].fromPlayer === !!fromPlayer) count++;
+      if (!!state.bullets[i].fromPlayer === !!fromPlayer && !state.bullets[i].isSplit) count++;
     }
     return count;
   }
@@ -16613,11 +16963,11 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ? EQUIP_AMMOS[effAmmo.ammo]
       : EQUIP_AMMOS.normal;
     const isMultiMode = (p && (p.rapidTimer > 0 || p.spreadShots > 0 || (p.burstRemaining || 0) > 0)) || weapon === 'rapid' || weapon === 'spread';
-    if (isMultiMode) return ammoDef.multiMaxBullets;
+    if (isMultiMode) return ammoDef.multiMaxBullets + dmUp('ammo') * 2;
     if (state.gameMode === 'versus') {
       return Math.min(VS_MAX_BULLETS, ammoDef.maxBullets);
     }
-    return ammoDef.maxBullets;
+    return ammoDef.maxBullets + dmUp('ammo');
   }
 
   function getPlayerFireReloadDuration() {
@@ -20140,7 +20490,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         hudKills.style.display = 'inline-flex';
       }
     } else {
-      const stageTxt = 'STAGE ' + (state.stageIndex + 1) + '/' + STAGES.length;
+      const stageTxt = state.special ? (isDailyPlay() ? '今日の一発' : '自作') : ('STAGE ' + (state.stageIndex + 1) + '/' + STAGES.length);
       const isDuel = isCurrentStageDuel();
       if (hudStageLabel) hudStageLabel.textContent = stageTxt;
       else hudStage.textContent = stageTxt;
@@ -20285,10 +20635,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ctx.font = '900 15px sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    const stageDef = STAGES[state.stageIndex] || { name: '' };
-    ctx.fillText('STAGE ' + (state.stageIndex + 1) + '  ' + stageDef.name, padX, 27);
+    ctx.fillText(getStageLabel() + '  ' + getStageDef().name, padX, 27);
 
-    const themeTagText = theme.label + ' / v6.0';
+    const themeTagText = theme.label + ' / v6.1';
     ctx.font = '900 11px sans-serif';
     const tagW = ctx.measureText(themeTagText).width + 14;
     ctx.fillStyle = '#1A1918';
@@ -20704,9 +21053,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const meta = state.lastRenderedCardMeta || {};
     const shareTitle = 'スローモ・リコシェ 3D';
     const rating = state.lastRating;
-    const shareText = 'STAGE ' + (state.stageIndex + 1) + ' ' + (meta.title || 'CLEAR') +
+    const shareText = isDailyPlay() ? getResultShareText() : (getStageLabel() + ' ' + (meta.title || 'CLEAR') +
       (rating ? ' ' + formatStars(rating.stars) + ' ' + rating.score.toLocaleString('en-US') + '点' : '') +
-      ' #スローモリコシェ3D\n' + PLAY_URL;
+      ' #スローモリコシェ3D\n' + getResultShareUrl());
 
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
       try {
@@ -20786,7 +21135,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
     if (state.mode === 'title') {
       syncUnlockUI();
-      ovTag.textContent = '3D DIORAMA v6.0';
+      ovTag.textContent = '3D DIORAMA v6.1';
       ovTitle.textContent = 'スローモ・リコシェ 3D';
       ovDesc.textContent = '全' + STAGES.length + '面・5テーマの立体リコシェ（決闘ステージ含む）＋死闘・1vs1対戦（CPU/通信）・2v2/3v3チーム戦';
       const curTab = isFeatureUnlocked(state.titleTab) ? (state.titleTab || 'stage') : 'stage';
@@ -20925,7 +21274,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ovDesc.textContent = isAll
         ? '庭・雪原・砂漠・海辺・ナイト工場すべての立体リコシェを制覇しました！'
         : '見事な立体リコシェ！次のステージへ進みます。';
-      if (ovStoryClear && state.gameMode === 'stage') {
+      if (ovStoryClear && state.gameMode === 'stage' && !state.special) {
         const storyDef = STORY_STAGES[state.stageIndex];
         if (storyDef && storyDef.clear) {
           if (ovStoryClearText) ovStoryClearText.textContent = storyDef.clear;
@@ -20978,6 +21327,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       ovPrimary.textContent = isAll ? '最初から遊ぶ' : '次のステージへ';
       ovSecondary.textContent = isAll ? 'この面をもう一度' : 'もう一度';
       ovSecondary.style.display = 'block';
+      renderFunResult();
     } else if (state.mode === 'gameover') {
       if (state.gameMode === 'deathmatch') {
         const res = state.dm.lastResult || recordDeathmatchResult();
@@ -20990,7 +21340,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           if (dmResKills) dmResKills.textContent = res.kills + '体';
           if (dmResTime) dmResTime.textContent = formatTime(res.survivalTime);
           if (dmResBest) {
-            let bestHtml = '<span>🏆 BEST：WAVE ' + res.bestWave + ' ／ 撃破 ' + res.bestKills + '体 ／ ' + formatTime(res.bestTime) + '</span>';
+            let bestHtml = formatDmUpgrades() + '<span>🏆 BEST：WAVE ' + res.bestWave + ' ／ 撃破 ' + res.bestKills + '体 ／ ' + formatTime(res.bestTime) + '</span>';
             if (res.isNewRecord) {
               bestHtml += '<span class="new-record-badge">★ ベスト更新!</span>';
             }
@@ -21009,7 +21359,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           ? '自分の跳弾・爆風に当たってしまった！反射軌道とドラム缶に注意。'
           : '敵の砲撃を受けた！スロー照準やシールドで動きを見切ろう。';
         ovPrimary.textContent = '即リトライ';
-        ovSecondary.textContent = 'ステージ選択';
+        ovSecondary.textContent = state.special ? getSpecialExitLabel() : 'ステージ選択';
         ovSecondary.style.display = 'block';
       }
     }
@@ -21675,6 +22025,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if (isPrimary) {
         placeBounceMarker(bounceMarker, bounceMarkerDiamond, bounceMarkerRing, seg1.hx, BULLET_Y, seg1.hz, 1.08);
       }
+      if (isDailyPlay()) continue; // 反射の先は自分で読む
 
       const dotN = adx * seg1.nx + adz * seg1.nz;
       const rdx = adx - 2 * dotN * seg1.nx;
@@ -21965,8 +22316,12 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   function spawnScorePopup(x, y, z, gained, multi) {
     const isMulti = multi >= 2;
+    spawnScoreLabel(x, y, z, (isMulti ? multi + '体! ' : '') + '+' + gained, isMulti);
+  }
+
+  function spawnScoreLabel(x, y, z, label, isMulti) {
     const mat = new THREE.SpriteMaterial({
-      map: getScorePopupTexture((isMulti ? multi + '体! ' : '') + '+' + gained, isMulti),
+      map: getScorePopupTexture(label, isMulti),
       transparent: true,
       opacity: 1,
       depthTest: false
@@ -22671,7 +23026,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const isSnipeKill = !!(shotMeta && shotMeta.usedSnipe);
     const isLastKill = remaining === 0;
     triggerHitStop(isSnipeKill ? HITSTOP_SNIPE_MS : ((isMultiBounceKill || isLastKill) ? HITSTOP_BIG_KILL_MS : HITSTOP_KILL_MS));
-    const canDrop = (state.gameMode === 'versus' || state.gameMode === 'team')
+    const canDrop = (state.gameMode === 'versus' || state.gameMode === 'team' || state.special)
       ? false
       : (state.gameMode === 'deathmatch'
         ? (enemy.y < 0.25 && state.items.length < DM_MAX_GROUND_ITEMS)
@@ -22694,10 +23049,14 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         // クリアタイム記録（多重記録防止）＆段階解放判定
         if (!state.stageClearedRecorded) {
           state.stageClearedRecorded = true;
-          trackMetric('clear');
-          recordStageRating(state.stageIndex, state.run);
-          recordStageClearTime(state.stageIndex, state.stageTime);
-          state.lastUnlockedItems = processStageClearUnlocks(state.stageIndex);
+          if (state.special) {
+            recordSpecialClear();
+          } else {
+            trackMetric('clear');
+            recordStageRating(state.stageIndex, state.run);
+            recordStageClearTime(state.stageIndex, state.stageTime);
+            state.lastUnlockedItems = processStageClearUnlocks(state.stageIndex);
+          }
         }
         hideControlTutorial();
         replay.killT = replay.clock;
@@ -22716,6 +23075,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if (state.gameMode === 'versus' && state.vs.phase !== 'fight') return false;
     if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     if (p.shieldInvuln > 0 || p.swordInvuln > 0 || p.damageInvuln > 0) return false;
+    if (isDailyPlay() || (isSelf && dmUp('safe') > 0)) return false;
     if (p.hasShield) {
       p.hasShield = false;
       p.shieldInvuln = 0.75;
@@ -22848,6 +23208,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       recordDeathmatchResult();
     }
     state.mode = 'gameover';
+    if (state.gameMode === 'stage' && !state.special) trackMetric('fail_' + (state.stageIndex + 1));
     resetInputs();
     setTimeout(function () {
       if (state.mode === 'gameover') syncOverlay();
@@ -23026,7 +23387,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     p.turretAngle = angle;
     p.mesh.userData.turretGroup.rotation.y = -angle;
     if (o.setCooldown !== false) {
-      const reloadDur = typeof o.reloadDur === 'number' ? o.reloadDur : getPlayerFireReloadDuration();
+      const reloadDur = (typeof o.reloadDur === 'number' ? o.reloadDur : getPlayerFireReloadDuration()) * Math.pow(0.85, dmUp('reload'));
       p.cooldown = reloadDur;
       p.reloadMax = reloadDur;
     }
@@ -23126,7 +23487,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         startY: startY,
         angle: a,
         speed: useSnipe ? (PLAYER_BULLET_SPEED * SNIPE_SPEED_MULT) : PLAYER_BULLET_SPEED,
-        maxBounces: useSnipe ? SNIPE_MAX_BOUNCES : PLAYER_MAX_BOUNCES,
+        maxBounces: (useSnipe ? SNIPE_MAX_BOUNCES : PLAYER_MAX_BOUNCES) + dmUp('bounce'),
         powerShot: usePower,
         seeker: useSeeker,
         snipeShot: useSnipe,
@@ -23169,6 +23530,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if (state.gameMode === 'team' && state.team.phase !== 'fight') return false;
     const p = state.player;
     if (p.cooldown > 0 || (p.burstRemaining || 0) > 0) return false;
+    if (isDailyPlay() && state.run.shots > 0) return false;
     const maxBullets = getPlayerMaxBullets();
     if (getActiveBulletCount(true) >= maxBullets) return false;
 
@@ -23852,6 +24214,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if (!ev.repeat && ['Escape', 'Enter', 'Space', 'KeyR'].indexOf(ev.code) !== -1) skipReplay();
       return;
     }
+    if (isFunDialogOpen()) {
+      if (!ev.repeat) handleFunDialogKey(ev.code);
+      return;
+    }
     input.keys.add(ev.code);
     if (ev.code === 'Escape') {
       if (state.mode === 'story' && state.story.active) {
@@ -23869,7 +24235,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if (state.gameMode === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
       else if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
       else if (state.gameMode === 'deathmatch') startDeathmatch(true);
-      else loadStage(state.stageIndex, true);
+      else if (state.mode === 'playing' || !state.special) reloadStage();
     } else if ((ev.code === 'Enter' || ev.code === 'Space') && state.mode === 'story' && state.story.active) {
       if (!ev.repeat) advanceStoryOverlay();
     } else if ((ev.code === 'Enter' || ev.code === 'Space') && state.mode !== 'playing') {
@@ -24038,7 +24404,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if (state.gameMode === 'team') startTeamBattle(state.team.format, state.team.difficulty, true);
     else if (state.gameMode === 'versus') startVersus(state.vs.difficulty, true);
     else if (state.gameMode === 'deathmatch') startDeathmatch(true);
-    else loadStage(state.stageIndex, true);
+    else reloadStage();
   }
 
   // やり直し（↻）：0.5秒長押しで実行（リングが満ちる表示・誤タップ防止）
@@ -24167,6 +24533,11 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     sfx.unlock();
     sfx.uiCancel();
     vibrateUi('tap');
+    if (state.special) {
+      exitSpecial();
+      return;
+    }
+    sendQuitMetric();
     state.firstLaunchStage1Run = false;
     if (!state.unlocks.firstLaunchDone) {
       state.unlocks.firstLaunchDone = true;
@@ -24498,6 +24869,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       sfx.unlock();
       sfx.uiTap();
       vibrateUi('tap');
+      if (denyStarLocked(btn)) return;
       setPlayerColor(btn.getAttribute('data-color'), true);
     });
   });
@@ -24507,6 +24879,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       sfx.unlock();
       sfx.uiTap();
       vibrateUi('tap');
+      if (denyStarLocked(btn)) return;
       setPlayerAccessory(btn.getAttribute('data-acc'), true);
     });
   });
@@ -24615,6 +24988,9 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if (state.vs) state.vs.subTab = 'online';
       state.mode = 'title';
       loadStage(state.stageIndex, false);
+    } else if (state.special) {
+      if (state.mode === 'gameover') reloadStage();
+      else exitSpecial();
     } else if (state.mode === 'clear') {
       state.firstLaunchStage1Run = false;
       loadStage(state.stageIndex + 1, true);
@@ -24634,7 +25010,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
     } else if (state.mode === 'gameover') {
       if (state.gameMode === 'deathmatch') startDeathmatch(true);
-      else loadStage(state.stageIndex, true);
+      else reloadStage();
     }
   });
 
@@ -24644,8 +25020,11 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     vibrateUi('tap');
     if (state.mode === 'clear' || state.mode === 'allclear') {
       state.firstLaunchStage1Run = false;
-      loadStage(state.stageIndex, true);
+      reloadStage();
+    } else if (state.special) {
+      exitSpecial();
     } else {
+      sendQuitMetric();
       const wasOnline = isOnlineVersus() || (state.net && state.net.ws);
       if (wasOnline) {
         disconnectOnline(true);
@@ -24806,7 +25185,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if (input.keys.has('KeyW') || input.keys.has('ArrowUp')) sy -= 1;
       if (input.keys.has('KeyS') || input.keys.has('ArrowDown')) sy += 1;
 
-      const mag = Math.hypot(sx, sy);
+      const mag = isDailyPlay() ? 0 : Math.hypot(sx, sy);
       if (mag > 0.08) {
         isMoving = true;
         const clamped = Math.min(1, mag);
@@ -25330,6 +25709,8 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         }
       }
 
+      if (isDailyPlay()) continue; // 今日の一発の敵は動かず撃たない
+
       const toPlayerAngle = Math.atan2(p.z - e.z, p.x - e.x);
       const spdMult = e.speedMult || 1.0;
       const fireMult = e.fireRateMult || 1.0;
@@ -25678,6 +26059,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function updateBullets(dt) {
     for (let i = state.bullets.length - 1; i >= 0; i--) {
       const b = state.bullets[i];
+      if (!b) continue; // 途中の撃破で弾がまとめて消えた場合
       if (b.ownerGrace > 0) b.ownerGrace = Math.max(0, b.ownerGrace - dt);
       if (b.rampGrace > 0) b.rampGrace = Math.max(0, b.rampGrace - dt);
 
@@ -26115,14 +26497,17 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
               const sparkCol = b.ampLevel >= 3 ? 0xef4444 : (b.ampLevel === 2 ? 0xf97316 : 0xfef08a);
               spawnParticles(b.x, b.y, b.z, sparkCol, 6, 2.5, false);
               spawnRing(b.x, 0.06, b.z, sparkCol, 0.44 + b.ampLevel * 0.08, 0.2);
+              applyDmBounceUpgrades(b);
             }
           }
         }
       }
 
       if (destroyed) {
-        removeBulletAt(i);
+        const at = state.bullets.indexOf(b);
+        if (at >= 0) removeBulletAt(at);
       } else {
+        checkNearMiss(b);
         b.mesh.position.set(b.x, b.y, b.z);
         if (b.snipeShot) {
           b.mesh.rotation.y = -Math.atan2(b.vz, b.vx);
@@ -27448,6 +27833,830 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   let lastTs = performance.now();
   // =========================================================
+  // v6.1 今日の一発・自作ステージ・挑戦状・死闘の強化3択・ニアミス
+  // =========================================================
+  // state.special = { kind: 'daily'|'custom', def, day?, code?, fromEditor? }（通常ステージでは null）
+  function getStageDef() {
+    return state.special ? state.special.def : STAGES[state.stageIndex];
+  }
+
+  function isDailyPlay() {
+    return state.gameMode === 'stage' && !!state.special && state.special.kind === 'daily';
+  }
+
+  function getStageLabel() {
+    if (!state.special) return 'STAGE ' + (state.stageIndex + 1);
+    return isDailyPlay() ? '今日の一発 #' + state.special.day : '自作ステージ';
+  }
+
+  function reloadStage() {
+    settleDailyShot();
+    loadStage(state.stageIndex, true, { special: state.special, challenge: state.challenge });
+  }
+
+  function getSpecialExitLabel() {
+    return state.special && state.special.fromEditor ? 'エディタへ戻る' : 'タイトルへ';
+  }
+
+  function exitSpecial() {
+    settleDailyShot();
+    const toEditor = state.special.fromEditor;
+    hideWaveBanner();
+    state.titleTab = 'stage';
+    state.mode = 'title';
+    loadStage(state.stageIndex, false);
+    if (toEditor) openEditor();
+  }
+
+  function beginSpecialPlay() {
+    sfx.voice('start');
+    hideControlTutorial();
+    if (isDailyPlay()) {
+      const daily = loadDaily(state.special.day);
+      showWaveBanner('今日の一発 #' + state.special.day, daily.misses ? (daily.misses + 1) + '回目の挑戦' : '弾は1発だけ', 'stage', 1600);
+      if (!daily.misses) showStageHint('戦車は動けない。2回以上反射させて1発で全滅させよう。外しても再挑戦できる', 4200);
+      return;
+    }
+    showWaveBanner('自作ステージ', state.challenge ? '目標 ' + formatTime(state.challenge.time) : 'テストプレイ', 'stage', 2000);
+  }
+
+  function recordSpecialClear() {
+    state.lastClearTime = Math.max(0.01, Math.round(state.stageTime * 100) / 100);
+    state.lastBestTime = state.lastClearTime;
+    if (isDailyPlay()) {
+      recordDailySolve(state.run);
+      return;
+    }
+    const result = getRunResult(state.run);
+    state.lastRating = {
+      stars: result.stars,
+      totalStars: result.stars,
+      score: result.score,
+      bestScore: result.score,
+      isBestScore: false,
+      shots: state.run.shots,
+      par: state.run.par
+    };
+    if (state.special.fromEditor) {
+      editor.clearedCode = state.special.code;
+      editor.clearedTime = state.lastClearTime;
+      saveEditor();
+    }
+  }
+
+  // ---------- ステージコード（URLに載せる文字だけを使う連長圧縮） ----------
+  const STAGE_CODE_THEMES = { g: 'garden', s: 'snow', d: 'desert', b: 'beach', n: 'night' };
+  const CELL_TILES = { H: 'H', L: 'L', B: 'B', G: 'G', P: 'P', u: '^', d: 'v', l: '<', r: '>' };
+  const CELL_ENEMIES = { t: 'turret', s: 'shield', c: 'chaser', z: 'laser' };
+  const STAGE_CELL_COUNT = GRID_COLS * GRID_ROWS;
+  const CUSTOM_MAX_ENEMIES = 8;
+  const CUSTOM_MAX_DRUMS = 12;
+
+  function encodeStage(cells, themeId) {
+    const themeKey = Object.keys(STAGE_CODE_THEMES).find(function (k) { return STAGE_CODE_THEMES[k] === themeId; }) || 'g';
+    return '1' + themeKey + cells.join('').replace(/(.)\1*/g, function (run, ch) {
+      return (run.length > 1 ? run.length : '') + ch;
+    });
+  }
+
+  // 他人が作ったURLも通るので、形が少しでも違えば null を返す
+  function decodeStage(code) {
+    if (typeof code !== 'string' || code.length > 500 || !/^1[gsdbn](\d{0,3}[_HLBGPudlrotsczp])+$/.test(code)) return null;
+    const cells = [];
+    code.slice(2).replace(/(\d*)(\D)/g, function (_, n, ch) {
+      const count = n ? Number(n) : 1;
+      for (let i = 0; i < count && cells.length <= STAGE_CELL_COUNT; i++) cells.push(ch);
+      return '';
+    });
+    if (cells.length !== STAGE_CELL_COUNT) return null;
+    return { cells: cells, theme: STAGE_CODE_THEMES[code[1]] };
+  }
+
+  function buildStageDef(board) {
+    const def = { name: '', theme: board.theme, hint: '', grid: [], player: null, enemies: [], drums: [], airbanks: [], items: [] };
+    let players = 0;
+    for (let r = 0; r < GRID_ROWS; r++) {
+      let row = '';
+      for (let c = 0; c < GRID_COLS; c++) {
+        const ch = board.cells[r * GRID_COLS + c];
+        row += CELL_TILES[ch] || '.';
+        if (ch === 'p') {
+          players++;
+          def.player = { col: c, row: r };
+        } else if (ch === 'o') {
+          def.drums.push({ col: c, row: r });
+        } else if (CELL_ENEMIES[ch]) {
+          def.enemies.push({ type: CELL_ENEMIES[ch], col: c, row: r, elevation: 0 });
+        }
+      }
+      def.grid.push(row);
+    }
+    let error = '';
+    if (players !== 1) error = '自機を1つ置いてください';
+    else if (!def.enemies.length) error = '敵を1体以上置いてください';
+    else if (def.enemies.length > CUSTOM_MAX_ENEMIES) error = '敵は' + CUSTOM_MAX_ENEMIES + '体までです';
+    else if (def.drums.length > CUSTOM_MAX_DRUMS) error = 'ドラム缶は' + CUSTOM_MAX_DRUMS + '個までです';
+    return { def: def, error: error };
+  }
+
+  function startCustomStage(code, targetTime, fromEditor) {
+    const board = decodeStage(code);
+    const built = board && buildStageDef(board);
+    if (!built || built.error) return false;
+    state.firstLaunchStage1Run = false;
+    loadStage(state.stageIndex, true, {
+      special: { kind: 'custom', def: built.def, code: code, fromEditor: !!fromEditor },
+      challenge: targetTime ? { time: targetTime } : null
+    });
+    return true;
+  }
+
+  // ---------- 今日の一発 ----------
+  const DAILY_STORAGE_KEY = 'tank3d_daily_v61';
+  const DAILY_EPOCH_DAY = 20808;   // 2026-12-22（日本時間）を #1 にする
+  const DAILY_MISS_WAIT = 0.6;
+  // 実際の弾の計算で「2回以上反射して1発で解ける」ことを確かめた盤面
+  const DAILY_PUZZLES = [
+    '1g42_2H14_H11_H4_H2_sot_H4_H3_5H3_H3_H7_H3_H7_H18_2H18_p29_',
+    '1s16_tot10_H11_H_H9_3L2H_H7_H11_H11_H53_2H28_p16_',
+    '1g16_2H27_H11_H11_H10_2H12_s42_5H3_2H13_p31_',
+    '1b30_H11_H11_H11_H11_H25_t8_5H35_p_H36_',
+    '1n19_H2_H8_H2_H10_tH11_H11_H54_5H35_p26_',
+    '1g25_2H5_s52_2H23_3L_H11_H4_H2_3H_H4_H11_2H4_p5_2H10_H12_',
+    '1d21_t9_5H57_3H6_4H38_4H14_p29_',
+    '1n19_2H46_t_H9_otH11_H11_H32_5H23_p25_',
+    '1b15_t36_5H5_5H5_6H6_H11_H45_2H10_H11_H2_p22_',
+    '1n13_2H71_H11_H_tot7_H3_H2_2H6_3L5_2H3_H39_p13_',
+    '1b43_H7_t3_H24_H11_H7_3L_H10_2H11_H8_2H15_p37_',
+    '1n42_H11_H11_H7_4H12_Hos9_Ht2H8_H10_3L25_p4_6H11_H16_',
+    '1b20_H9_so2H9_t2H10_2H10_2H10_H41_5H3L37_H5_p5_H12_',
+    '1g14_2H_s10_3H28_H12_4H58_3L13_4H11_H9_p16_',
+    '1n36_sot10_s12_4H10_H11_H11_H11_H_H9_H_H5_5H_H6_H4_H2_p3_H11_H22_',
+    '1g34_2H16_H2_3L6_H11_H11_H8_t2_H8_2H63_p17_',
+    '1d97_t3_3L3H2_ot2_H7_s3_3H9_2H11_H11_H2_p8_H17_',
+    '1n15_s11_o11_t9_3L9_2H86_3H2_2H3_p32_',
+    '1g20_s11_ot20_5H16_8H31_3H56_p18_',
+    '1s29_t10_sot18_H5_5H_H11_H11_H4_2H5_H25_2H2_4H27_p21_',
+    '1b29_tH11_H_4H28_2H10_H11_H11_H10_2H10_H11_H11_H_p9_H20_',
+    '1d15_s6_2H15_3H8_2H4_4H43_3L39_p46_',
+    '1s25_t35_5H3_H11_H11_3H9_H_H9_H_H11_H11_H2_4H16_p25_',
+    '1b66_5H3_H2_t8_5H7_H37_5H24_p26_',
+    '1b31_os10_t24_2H38_H11_H10_2H2_5H3_6H26_p16_',
+    '1s52_2H19_H3_H2_t4_H3_2H6_H3_2H5_2H3_2H5_2H4_H5_H_3L_H18_p34_',
+    '1s25_s_H11_H9_H_H9_H_H8_2H10_2H_2H7_2H10_H24_4H38_p16_',
+    '1d31_H11_H11_H35_2H3_tos4_2H7_3LH11_H11_H17_5H4_p2_H22_',
+    '1s37_H11_H11_H11_H7_so3_H7_s3_H8_H2_H11_H3_3H2_H2_H38_p18_',
+    '1n32_t19_H11_H11_H3_4H_2H21_H5_H_3L_H5_H5_H5_H15_2H20_p15_',
+    '1g25_2H19_t30_2H4_H3_5H3_H9_H_H9_H8_5H16_p44_',
+    '1d40_t8_2H5_H11_4H30_3H31_H10_3H10_H11_H4_p14_',
+    '1s25_s14_H11_H11_2H11_H5_H5_H5_H5_H5_H5_H6_H11_H27_3H_p27_',
+    '1g18_5H45_4H_t36_10H45_p26_',
+    '1d27_sos9_3H3_3H8_4H63_4H21_p43_',
+    '1s37_2H3_s10_3H24_3L9_3H2_H_3H7_H11_H11_H39_p18_',
+    '1n50_2H48_tot10_t27_H10_H4_3H4_H_p25_',
+    '1g60_5H5_s5_5H59_3H17_3H13_p15_',
+    '1s15_t35_5H11_H11_H11_H9_H3L8_H11_H37_p28_',
+    '1n15_t43_H2_H11_H2_3L6_H11_H38_5H5_H11_H15_p16_',
+    '1d20_H11_H11_H6_H11_H4_s6_H11_H3_3L5_H16_4H6_3H11_H23_p27_',
+    '1s27_sos36_H11_H11_H11_H11_H11_H3_2H5_2L13_p39_',
+    '1n45_3H65_t4_2H4_4H_H2_4H5_H9_p40_',
+    '1d51_tos3_H11_H11_H3_4H9_H13_3L10_5H15_p46_',
+    '1d44_4H10_H27_H3_H6_sH3_H5_to4_H8_H2_H8_H11_H5_p23_H14_',
+    '1n28_ot10_t10_H11_H11_H14_3H3_H4_3H4_H3L9_H28_3H_p37_',
+    '1g17_s11_H11_H8_2H_H11_H11_H26_H6_H4_H6_H2_3L21_p3_H11_2H10_H13_',
+    '1b45_tos10_t6_H3_H7_H3_H7_H3_H11_H18_3L18_p5_2H10_2H5_H4_2H15_',
+    '1b18_H8_H2_H8_H2_4H_H11_H10_tH7_H_to8_H2_t8_H11_H6_3H2_H43_p20_',
+    '1b38_H11_H11_H10_3H10_H2_Hs10_H31_H11_H3_2H19_p21_',
+    '1b38_4H23_2H18_s11_o11_t10_2H3_H11_H11_H28_p13_',
+    '1d30_5H35_2H8_H11_H11_H11_to4_4H3_t18_3H18_p22_',
+    '1n16_H_2H7_tH11_H11_H45_3H25_3L9_2H6_H11_H4_p6_H21_',
+    '1b86_s3_H11_H11_H11_H17_5H23_p19_',
+    '1d29_H8_4H7_t11_ot10_t25_4H30_3L5_2H21_p27_',
+    '1s9_s10_sos4_H4_H6_H4_H6_H4_H6_H4_H6_H4_H8_H11_H12_3H56_p18_',
+    '1b13_t11_ot66_H11_H11_H10_3H22_p5_4H29_',
+    '1g32_t17_H11_H11_H71_4H15_H5_p5_H14_',
+    '1b29_2H38_HsH2_4H3_H4_H6_H4_H6_H4_H6_H23_2H22_p26_',
+    '1n73_tos5_3H9_3H28_H3L8_H2_4H5_H11_H5_p25_',
+    '1n20_2H40_s10_4H11_H11_H11_H57_p21_',
+    '1s19_2H18_s7_H13_H11_H11_H11_5H_5H_H33_H25_p22_',
+    '1d18_5H18_t52_H11_H11_H4_3H_H10_3H10_H24_p15_',
+    '1n15_4H18_s11_ot22_4H5_H11_H21_H11_H11_3L33_p15_',
+    '1n37_5H34_tos6_4H11_4H9_2H5_3H38_H_p9_H18_',
+    '1n25_sot47_2H4_H11_H11_H5_4H8_H28_p39_',
+    '1n25_tos10_t13_2H34_H9_5H9_H41_p8_H11_H16_',
+    '1g15_t3_H11_H19_H11_H11_H11_H11_2H5_2H15_H24_p43_',
+    '1g32_H7_t2_2H7_5H11_H11_H23_H11_H11_H2_H3_3L2_H13_p37_',
+    '1d15_2H22_4H26_H7_t3_H11_H5_5H_H34_4H28_p19_',
+    '1d12_4H35_3L20_ot10_t3_2H11_H11_H16_H11_H_H23_p21_',
+    '1b5_t11_o11_s26_3L25_2H55_2H15_3H_p29_',
+    '1b47_H11_H31_H5_H5_H3L2_Ht4_H4_2Ho10_Hs22_p_H32_',
+    '1b51_H3_s7_5H7_H4_4H_3L11_H39_H11_H9_p_5H7_H16_',
+    '1b42_5H15_s12_4H6_2H40_3H15_p15_6H25_',
+    '1s19_4H9_H11_Hs8_H_Ho8_H2_t8_H11_H23_2H23_3L17_p32_',
+    '1n21_3H8_s66_5H31_5H11_4H19_p17_',
+    '1s32_2H10_ot10_t22_H11_H11_H11_H6_H4_3H4_H11_H11_H11_H4_p16_',
+    '1s5_t11_o11_t22_4H25_H3_H7_H3_H7_H3_H3_3L_H3_H28_p23_H17_',
+    '1s41_H11_H7_s3_H11_H6_4H25_5H7_3L19_p44_'
+  ];
+
+  function getDailyDay() {
+    return Math.floor((Date.now() + 9 * 3600000) / 86400000) - DAILY_EPOCH_DAY;
+  }
+
+  function loadDaily(day) {
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(DAILY_STORAGE_KEY) || 'null'); } catch (_) {}
+    if (saved && saved.day === day) return saved;
+    const keepStreak = !!saved && saved.lastSolved === day - 1;
+    return {
+      day: day,
+      misses: 0,
+      solved: false,
+      bounces: 0,
+      streak: keepStreak ? saved.streak : 0,
+      lastSolved: saved ? saved.lastSolved : -1
+    };
+  }
+
+  function saveDaily(daily) {
+    try { window.localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(daily)); } catch (_) {}
+  }
+
+  function getDailyBoard(day) {
+    const n = DAILY_PUZZLES.length;
+    const index = (((day - 1) % n) + n) % n;
+    const board = decodeStage(DAILY_PUZZLES[index]);
+    // 一巡したら左右を反転して別の盤面にする
+    if (Math.floor((day - 1) / n) % 2 !== 0) {
+      const src = board.cells;
+      board.cells = src.map(function (_, i) {
+        const col = i % GRID_COLS;
+        return src[i - col + (GRID_COLS - 1 - col)];
+      });
+    }
+    return board;
+  }
+
+  function startDaily() {
+    const day = getDailyDay();
+    state.firstLaunchStage1Run = false;
+    loadStage(state.stageIndex, true, { special: { kind: 'daily', day: day, def: buildStageDef(getDailyBoard(day)).def } });
+  }
+
+  function syncDailyButton() {
+    if (!btnDaily) return;
+    btnDaily.textContent = '🎯 今日の一発' + (loadDaily(getDailyDay()).solved ? ' ✔' : '');
+  }
+
+  // 撃ったのに倒せていなければ、1回分の失敗として数える
+  function settleDailyShot() {
+    if (!isDailyPlay() || !state.run || state.run.shots === 0 || state.stageClearedRecorded) return;
+    const daily = loadDaily(state.special.day);
+    state.run.shots = 0;
+    if (daily.solved) return;
+    daily.misses++;
+    saveDaily(daily);
+  }
+
+  function updateDailyShot(rawDt) {
+    if (!isDailyPlay() || state.mode !== 'playing' || state.stageClearedRecorded || state.run.shots === 0) return;
+    const busy = state.bullets.length > 0 || state.drums.some(function (d) { return d.alive && d.chainPending; });
+    state.special.missTimer = busy ? 0 : (state.special.missTimer || 0) + rawDt;
+    if (state.special.missTimer < DAILY_MISS_WAIT) return;
+    state.special.missTimer = 0;
+    sfx.uiDeny();
+    reloadStage();
+  }
+
+  function recordDailySolve() {
+    const daily = loadDaily(state.special.day);
+    if (daily.solved) return;
+    daily.solved = true;
+    daily.bounces = (state.lastKillShot && state.lastKillShot.bounces) || 0;
+    daily.streak = daily.lastSolved === daily.day - 1 ? daily.streak + 1 : 1;
+    daily.lastSolved = daily.day;
+    saveDaily(daily);
+  }
+
+  function formatDailyMarks(daily) {
+    return (daily.misses > 8 ? '🟥×' + daily.misses : '🟥'.repeat(daily.misses)) + '🟩';
+  }
+
+  // ---------- 共有と挑戦状 ----------
+  function getResultShareUrl() {
+    const centis = Math.round((state.lastClearTime || 0) * 100);
+    if (isDailyPlay()) return PLAY_URL + '#daily';
+    if (state.special) return PLAY_URL + '#s=' + state.special.code + '&t=' + centis;
+    return PLAY_URL + '#c=' + (state.stageIndex + 1) + '-' + centis;
+  }
+
+  function getResultShareText() {
+    const tail = '\n#スローモリコシェ3D\n' + getResultShareUrl();
+    if (isDailyPlay()) {
+      const daily = loadDaily(state.special.day);
+      return '今日の一発 #' + daily.day + '\n' + formatDailyMarks(daily) + ' ' + (daily.misses + 1) + '回目で命中（' + daily.bounces + '回反射）' + tail;
+    }
+    const time = (state.lastClearTime || 0).toFixed(2) + '秒';
+    if (state.special) return '自作ステージを' + time + 'でクリア！ あなたは解ける？' + tail;
+    return getStageLabel() + '『' + getStageDef().name + '』を' + time + 'でクリア！ 超えられる？' + tail;
+  }
+
+  async function sharePlainText(btn, text) {
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ text: text });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    let message = 'コピーしました';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      message = 'コピーできませんでした';
+    }
+    const orig = btn.dataset.label || btn.textContent;
+    btn.dataset.label = orig;
+    btn.textContent = message;
+    setTimeout(function () {
+      if (btn.textContent === message) btn.textContent = orig;
+      delete btn.dataset.label;
+    }, 1600);
+  }
+
+  // クリア画面を、今日の一発・自作・挑戦状に合わせて書き換える
+  function renderFunResult() {
+    if (!resChallenge) return;
+    resChallenge.textContent = '';
+    if (btnChallenge) {
+      delete btnChallenge.dataset.label;
+      btnChallenge.textContent = isDailyPlay() ? '結果を共有' : '挑戦状を送る';
+    }
+    if (state.challenge && state.lastClearTime) {
+      const diff = Math.round((state.lastClearTime - state.challenge.time) * 100) / 100;
+      resChallenge.textContent = diff <= 0
+        ? '挑戦成功！ 目標より' + Math.abs(diff).toFixed(2) + '秒速い'
+        : '目標まであと' + diff.toFixed(2) + '秒！';
+    }
+    if (!state.special) return;
+    ovPrimary.textContent = getSpecialExitLabel();
+    if (isDailyPlay()) {
+      const daily = loadDaily(state.special.day);
+      ovTag.textContent = '今日の一発 #' + daily.day;
+      ovTitle.textContent = (daily.misses + 1) + '回目で命中！';
+      ovDesc.textContent = '次の盤面は、日本時間の0時に変わります。';
+      resChallenge.textContent = formatDailyMarks(daily) + '\n' + daily.streak + '日連続';
+      if (resTimeRow) resTimeRow.innerHTML = '';
+      return;
+    }
+    ovTag.textContent = '自作ステージ';
+    ovTitle.textContent = 'クリア！';
+    ovDesc.textContent = state.special.fromEditor ? 'このステージは、リンクで送れるようになりました。' : '今度はあなたのタイムで挑戦状を送り返せます。';
+    if (resTimeRow) {
+      resTimeRow.innerHTML = '<span class="result-time-chip">今回タイム: ' + formatTime(state.lastClearTime) + '</span>' +
+        (state.challenge ? '<span class="result-time-chip best">目標: ' + formatTime(state.challenge.time) + '</span>' : '');
+    }
+  }
+
+  function openDeepLink() {
+    const hash = window.location.hash;
+    const stageLink = /^#c=(\d{1,2})-(\d{1,6})$/.exec(hash);
+    const customLink = /^#s=(\w{4,500})(?:&t=(\d{1,6}))?$/.exec(hash);
+    if (!stageLink && !customLink && hash !== '#daily') return;
+    try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+    if (state.mode !== 'title') return;
+    closeEditor();
+    const later = { label: 'あとで', onPick: function () {} };
+    if (hash === '#daily') {
+      openSheet('今日の一発 #' + getDailyDay(), '弾は1発だけ。2回以上反射させて、敵を全滅させよう。\n外しても、何度でも挑戦できます。', [
+        { label: '挑戦する', primary: true, onPick: startDaily }, later
+      ]);
+      return;
+    }
+    if (stageLink) {
+      const idx = Number(stageLink[1]) - 1;
+      const time = Number(stageLink[2]) / 100;
+      if (!STAGES[idx] || !(time > 0)) return;
+      openSheet('挑戦状が届いた！', 'STAGE ' + (idx + 1) + '『' + STAGES[idx].name + '』\n目標タイム ' + time.toFixed(2) + '秒', [
+        { label: '挑戦する', primary: true, onPick: function () { loadStage(idx, true, { challenge: { time: time } }); } }, later
+      ]);
+      return;
+    }
+    const board = decodeStage(customLink[1]);
+    const target = customLink[2] ? Number(customLink[2]) / 100 : 0;
+    if (!board || buildStageDef(board).error) {
+      openSheet('ステージを開けません', 'リンクが途中で切れているか、壊れています。', [{ label: '閉じる', primary: true, onPick: function () {} }]);
+      return;
+    }
+    openSheet('自作ステージが届いた！', target > 0 ? '目標タイム ' + target.toFixed(2) + '秒' : 'クリアを目指そう', [
+      { label: '挑戦する', primary: true, onPick: function () { startCustomStage(customLink[1], target); } }, later
+    ]);
+  }
+
+  // ---------- 汎用シート ----------
+  let sheetPicks = [];
+
+  function openSheet(title, body, options) {
+    sheetTitle.textContent = title;
+    sheetBody.textContent = body;
+    sheetOptions.textContent = '';
+    sheetPicks = options.map(function (opt) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fun-btn' + (opt.primary ? ' is-primary' : '');
+      btn.textContent = opt.label;
+      if (opt.note) {
+        const note = document.createElement('small');
+        note.textContent = opt.note;
+        btn.appendChild(note);
+      }
+      const pick = function () {
+        if (!funSheet.classList.contains('open')) return;
+        sfx.unlock();
+        sfx.uiConfirm();
+        vibrateUi('tap');
+        funSheet.classList.remove('open');
+        opt.onPick();
+      };
+      btn.addEventListener('click', pick);
+      sheetOptions.appendChild(btn);
+      return pick;
+    });
+    funSheet.classList.add('open');
+  }
+
+  function isFunDialogOpen() {
+    return funSheet.classList.contains('open') || stageEditor.classList.contains('open');
+  }
+
+  function handleFunDialogKey(code) {
+    if (funSheet.classList.contains('open')) {
+      const m = /^(?:Digit|Numpad)([1-9])$/.exec(code);
+      if (m && sheetPicks[Number(m[1]) - 1]) sheetPicks[Number(m[1]) - 1]();
+    } else if (code === 'Escape') {
+      closeEditor();
+    }
+  }
+
+  // ---------- 死闘の強化3択 ----------
+  const DM_UPGRADES = [
+    { key: 'bounce', name: '反射+1', note: '弾が反射できる回数が1回増える', max: 3 },
+    { key: 'split', name: '分裂弾', note: '壁で反射すると弾が1発増える（段階ごとに反射1回ぶん）', max: 2 },
+    { key: 'blast', name: '反射爆発', note: '壁に当たるたび小さく爆発し、近くの敵に1ダメージ', max: 2 },
+    { key: 'reload', name: '高速装填', note: '次の弾を撃てるまでの時間が15%短くなる', max: 3 },
+    { key: 'ammo', name: '弾数+1', note: '同時に飛ばせる弾が増える', max: 2 },
+    { key: 'slow', name: 'スロー+1秒', note: 'スローゲージの上限が1秒ぶん増える', max: 2 },
+    { key: 'speed', name: '機動強化', note: '移動が12%速くなる', max: 2 },
+    { key: 'hp', name: '装甲追加', note: '最大HPが1増え、HPも1回復', max: 2 },
+    { key: 'safe', name: '跳弾耐性', note: '自分の弾や爆風でダメージを受けなくなる', max: 1 },
+    { key: 'repair', name: '応急修理', note: 'HPを1回復', max: Infinity, when: function (p) { return p.hp < p.maxHp; } },
+    { key: 'shield', name: 'シールド', note: '次の被弾を1回だけ防ぐ', max: Infinity, when: function (p) { return !p.hasShield; } },
+    { key: 'supply', name: '補給', note: '貫通弾を3発もらう', max: Infinity }
+  ];
+
+  function dmUp(key) {
+    return (state.gameMode === 'deathmatch' && state.dm.up && state.dm.up[key]) || 0;
+  }
+
+  function offerDmUpgrade() {
+    const p = state.player;
+    const pool = DM_UPGRADES.filter(function (u) {
+      return dmUp(u.key) < u.max && (!u.when || u.when(p));
+    });
+    const picks = [];
+    while (picks.length < 3 && pool.length) {
+      picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    state.mode = 'upgrade';
+    resetInputs();
+    hideWaveBanner();
+    openSheet('WAVE ' + state.dm.wave + ' 突破！ 強化を選ぼう', '選んだ強化は、この挑戦が終わるまで続きます。', picks.map(function (u) {
+      const lv = dmUp(u.key);
+      return {
+        label: u.name + (u.max !== Infinity && u.max > 1 ? '（' + (lv + 1) + '/' + u.max + '）' : ''),
+        note: u.note,
+        onPick: function () {
+          applyDmUpgrade(u.key);
+          state.mode = 'playing';
+          advanceDeathmatchWave();
+        }
+      };
+    }));
+  }
+
+  function applyDmUpgrade(key) {
+    const p = state.player;
+    state.dm.up[key] = (state.dm.up[key] || 0) + 1;
+    if (key === 'hp') p.maxHp++;
+    if (key === 'hp' || key === 'repair') p.hp = Math.min(p.maxHp, p.hp + 1);
+    if (key === 'shield') p.hasShield = true;
+    if (key === 'supply') p.powerShots += 3;
+    if (key === 'slow') state.slowGauge = getSlowGaugeMax();
+    clearShieldBrokenLamp();
+    updateHUD();
+  }
+
+  function formatDmUpgrades() {
+    const parts = DM_UPGRADES.filter(function (u) { return u.max !== Infinity && dmUp(u.key) > 0; }).map(function (u) {
+      return u.name + (dmUp(u.key) > 1 ? '×' + dmUp(u.key) : '');
+    });
+    return parts.length ? '<div>強化：' + parts.join('、') + '</div>' : '';
+  }
+
+  // 自機の弾が壁で反射したときの強化効果
+  function applyDmBounceUpgrades(b) {
+    if (!b.fromPlayer || b.isSplit) return;
+    const blast = dmUp('blast');
+    if (blast > 0) {
+      const radius = 1.0 + blast * 0.35;
+      spawnBlastSphere(b.x, b.y, b.z, radius, 0xfb923c);
+      sfx.explosion();
+      const targets = state.enemies.slice();
+      for (let i = 0; i < targets.length; i++) {
+        const e = targets[i];
+        if (!e.alive || Math.abs((e.y || 0) + 0.45 - b.y) > 0.9) continue;
+        if (Math.hypot(e.x - b.x, e.z - b.z) > radius + (e.radius || TANK_RADIUS)) continue;
+        damageEnemy(e, 1, captureShotMeta(b, 'bullet', e.x, e.z));
+      }
+    }
+    if (b.bounces <= dmUp('split') && !b.snipeShot) {
+      const child = spawnBullet({
+        fromPlayer: true,
+        ownerId: b.ownerId,
+        x: b.x,
+        z: b.z,
+        startY: b.y,
+        angle: Math.atan2(b.vz, b.vx) + (b.bounces % 2 ? 0.38 : -0.38),
+        speed: b.speed,
+        maxBounces: b.maxBounces,
+        powerShot: b.powerShot,
+        seeker: b.seeker
+      });
+      child.isSplit = true;
+      child.bounces = b.bounces;
+      applyBulletBounceAmp(child);
+    }
+  }
+
+  // ---------- ニアミス ----------
+  const NEAR_MISS_DIST = 0.86;
+  const NEAR_MISS_GAUGE = 0.5;
+
+  function checkNearMiss(b) {
+    if (b.fromPlayer || b.nearMissDone || b.mode === 'parabolic') return;
+    if ((state.gameMode !== 'stage' && state.gameMode !== 'deathmatch') || state.mode !== 'playing') return;
+    const p = state.player;
+    if (!p || !p.alive || p.damageInvuln > 0 || p.shieldInvuln > 0) return;
+    if (Math.abs(b.y - ((p.y || 0) + 0.45)) > 0.55) return;
+    const dist = Math.hypot(b.x - p.x, b.z - p.z);
+    if (b.nearMin === undefined && dist > NEAR_MISS_DIST) return;
+    if (b.nearMin === undefined || dist < b.nearMin) {
+      b.nearMin = dist;
+      return;
+    }
+    if (dist < b.nearMin + 0.1) return; // 離れ始めたら成立
+    b.nearMissDone = true;
+    state.slowGauge = Math.min(getSlowGaugeMax(), state.slowGauge + NEAR_MISS_GAUGE);
+    sfx.nearMiss();
+    spawnScoreLabel(p.x, p.y || 0, p.z, 'ニアミス!', true);
+    spawnRing(p.x, (p.y || 0) + 0.08, p.z, 0x67e8f9, 0.95, 0.26);
+  }
+
+  // ---------- ★での解放 ----------
+  function syncStarUnlocks(starTotal) {
+    STAR_UNLOCKS.forEach(function (u) {
+      const btn = document.querySelector('[' + u.attr + '="' + u.key + '"]');
+      if (!btn) return;
+      const locked = starTotal < u.stars;
+      btn.classList.toggle('is-star-locked', locked);
+      let note = btn.querySelector('.star-need');
+      if (locked && !note) {
+        note = document.createElement('span');
+        note.className = 'star-need';
+        note.textContent = '★' + u.stars;
+        btn.appendChild(note);
+      } else if (!locked && note) {
+        note.remove();
+      }
+    });
+  }
+
+  function denyStarLocked(btn) {
+    if (!btn.classList.contains('is-star-locked')) return false;
+    sfx.uiDeny();
+    triggerLockShake(btn);
+    return true;
+  }
+
+  // ---------- 離脱計測（ステージ番号と回数だけ。個人の情報は送らない） ----------
+  function sendQuitMetric() {
+    if (state.gameMode !== 'stage' || state.special || state.stageClearedRecorded) return;
+    if (state.mode !== 'playing' && state.mode !== 'gameover') return;
+    trackMetric('quit_' + (state.stageIndex + 1));
+  }
+
+  // ---------- BGM ----------
+  function getBgmName() {
+    if (document.hidden) return null;
+    if (state.mode === 'title' || state.mode === 'story') return 'title';
+    if (state.mode !== 'playing' && state.mode !== 'replay' && state.mode !== 'upgrade') return null;
+    if (state.gameMode !== 'stage' || isCurrentStageDuel()) return 'battle';
+    return state.theme;
+  }
+
+  function syncBgmToggle() {
+    if (!btnBgmToggle) return;
+    const on = sfx.isBgmOn();
+    btnBgmToggle.classList.toggle('is-on', on);
+    btnBgmToggle.setAttribute('aria-checked', on ? 'true' : 'false');
+    btnBgmToggle.textContent = on ? 'ON' : 'OFF';
+  }
+
+  // ---------- ステージエディタ ----------
+  const EDITOR_STORAGE_KEY = 'tank3d_editor_v61';
+  const EDITOR_SAMPLE = '1g17_t5_t10_4H9_o15_2H6_2H15_4L18_H8_H53_p18_';
+  const EDITOR_TOOLS = [
+    ['H', '高壁', ''], ['L', '低壁', ''], ['B', 'レンガ', ''], ['G', 'ガラス', ''],
+    ['P', '台', ''], ['o', 'ドラム', '●'], ['p', '自機', '▲'], ['_', '消す', '✕'],
+    ['u', '坂↑', '↑'], ['d', '坂↓', '↓'], ['l', '坂←', '←'], ['r', '坂→', '→'],
+    ['t', '砲台', '砲'], ['s', '盾', '盾'], ['c', '追跡', '追'], ['z', '狙撃', '狙']
+  ];
+  const editor = { cells: [], theme: 'garden', tool: 'H', clearedCode: '', clearedTime: 0, painting: null, clearArmed: false };
+
+  function saveEditor() {
+    try {
+      window.localStorage.setItem(EDITOR_STORAGE_KEY, JSON.stringify({
+        code: encodeStage(editor.cells, editor.theme),
+        clearedCode: editor.clearedCode,
+        clearedTime: editor.clearedTime
+      }));
+    } catch (_) {}
+  }
+
+  function loadEditor() {
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(EDITOR_STORAGE_KEY) || 'null'); } catch (_) {}
+    const board = (saved && decodeStage(saved.code)) || decodeStage(EDITOR_SAMPLE);
+    editor.cells = board.cells;
+    editor.theme = board.theme;
+    editor.clearedCode = (saved && saved.clearedCode) || '';
+    editor.clearedTime = (saved && Number(saved.clearedTime)) || 0;
+  }
+
+  function renderEditorCell(i) {
+    const ch = editor.cells[i];
+    const el = editorGrid.children[i];
+    const tool = EDITOR_TOOLS.find(function (t) { return t[0] === ch; });
+    el.className = ch === '_' ? '' : 'ed-' + ch;
+    el.textContent = ch === '_' ? '' : tool[2];
+  }
+
+  function syncEditorStatus() {
+    const code = encodeStage(editor.cells, editor.theme);
+    const error = buildStageDef({ cells: editor.cells, theme: editor.theme }).error;
+    const cleared = !error && editor.clearedCode === code;
+    btnEditorTheme.textContent = '背景: ' + { garden: '庭', snow: '雪原', desert: '砂漠', beach: '海辺', night: '夜戦' }[editor.theme];
+    btnEditorTest.disabled = !!error;
+    btnEditorShare.disabled = !cleared;
+    editorStatus.textContent = error || (cleared
+      ? 'クリア済み（' + editor.clearedTime.toFixed(2) + '秒）。リンクを送れます'
+      : 'テストプレイでクリアすると、リンクを送れます');
+  }
+
+  function openEditor() {
+    if (!editor.cells.length) loadEditor();
+    if (!editorGrid.children.length) {
+      for (let i = 0; i < STAGE_CELL_COUNT; i++) editorGrid.appendChild(document.createElement('span'));
+      EDITOR_TOOLS.forEach(function (t) {
+        const btn = document.createElement('button');
+        const ico = document.createElement('i');
+        btn.type = 'button';
+        ico.className = t[0] === '_' ? '' : 'ed-' + t[0];
+        ico.textContent = t[2];
+        btn.append(ico, t[1]);
+        btn.classList.toggle('selected', t[0] === editor.tool);
+        btn.addEventListener('click', function () {
+          sfx.uiTap();
+          editor.tool = t[0];
+          Array.from(editorTools.children).forEach(function (b) { b.classList.toggle('selected', b === btn); });
+        });
+        editorTools.appendChild(btn);
+      });
+    }
+    editor.cells.forEach(function (_, i) { renderEditorCell(i); });
+    syncEditorStatus();
+    stageEditor.classList.add('open');
+  }
+
+  function closeEditor() {
+    stageEditor.classList.remove('open');
+  }
+
+  function paintEditorAt(ev) {
+    const rect = editorGrid.getBoundingClientRect();
+    const col = Math.floor((ev.clientX - rect.left) / rect.width * GRID_COLS);
+    const row = Math.floor((ev.clientY - rect.top) / rect.height * GRID_ROWS);
+    if (col < 0 || row < 0 || col >= GRID_COLS || row >= GRID_ROWS) return;
+    const i = row * GRID_COLS + col;
+    if (editor.cells[i] === editor.tool) return;
+    if (editor.tool === 'p') {
+      const old = editor.cells.indexOf('p');
+      if (old >= 0) {
+        editor.cells[old] = '_';
+        renderEditorCell(old);
+      }
+    }
+    editor.cells[i] = editor.tool;
+    renderEditorCell(i);
+    syncEditorStatus();
+  }
+
+  function resetEditorClearButton() {
+    editor.clearArmed = false;
+    btnEditorClear.textContent = '全消し';
+  }
+
+  editorGrid.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    editor.painting = ev.pointerId;
+    try { editorGrid.setPointerCapture(ev.pointerId); } catch (_) {}
+    resetEditorClearButton();
+    paintEditorAt(ev);
+  });
+  editorGrid.addEventListener('pointermove', function (ev) {
+    if (editor.painting === ev.pointerId) paintEditorAt(ev);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (type) {
+    editorGrid.addEventListener(type, function (ev) {
+      if (editor.painting !== ev.pointerId) return;
+      editor.painting = null;
+      saveEditor();
+    });
+  });
+
+  btnEditorTheme.addEventListener('click', function () {
+    const ids = Object.keys(STAGE_CODE_THEMES).map(function (k) { return STAGE_CODE_THEMES[k]; });
+    sfx.uiTab();
+    editor.theme = ids[(ids.indexOf(editor.theme) + 1) % ids.length];
+    saveEditor();
+    syncEditorStatus();
+  });
+  btnEditorClear.addEventListener('click', function () {
+    sfx.uiTap();
+    if (!editor.clearArmed) {
+      editor.clearArmed = true;
+      btnEditorClear.textContent = '本当に消す？';
+      return;
+    }
+    resetEditorClearButton();
+    editor.cells.fill('_');
+    editor.cells.forEach(function (_, i) { renderEditorCell(i); });
+    saveEditor();
+    syncEditorStatus();
+  });
+  btnEditorClose.addEventListener('click', function () {
+    sfx.uiCancel();
+    resetEditorClearButton();
+    closeEditor();
+  });
+  btnEditorTest.addEventListener('click', function () {
+    sfx.uiConfirm();
+    resetEditorClearButton();
+    saveEditor();
+    closeEditor();
+    startCustomStage(encodeStage(editor.cells, editor.theme), 0, true);
+  });
+  btnEditorShare.addEventListener('click', function () {
+    sfx.uiTap();
+    sharePlainText(btnEditorShare, '自作ステージを' + editor.clearedTime.toFixed(2) + '秒でクリア！ あなたは解ける？\n#スローモリコシェ3D\n' +
+      PLAY_URL + '#s=' + editor.clearedCode + '&t=' + Math.round(editor.clearedTime * 100));
+  });
+
+  btnEditor.addEventListener('click', function () {
+    sfx.unlock();
+    sfx.uiTab();
+    openEditor();
+  });
+  btnDaily.addEventListener('click', function () {
+    sfx.unlock();
+    sfx.uiConfirm();
+    startDaily();
+  });
+  btnChallenge.addEventListener('click', function () {
+    sfx.uiTap();
+    sharePlainText(btnChallenge, getResultShareText());
+  });
+  btnBgmToggle.addEventListener('click', function () {
+    sfx.uiTap();
+    sfx.toggleBgm();
+    syncBgmToggle();
+  });
+  syncBgmToggle();
+  window.addEventListener('hashchange', openDeepLink);
+  window.addEventListener('pagehide', sendQuitMetric);
+
+  // =========================================================
   // v6.0 決着リプレイ（ステージモードのみ）
   // 直近の戦場の動き・エフェクト・効果音を記録し、とどめの一発を弾を追うカメラで再現する
   // =========================================================
@@ -27825,7 +29034,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function finishStageClear() {
     sfx.clear();
     sfx.voice('clear');
-    const isLast = state.stageIndex + 1 >= STAGES.length;
+    const isLast = !state.special && state.stageIndex + 1 >= STAGES.length;
     const showResult = function () {
       state.mode = isLast ? 'allclear' : 'clear';
       syncOverlay();
@@ -27902,6 +29111,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           : ('🎯 ' + oppWho + '照準中（ゲージ空）');
       }
     }
+    sfx.setBgm(getBgmName());
     sfx.setSlow(slowEngaged || (state.mode === 'replay' && replay.slow));
 
     let simDt = rawDt * timeScale;
@@ -27947,7 +29157,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             if (state.dm.waveTransitionTimer > 0) {
               state.dm.waveTransitionTimer = Math.max(0, state.dm.waveTransitionTimer - rawDt);
               if (state.dm.waveTransitionTimer === 0 && state.player && state.player.alive) {
-                advanceDeathmatchWave();
+                offerDmUpgrade();
               }
             } else {
               updateDeathmatchItemSpawning(rawDt);
@@ -27963,6 +29173,7 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           updateBullets(simDt);
           updateDrums(simDt);
           updateItems(simDt);
+          updateDailyShot(rawDt);
         }
       }
       recordReplayFrame(simDt);
@@ -28088,6 +29299,17 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     recordStageClearTime: recordStageClearTime,
     loadStageRatings: loadStageRatings,
     replay: replay,
+    daily: { load: loadDaily, today: getDailyDay, start: startDaily, puzzles: DAILY_PUZZLES },
+    decodeStage: decodeStage,
+    encodeStage: encodeStage,
+    startCustomStage: startCustomStage,
+    openEditor: openEditor,
+    editor: editor,
+    dmUpgrades: DM_UPGRADES,
+    dmUp: dmUp,
+    openDeepLink: openDeepLink,
+    getResultShareText: getResultShareText,
+    raycastDrumHit: raycastDrumHit,
     getStageShotPar: getStageShotPar,
     getTotalBestTime: getTotalBestTime,
     refreshStageSelectTimes: refreshStageSelectTimes,
@@ -28405,6 +29627,10 @@ window.STORY_ART={"opening":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     setVersusSubTab('online');
     if (netRoomInput) netRoomInput.value = urlRoomCode;
     connectOnlineRoom(urlRoomCode);
+  } else if (/^#(c=|s=|daily)/.test(window.location.hash)) {
+    state.firstLaunchStage1Run = false;
+    loadStage(0, false);
+    openDeepLink();
   } else if (!state.unlocks.firstLaunchDone) {
     state.firstLaunchStage1Run = true;
     loadStage(0, true);

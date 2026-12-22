@@ -4,7 +4,9 @@
 // あわせて簡易計測の受け口 POST /api/m を持つ（回数だけを Analytics Engine に書く。
 // 書くのはイベント名と流入元分類の2つだけ。IP・User-Agent・Cookie等は読まない・保存しない）。
 
-const METRIC_EVENTS = ["visit", "start", "clear", "deathmatch_start", "versus_start", "team_start", "online_start"];
+const METRIC_EVENTS = ["visit", "start", "clear", "deathmatch_start", "versus_start", "team_start", "online_start", "daily_start", "custom_start"];
+// ステージごとの敗北（fail_1〜fail_15）と、未クリアのまま離脱（quit_1〜quit_15）
+for (let i = 1; i <= 15; i++) METRIC_EVENTS.push("fail_" + i, "quit_" + i);
 const METRIC_SOURCES = ["threads", "x", "youtube", "instagram", "tiktok", "note", "other", "direct"];
 const METRIC_ORIGINS = ["https://saboten-apps.github.io", "https://umimachilab.com", "https://www.umimachilab.com", "https://tank.umimachilab.com"];
 const METRIC_MAX_BODY = 128;
